@@ -1,0 +1,10 @@
+[
+ {"name":"Lantern Market","doors":["hidden","shop","ramen","cafe","station","apartment"]},
+ {"name":"Rustworks","doors":["workshop","apartment","workshop","station","shop","hidden"]},
+ {"name":"Neon Heights","doors":["apartment","station","arcade","cafe","laundry","hotel"]},
+ {"name":"Old Harbor","doors":["shop","workshop","ramen","station","hotel","hidden"]},
+ {"name":"Underground City","doors":["hidden","laundry","station","shop","workshop","apartment"]},
+ {"name":"Green District","doors":["library","apartment","greenhouse","cafe","station","hidden"]},
+ {"name":"Central Station","doors":["apartment","arcade","station","ramen","shop","laundry"]},
+ {"name":"Sky District","doors":["hotel","cafe","station","apartment","workshop","hidden"]}
+]

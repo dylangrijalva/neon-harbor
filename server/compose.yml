@@ -1,0 +1,29 @@
+services:
+  game:
+    build:
+      context: ..
+    restart: unless-stopped
+    volumes:
+      - profiles:/saves
+    environment:
+      ALLOWED_ORIGIN: https://${HARBOR_DOMAIN:?A DNS hostname is required}
+      CHAT_BLOCKED_WORDS: ${CHAT_BLOCKED_WORDS:-}
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      game:
+        condition: service_healthy
+    environment:
+      HARBOR_DOMAIN: ${HARBOR_DOMAIN}
+    ports:
+      - "${HARBOR_BIND:-0.0.0.0}:${HARBOR_HTTP:-80}:80"
+      - "${HARBOR_BIND:-0.0.0.0}:${HARBOR_HTTPS:-443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+      - config:/config
+volumes:
+  profiles:
+  tls:
+  config:

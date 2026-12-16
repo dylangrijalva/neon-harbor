@@ -1,0 +1,43 @@
+# Your first evening
+
+Run `bash "Play Neon Harbor.command"` from the repository after installing the [Mac build prerequisites](../DEVELOPING.md). With a local development kit, extract it, open **Neon Harbor.app** and choose **Play locally**. The kit uses the same installed GameMaker runtime.
+
+Press **Enter** at the title. Type your name and use **Space** to try Mica, Pax, Zuri and Taro. Change individual features with the arrows and press **Enter** to save.
+
+## Play with friends
+
+1. On a trusted network, the host selects **Host on LAN**. Copy the displayed address and click **Start LAN host**. Allow inbound connections if macOS asks. Keep the host game running.
+2. On the other Mac, select **Join a friend**, enter the host's address including the port, and click **Open game and join**. Use the same public world or the same room code in the game.
+3. To share a private room, press **Tab** and then **C** in the game. The invitation looks like `neonharbor://192.168.1.20:8787/QJ7P8T`. Paste it with **F2** at **Join with code**, or enter just the six characters if already on that server. Confirm a new host only if you trust it. The invitation is text for the game. No URL handler is installed.
+4. To change rooms, use **Esc → Return to lobby**. A temporary connection loss triggers automatic retry. Use Esc to cancel. Quitting a host game stops the server it started.
+
+For a friend on another network, use a reachable Rust host with TLS and enter its DNS name with port 443. See [hosting and backups](../server/hosting.md). No public host is bundled. A local address such as 127.0.0.1 refers only to the Mac that enters it.
+
+## First evening
+
+- Find **Tess**, the dispatcher by the central clock. Talk with **E** and accept a delivery. Meet **Aki** in Lantern Market and **Sola** in Old Harbor. Use **J** for the recipient and **M** to ride a train. Work on the same delivery and stay together for a cooperative bonus.
+- Enter Last Train Ramen with **E**. Buy a bowl with **F**. Look for a glint on the left and inspect it with F. Walk to the staircase on the right and press E. A second clue waits upstairs. Use the stairs or the center exit to descend.
+- Follow the striped crossings south to a terrace. Press **F** on the relay. Your friend can respond immediately. Solo players can pulse it again after three seconds. Restore all eight lights for a Core prism.
+- Listen for Reed at a station during a downpour. At 17:00, the courtyard shortcut opens between the two ends of the shopping street. The evening dance runs from 19:10 until 22:00.
+
+| Input | Action |
+| --- | --- |
+| WASD or arrows, Shift | Move in eight directions, sprint |
+| E, F | Enter, talk or take the stairs, perform the displayed action |
+| Enter, Tab while typing | Open or send chat, switch between nearby and session |
+| Up / Down, Page Up / Down, wheel | Read chat history. F2 pastes text. Timestamps are UTC |
+| P | Open Harbor Chat to add a traveler or send a private message |
+| Q then 9 | Start the four-second Citrus Shuffle |
+| Q, Tab inside wheel, 1–8 | Open the wheel, change page, use a gesture directly |
+| Mouse or arrows and Enter | Select and play the highlighted gesture |
+| F inside wheel, G in play | Save one favorite, play it |
+| H, X | Offer or accept a high-five within 66 pixels, cancel a gesture |
+| I, J, M | Bag, journal, rail map |
+| Tab, then C or R | Travelers, copy an invitation or change appearance |
+| Tab, select a player, M / B | Mute text and voice, block social contact. Repeat to clear |
+| Tab, select a player, Left / Right | Adjust that speaker's volume |
+| Esc, F11, F3 | Settings or back, fullscreen, performance overlay |
+
+To high-five, stand together. One player presses **H** or chooses **High five** on the wheel. The other presses **H** within five seconds. Movement cancels most gestures. Escape closes the wheel. **Voice starts off.** Enable **Nearby voice** in settings, return to play and hold **V** to speak. Releasing V closes capture. The [voice guide](VOICE.md) covers the microphone prompt, distance, room boundaries and privacy.
+
+The left stick moves, right shoulder sprints, south interacts, west performs the contextual action, north opens the bag and left shoulder opens gestures. Select opens the map and Start opens settings. Use a keyboard for text and push-to-talk. Physical controller testing is pending.

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1128" />
+    <meta
+      name="description"
+      content="Catch the last train through Neon Harbor, a cozy multiplayer adventure for Mac. Explore eight seaside districts, deliver parcels and light up the city with friends."
+    />
+    <meta property="og:title" content="Neon Harbor — A multiplayer adventure for Mac" />
+    <meta
+      property="og:description"
+      content="Ride the Tideline Railway through eight districts, from the lanterns of the market to the rooftops of the Sky District."
+    />
+    <meta property="og:image" content="/assets/cover.png" />
+    <meta property="og:type" content="website" />
+    <title>Neon Harbor — A cozy multiplayer adventure for Mac</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/cat.svg" />
+    <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/site.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="heart" viewBox="0 0 16 14">
+          <path
+            d="M2 0h4v1h1v1h2V1h1V0h4v1h1v1h1v5h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V8H1V7H0V2h1V1h1Z"
+          />
+          <path fill="#fff" opacity=".65" d="M2 3h1V2h2v1H4v1H3v1H2Z" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 12 14">
+          <path d="M0 0h2v1h2v1h1v1h2v1h1v1h2v1h2v2h-2v1H8v1H7v1H5v1H4v1H2v1H0Z" />
+        </symbol>
+        <symbol id="speaker" viewBox="0 0 22 18"><path d="M0 6h4V5h2V3h2V1h3v16H8v-2H6v-2H4v-1H0Z" /></symbol>
+        <symbol id="silent" viewBox="0 0 22 18">
+          <use href="#speaker" />
+          <path d="M14 5h2v2h2V5h2v2h-2v4h2v2h-2v-2h-2v2h-2v-2h2V7h-2Z" />
+        </symbol>
+        <symbol id="loud" viewBox="0 0 22 18">
+          <use href="#speaker" />
+          <path d="M13 5h2v2h1v4h-1v2h-2v-2h1V7h-1ZM17 2h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V6h-1V4h-1Z" />
+        </symbol>
+        <symbol id="mac" viewBox="0 0 24 24">
+          <path
+            d="M17.7.5c.2 1.5-.5 3.1-1.5 4.2-.9 1-2.4 1.9-3.9 1.8-.2-1.5.5-3 1.4-4 .9-1.1 2.6-1.9 4-2Zm3.8 17a13.9 13.9 0 0 1-2 3.8c-1.2 1.6-2.1 2.3-3.4 2.2-1.3 0-1.8-.8-3.7-.8-1.7 0-2.4.8-3.7.8s-2.4-1.2-3.4-2.6C2.4 17 1.5 12 3.5 9a5.6 5.6 0 0 1 4.9-2.9c1.5 0 3 1 4 1s2.9-1.2 4.7-1.1a5.7 5.7 0 0 1 4.4 2.4c-4.1 2.4-3.9 7.3 0 9.1Z"
+          />
+        </symbol>
+        <symbol id="close" viewBox="0 0 14 14">
+          <path d="M0 0h3v2h2v2h4V2h2V0h3v3h-2v2h-2v4h2v2h2v3h-3v-2H9v-2H5v2H3v2H0v-3h2V9h2V5H2V3H0Z" />
+        </symbol>
+        <symbol id="menu" viewBox="0 0 16 14"><path d="M0 0h16v2H0zm0 6h16v2H0zm0 6h16v2H0z" /></symbol>
+        <symbol id="next" viewBox="0 0 10 16">
+          <path d="M0 0h3v2h2v2h2v2h2v4H7v2H5v2H3v2H0v-3h2v-2h2V9h2V7H4V5H2V3H0Z" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 20 20">
+          <path d="M0 0h7v2H2v5H0Zm13 0h7v7h-2V2h-5ZM0 13h2v5h5v2H0Zm18 0h2v7h-7v-2h5Z" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#home">Skip to game</a>
+    <header>
+      <div class="bar">
+        <a href="#home" class="brand"
+          ><img alt="" width="40" height="37" src="/assets/cat.svg" />Neon Harbor</a
+        >
+        <nav id="links" aria-label="Main">
+          <a class="current" href="#home">Home</a>
+          <a href="#world">The World</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="bar-actions">
+          <button
+            id="sound"
+            aria-label="Play game music"
+            aria-pressed="false"
+            class="icon-button"
+            title="Play game music"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#silent" /></svg>
+          </button>
+          <button class="button compact" data-wishlist>
+            <svg class="icon" aria-hidden="true"><use href="#heart" /></svg><span>Wishlist</span>
+          </button>
+          <button
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-label="Open navigation"
+            class="icon-button"
+            aria-controls="links"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="home" aria-labelledby="title">
+        <picture class="art">
+          <source media="(max-aspect-ratio: 1/1)" srcset="/assets/harbor-tall.webp" />
+          <img src="/assets/harbor.webp" alt="" fetchpriority="high" />
+        </picture>
+        <div class="fireflies" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="intro">
+          <h1 id="title">
+            <img src="/assets/title.svg" alt="Neon Harbor" width="485" height="220" fetchpriority="high" />
+          </h1>
+          <p>A cozy multiplayer adventure in a neon-lit city by the sea.</p>
+          <div class="actions">
+            <button class="button primary" data-wishlist>
+              <svg class="icon" aria-hidden="true"><use href="#heart" /></svg><span>Wishlist now</span>
+            </button>
+            <button class="button secondary" id="watch">
+              <svg class="icon" aria-hidden="true"><use href="#play" /></svg>Watch trailer
+            </button>
+          </div>
+          <p class="platform">
+            <svg class="icon" aria-hidden="true"><use href="#mac" /></svg>Coming to macOS
+          </p>
+        </div>
+        <a href="#world" class="scroll" aria-label="Explore the world">
+          <svg width="24" height="22" viewBox="0 0 16 15" fill="currentColor" aria-hidden="true">
+            <path id="chev" d="M0 0h3v2h2v2h2v1h2V4h2V2h2V0h3v3h-2v2h-2v2h-2v1H6V7H4V5H2V3H0Z" />
+            <use href="#chev" y="7" />
+          </svg>
+        </a>
+      </section>
+
+      <section id="world" class="wrap" aria-labelledby="world-title">
+        <p class="kicker">The world</p>
+        <h2 id="world-title">Ride the Tideline Railway</h2>
+        <p class="lead">
+          Eight districts grew around the ruins of an old power grid. Catch a train with friends, run
+          deliveries across town, and bring the harbor lights back on, one relay at a time.
+        </p>
+        <div class="railway">
+          <div class="stations" role="tablist" aria-label="Choose a district" aria-orientation="vertical">
+            <button role="tab" id="stop6" aria-controls="district" aria-selected="true">
+              Central Station
+            </button>
+            <button role="tab" id="stop0" aria-controls="district" aria-selected="false" tabindex="-1">
+              Lantern Market
+            </button>
+            <button role="tab" id="stop1" aria-controls="district" aria-selected="false" tabindex="-1">
+              Rustworks
+            </button>
+            <button role="tab" id="stop2" aria-controls="district" aria-selected="false" tabindex="-1">
+              Neon Heights
+            </button>
+            <button role="tab" id="stop3" aria-controls="district" aria-selected="false" tabindex="-1">
+              Old Harbor
+            </button>
+            <button role="tab" id="stop4" aria-controls="district" aria-selected="false" tabindex="-1">
+              Underground City
+            </button>
+            <button role="tab" id="stop5" aria-controls="district" aria-selected="false" tabindex="-1">
+              Green District
+            </button>
+            <button role="tab" id="stop7" aria-controls="district" aria-selected="false" tabindex="-1">
+              Sky District
+            </button>
+          </div>
+          <div role="tabpanel" id="district" aria-labelledby="stop6" tabindex="0">
+            <img
+              class="still"
+              src="/assets/stills/Tour-line6.webp"
+              alt="The golden clock above Central Station on a rainy night"
+              loading="lazy"
+              width="480"
+              height="270"
+            />
+            <div aria-live="polite">
+              <h3>Central Station</h3>
+              <p>
+                Meet Tess under the station clock. Her first delivery will take you across town, with a stop
+                for ramen along the way.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" aria-labelledby="gallery-title">
+        <div class="wrap">
+          <p class="kicker">Gallery</p>
+          <h2 id="gallery-title">After the last train</h2>
+          <p class="lead">
+            Find a seat at the ramen counter, chase a high score, or meet a friend upstairs to watch the rain.
+            These moments come straight from the game.
+          </p>
+          <div class="photos">
+            <button>
+              <img
+                class="still"
+                src="/assets/stills/Iris-street.webp"
+                alt="Meeting a friend under the station clock"
+                loading="lazy"
+                width="480"
+                height="270"
+              />
+            </button>
+            <button>
+              <img
+                class="still"
+                src="/assets/stills/Doors-ramen.webp"
+                alt="A quiet moment inside Last Train Ramen"
+                loading="lazy"
+                width="480"
+                height="270"
+              />
+            </button>
+            <button>
+              <img
+                class="still"
+                src="/assets/stills/Doors-arcade.webp"
+                alt="The glowing whale at Starlight Arcade"
+                loading="lazy"
+                width="480"
+                height="270"
+              />
+            </button>
+            <button>
+              <img
+                class="still"
+                src="/assets/stills/Doors-greenhouse.webp"
+                alt="Flowers in bloom at the Glasshouse"
+                loading="lazy"
+                width="480"
+                height="270"
+              />
+            </button>
+            <button>
+              <img
+                class="still"
+                src="/assets/stills/Sol-relay.webp"
+                alt="Two friends powering up the Central Station relay"
+                loading="lazy"
+                width="480"
+                height="270"
+              />
+            </button>
+            <button>
+              <img
+                class="still"
+                src="/assets/stills/Maple-upstairs.webp"
+                alt="A rainy evening upstairs at the family apartment"
+                loading="lazy"
+                width="480"
+                height="270"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="wrap" aria-labelledby="faq-title">
+        <div>
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Before you board</h2>
+        </div>
+        <div class="questions">
+          <details>
+            <summary>When can I play?</summary>
+            <p>
+              Neon Harbor is in development for macOS. We haven’t set a release date yet.
+              <button class="text-button" data-wishlist><span>Join the wishlist</span></button> for a launch
+              email.
+            </p>
+          </details>
+          <details>
+            <summary>Can I explore on my own?</summary>
+            <p>
+              Yes. Start a local game to take the trains, meet residents, make deliveries, and restore the
+              relay lights at your own pace.
+            </p>
+          </details>
+          <details>
+            <summary>How many friends can join?</summary>
+            <p>
+              Up to 16 people can share a world, including the host. Join a friend’s server and use a room
+              code to travel together in a private group.
+            </p>
+          </details>
+          <details>
+            <summary>How do we talk in the game?</summary>
+            <p>
+              Use Harbor Chat to add friends and send private messages. You can also talk nearby or across the
+              whole session, wave, or offer a high five. You can also turn on push-to-talk voice chat to speak
+              with players close by.
+            </p>
+          </details>
+          <details>
+            <summary>How does the wishlist work?</summary>
+            <p>
+              Sign up with your email address for a release announcement. This is the game’s own list. A
+              cookie remembers your signup so you can select “Wishlisted” in this browser to remove it.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="last-stop" aria-labelledby="end-title">
+        <div class="wrap">
+          <h2 id="end-title">Meet you at the clock.</h2>
+          <button class="button primary" data-wishlist>
+            <svg class="icon" aria-hidden="true"><use href="#heart" /></svg><span>Wishlist now</span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#home" class="brand"><img alt="" width="36" height="33" src="/assets/cat.svg" />Neon Harbor</a>
+      <span>© 2026 Neon Harbor</span>
+      <a href="#home">Back to top</a>
+    </footer>
+    <dialog id="wishlist" aria-labelledby="wish-title" class="panel">
+      <button class="close icon-button" aria-label="Close wishlist">
+        <svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <div class="ticket"><img alt="" src="/assets/cat.svg" width="54" height="50" /></div>
+      <div class="panel-body">
+        <h2 id="wish-title">Wishlist Neon Harbor</h2>
+        <p class="message" id="wish-info">Get an email when the game launches on Mac.</p>
+        <form id="signup" method="post" action="/api/wishlist" novalidate>
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            spellcheck="false"
+            required
+            maxlength="254"
+            aria-describedby="wish-info wish-error"
+          />
+          <button type="submit" class="button primary">
+            <svg class="icon" aria-hidden="true"><use href="#heart" /></svg><span>Join the wishlist</span>
+          </button>
+          <p class="subtle">
+            We’ll use your email only for the release announcement. You can remove your signup in this
+            browser.
+          </p>
+        </form>
+        <div id="saved" hidden>
+          <button class="button primary" id="done">Done</button>
+          <button class="text-button" id="remove">Remove from wishlist</button>
+        </div>
+        <p id="wish-error" role="alert"></p>
+      </div>
+    </dialog>
+    <dialog id="cinema" class="viewer" aria-label="Neon Harbor teaser">
+      <button class="close icon-button" aria-label="Close trailer">
+        <svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <video
+        controls
+        playsinline
+        preload="none"
+        aria-label="One More Stop, a Neon Harbor teaser"
+        src="/assets/teaser.mp4"
+      >
+        <track default kind="captions" src="/assets/teaser.vtt" srclang="en" label="English" />
+      </video>
+    </dialog>
+    <dialog id="lightbox" class="viewer" aria-label="Game screenshots">
+      <button class="close icon-button" aria-label="Close screenshot">
+        <svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <img class="still" alt="" width="480" height="270" />
+      <div class="caption">
+        <button class="icon-button" id="previous" aria-label="Previous screenshot">
+          <svg class="icon" aria-hidden="true"><use href="#next" /></svg>
+        </button>
+        <span aria-live="polite"></span>
+        <button class="icon-button" id="next-photo" aria-label="Next screenshot">
+          <svg class="icon" aria-hidden="true"><use href="#next" /></svg>
+        </button>
+      </div>
+    </dialog>
+    <audio id="theme" loop preload="none" src="/assets/theme.mp3"></audio>
+    <div class="audio-error" role="status"></div>
+  </body>
+</html>

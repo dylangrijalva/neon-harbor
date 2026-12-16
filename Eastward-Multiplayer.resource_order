@@ -1,0 +1,6 @@
+{
+  "FolderOrderSettings":[],
+  "ResourceOrderSettings":[
+    {"name":"nh_atmosphere","order":1,"path":"scripts/nh_atmosphere/nh_atmosphere.yy",},
+  ],
+}

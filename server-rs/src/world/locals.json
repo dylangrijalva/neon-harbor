@@ -1,0 +1,302 @@
+{
+  "blocks": [
+    [
+      [
+        "Luma",
+        "weaver",
+        "My aunt tied every red knot on the lantern rope."
+      ],
+      [
+        "Pep",
+        "hawker",
+        "The good persimmons have a star on the bottom."
+      ],
+      [
+        "Aki",
+        "cook",
+        "We strain our broth through a silk kite."
+      ],
+      [
+        "Nan",
+        "baker",
+        "The oven still runs on steam from the old core."
+      ],
+      [
+        "Yaro",
+        "porter",
+        "The last train always carries one empty basket."
+      ],
+      [
+        "Cleo",
+        "tailor",
+        "I mend umbrellas with a little moonlight."
+      ]
+    ],
+    [
+      [
+        "Rill",
+        "welder",
+        "That blue spark means the gears are in tune."
+      ],
+      [
+        "Venn",
+        "engineer",
+        "I grew up in the shadow of a piston."
+      ],
+      [
+        "Mina",
+        "mechanic",
+        "These fans once cooled a whole mountain."
+      ],
+      [
+        "Jax",
+        "inspector",
+        "Listen for the third tap before crossing."
+      ],
+      [
+        "Otta",
+        "scrapper",
+        "I will trade you a story for a copper cog."
+      ],
+      [
+        "Bram",
+        "janitor",
+        "The back elevator wakes up without a key."
+      ]
+    ],
+    [
+      [
+        "Ivo",
+        "gardener",
+        "The roofs grow strawberries even in fog."
+      ],
+      [
+        "Cora",
+        "courier",
+        "My fastest route has exactly forty stairs."
+      ],
+      [
+        "Pico",
+        "champion",
+        "Try tapping a moment before the lights align."
+      ],
+      [
+        "Hana",
+        "barista",
+        "The foam tells you how high the wind is."
+      ],
+      [
+        "Petal",
+        "dyer",
+        "Half the city wears my shade of blue."
+      ],
+      [
+        "Niko",
+        "bellhop",
+        "Our top floor looks down on the clouds."
+      ]
+    ],
+    [
+      [
+        "Sola",
+        "fishmonger",
+        "The eels glow brightest just before sunrise."
+      ],
+      [
+        "Koi",
+        "shipwright",
+        "We name each boat after a lost street."
+      ],
+      [
+        "Anri",
+        "chef",
+        "I never cook without a sprig of sea fennel."
+      ],
+      [
+        "Bo",
+        "ferryman",
+        "We used to row across these tracks."
+      ],
+      [
+        "Ada",
+        "innkeeper",
+        "Each guest leaves us a shell."
+      ],
+      [
+        "Fin",
+        "diver",
+        "The power lines go miles beneath the sea."
+      ]
+    ],
+    [
+      [
+        "Noa",
+        "archivist",
+        "The river learned this song from the turbines."
+      ],
+      [
+        "Wisp",
+        "cleaner",
+        "The old city is still down there, humming."
+      ],
+      [
+        "Oren",
+        "conductor",
+        "I carry a lamp for the forgotten stops."
+      ],
+      [
+        "Pia",
+        "collector",
+        "Tunnel glass is worth more than gold here."
+      ],
+      [
+        "Rune",
+        "electrician",
+        "Some lights blink in a code of their own."
+      ],
+      [
+        "Buzz",
+        "painter",
+        "All our sunsets come from a tin."
+      ]
+    ],
+    [
+      [
+        "Aster",
+        "librarian",
+        "Borrow a seed and bring back a flower."
+      ],
+      [
+        "Maple",
+        "ranger",
+        "Even the clock has grown roots."
+      ],
+      [
+        "Iris",
+        "botanist",
+        "The leaves always lean toward the buried core."
+      ],
+      [
+        "Taro",
+        "tea maker",
+        "The kettle whistles along with the finches."
+      ],
+      [
+        "Lin",
+        "beekeeper",
+        "My bees ride the morning train."
+      ],
+      [
+        "Fern",
+        "scout",
+        "The smallest door leads to the largest tree."
+      ]
+    ],
+    [
+      [
+        "Yu",
+        "caretaker",
+        "The station was a power plant in another life."
+      ],
+      [
+        "Milo",
+        "gamer",
+        "Try the pulse cabinet in the arcade. Tap F."
+      ],
+      [
+        "Tess",
+        "dispatcher",
+        "Open your map to catch a train anywhere."
+      ],
+      [
+        "Ola",
+        "noodle cook",
+        "Share a bowl with a friend before it cools."
+      ],
+      [
+        "Lux",
+        "clerk",
+        "The shop stocks a special cap for couriers."
+      ],
+      [
+        "Roe",
+        "launderer",
+        "My dryer turns every lost sock into a star."
+      ]
+    ],
+    [
+      [
+        "Lyra",
+        "host",
+        "I count the stars before closing time."
+      ],
+      [
+        "Rem",
+        "baker",
+        "My bread rises twice as high up here."
+      ],
+      [
+        "Zia",
+        "pilot",
+        "A paper ticket can float all the way home."
+      ],
+      [
+        "Ori",
+        "radio host",
+        "The north tower broadcasts our lullabies."
+      ],
+      [
+        "Ash",
+        "technician",
+        "We give every turbine a name."
+      ],
+      [
+        "Echo",
+        "climber",
+        "The highest bridge sings in a strong wind."
+      ]
+    ]
+  ],
+  "terraces": [
+    [
+      "Ibi",
+      "Pao",
+      "The lantern lines once carried power from the old core."
+    ],
+    [
+      "Alba",
+      "Kit",
+      "We saved the last copper coil from the scrapyard."
+    ],
+    [
+      "Vivi",
+      "Len",
+      "The oldest rooftop signs still answer the relay."
+    ],
+    [
+      "Pearl",
+      "Gus",
+      "Tides spin the great wheel under these docks."
+    ],
+    [
+      "Pip",
+      "Joss",
+      "You can hear the core through the tunnel walls."
+    ],
+    [
+      "Basil",
+      "Fenn",
+      "The first saplings grew around the warm cables."
+    ],
+    [
+      "Sol",
+      "Bea",
+      "The first spark sent a train around the harbor."
+    ],
+    [
+      "Ty",
+      "Aria",
+      "These blades can restart the harbor in a gale."
+    ]
+  ]
+}

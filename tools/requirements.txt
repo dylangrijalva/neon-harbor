@@ -1,0 +1,4 @@
+Pillow>=11
+numpy>=2
+soundfile>=0.13
+fonttools>=4.55

@@ -1,0 +1,1087 @@
+{
+  "$GMProject": "v1",
+  "%Name": "Eastward-Multiplayer",
+  "AudioGroups": [
+    {
+      "$GMAudioGroup": "v1",
+      "%Name": "audiogroup_default",
+      "exportDir": "",
+      "name": "audiogroup_default",
+      "resourceType": "GMAudioGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ],
+  "configs": {
+    "children": [],
+    "name": "Default"
+  },
+  "defaultScriptType": 0,
+  "Folders": [
+    {
+      "$GMFolder": "",
+      "%Name": "Data",
+      "folderPath": "folders/Data.yy",
+      "name": "Data",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Networking",
+      "folderPath": "folders/Networking.yy",
+      "name": "Networking",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Objects",
+      "folderPath": "folders/Objects.yy",
+      "name": "Objects",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Scripts",
+      "folderPath": "folders/Scripts.yy",
+      "name": "Scripts",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Shaders",
+      "folderPath": "folders/Shaders.yy",
+      "name": "Shaders",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Sounds",
+      "folderPath": "folders/Sounds.yy",
+      "name": "Sounds",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Sprites",
+      "folderPath": "folders/Sprites.yy",
+      "name": "Sprites",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Tools",
+      "folderPath": "folders/Tools.yy",
+      "name": "Tools",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "UI",
+      "folderPath": "folders/UI.yy",
+      "name": "UI",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "ForcedPrefabProjectReferences": [],
+  "IncludedFiles": [
+    {
+      "$GMIncludedFile": "",
+      "%Name": "libnhvoice.dylib",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "libnhvoice.dylib",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "isEcma": false,
+  "LibraryEmitters": [],
+  "MetaData": {
+    "IDEVersion": "2026.1.1.34"
+  },
+  "name": "Eastward-Multiplayer",
+  "resources": [
+    {
+      "id": {
+        "name": "obj_harbor",
+        "path": "objects/obj_harbor/obj_harbor.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "Room1",
+        "path": "rooms/Room1/Room1.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_actors",
+        "path": "scripts/nh_actors/nh_actors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_atmosphere",
+        "path": "scripts/nh_atmosphere/nh_atmosphere.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_controls",
+        "path": "scripts/nh_controls/nh_controls.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_data",
+        "path": "scripts/nh_data/nh_data.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_details",
+        "path": "scripts/nh_details/nh_details.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_foley",
+        "path": "scripts/nh_foley/nh_foley.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_network",
+        "path": "scripts/nh_network/nh_network.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_props",
+        "path": "scripts/nh_props/nh_props.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_score",
+        "path": "scripts/nh_score/nh_score.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_terrace",
+        "path": "scripts/nh_terrace/nh_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_test",
+        "path": "scripts/nh_test/nh_test.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_ui",
+        "path": "scripts/nh_ui/nh_ui.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_world",
+        "path": "scripts/nh_world/nh_world.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sh_city",
+        "path": "shaders/sh_city/sh_city.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_fog",
+        "path": "sounds/snd_am_fog/snd_am_fog.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_green",
+        "path": "sounds/snd_am_green/snd_am_green.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_heights",
+        "path": "sounds/snd_am_heights/snd_am_heights.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_inside",
+        "path": "sounds/snd_am_inside/snd_am_inside.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_market",
+        "path": "sounds/snd_am_market/snd_am_market.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_port",
+        "path": "sounds/snd_am_port/snd_am_port.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_rain",
+        "path": "sounds/snd_am_rain/snd_am_rain.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_rust",
+        "path": "sounds/snd_am_rust/snd_am_rust.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_sky",
+        "path": "sounds/snd_am_sky/snd_am_sky.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_station",
+        "path": "sounds/snd_am_station/snd_am_station.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_underground",
+        "path": "sounds/snd_am_underground/snd_am_underground.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_am_wind",
+        "path": "sounds/snd_am_wind/snd_am_wind.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_bird",
+        "path": "sounds/snd_fx_bird/snd_fx_bird.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_buzz",
+        "path": "sounds/snd_fx_buzz/snd_fx_buzz.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_car",
+        "path": "sounds/snd_fx_car/snd_fx_car.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_cat",
+        "path": "sounds/snd_fx_cat/snd_fx_cat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_chat",
+        "path": "sounds/snd_fx_chat/snd_fx_chat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_coin",
+        "path": "sounds/snd_fx_coin/snd_fx_coin.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_cook",
+        "path": "sounds/snd_fx_cook/snd_fx_cook.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_crowd",
+        "path": "sounds/snd_fx_crowd/snd_fx_crowd.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_door",
+        "path": "sounds/snd_fx_door/snd_fx_door.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_drink",
+        "path": "sounds/snd_fx_drink/snd_fx_drink.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_eat",
+        "path": "sounds/snd_fx_eat/snd_fx_eat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_emote",
+        "path": "sounds/snd_fx_emote/snd_fx_emote.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_join",
+        "path": "sounds/snd_fx_join/snd_fx_join.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_lift",
+        "path": "sounds/snd_fx_lift/snd_fx_lift.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_machine",
+        "path": "sounds/snd_fx_machine/snd_fx_machine.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_run",
+        "path": "sounds/snd_fx_run/snd_fx_run.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_step_metal",
+        "path": "sounds/snd_fx_step_metal/snd_fx_step_metal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_step_street",
+        "path": "sounds/snd_fx_step_street/snd_fx_step_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_step_tile",
+        "path": "sounds/snd_fx_step_tile/snd_fx_step_tile.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_step_wet",
+        "path": "sounds/snd_fx_step_wet/snd_fx_step_wet.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_step_wood",
+        "path": "sounds/snd_fx_step_wood/snd_fx_step_wood.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_talk",
+        "path": "sounds/snd_fx_talk/snd_fx_talk.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_thunder",
+        "path": "sounds/snd_fx_thunder/snd_fx_thunder.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_train",
+        "path": "sounds/snd_fx_train/snd_fx_train.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_ui",
+        "path": "sounds/snd_fx_ui/snd_fx_ui.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_vend",
+        "path": "sounds/snd_fx_vend/snd_fx_vend.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_water",
+        "path": "sounds/snd_fx_water/snd_fx_water.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_creation",
+        "path": "sounds/snd_mu_creation/snd_mu_creation.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_festival",
+        "path": "sounds/snd_mu_festival/snd_mu_festival.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_green",
+        "path": "sounds/snd_mu_green/snd_mu_green.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_heights",
+        "path": "sounds/snd_mu_heights/snd_mu_heights.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_inside",
+        "path": "sounds/snd_mu_inside/snd_mu_inside.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_market",
+        "path": "sounds/snd_mu_market/snd_mu_market.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_night",
+        "path": "sounds/snd_mu_night/snd_mu_night.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_port",
+        "path": "sounds/snd_mu_port/snd_mu_port.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_rain",
+        "path": "sounds/snd_mu_rain/snd_mu_rain.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_rust",
+        "path": "sounds/snd_mu_rust/snd_mu_rust.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_signals",
+        "path": "sounds/snd_mu_signals/snd_mu_signals.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_sky",
+        "path": "sounds/snd_mu_sky/snd_mu_sky.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_social",
+        "path": "sounds/snd_mu_social/snd_mu_social.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_station",
+        "path": "sounds/snd_mu_station/snd_mu_station.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_title",
+        "path": "sounds/snd_mu_title/snd_mu_title.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_underground",
+        "path": "sounds/snd_mu_underground/snd_mu_underground.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_mu_windows",
+        "path": "sounds/snd_mu_windows/snd_mu_windows.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_actors_body",
+        "path": "sprites/spr_actors_body/spr_actors_body.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_actors_head",
+        "path": "sprites/spr_actors_head/spr_actors_head.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_actors_legs",
+        "path": "sprites/spr_actors_legs/spr_actors_legs.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_block61",
+        "path": "sprites/spr_block61/spr_block61.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_details",
+        "path": "sprites/spr_details/spr_details.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_props",
+        "path": "sprites/spr_props/spr_props.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheeta",
+        "path": "sprites/spr_sheeta/spr_sheeta.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheetb",
+        "path": "sprites/spr_sheetb/spr_sheetb.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheetc",
+        "path": "sprites/spr_sheetc/spr_sheetc.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheetd",
+        "path": "sprites/spr_sheetd/spr_sheetd.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheete",
+        "path": "sprites/spr_sheete/spr_sheete.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheetf",
+        "path": "sprites/spr_sheetf/spr_sheetf.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheetg",
+        "path": "sprites/spr_sheetg/spr_sheetg.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheeth",
+        "path": "sprites/spr_sheeth/spr_sheeth.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheeti",
+        "path": "sprites/spr_sheeti/spr_sheeti.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheetj",
+        "path": "sprites/spr_sheetj/spr_sheetj.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheetk",
+        "path": "sprites/spr_sheetk/spr_sheetk.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_type",
+        "path": "sprites/spr_type/spr_type.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_life",
+        "path": "scripts/nh_life/nh_life.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_social",
+        "path": "scripts/nh_social/nh_social.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_voice",
+        "path": "scripts/nh_voice/nh_voice.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_life",
+        "path": "sprites/spr_life/spr_life.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheetl",
+        "path": "sprites/spr_sheetl/spr_sheetl.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sheetm",
+        "path": "sprites/spr_sheetm/spr_sheetm.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_display",
+        "path": "scripts/nh_display/nh_display.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_cast",
+        "path": "scripts/nh_cast/nh_cast.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_contacts",
+        "path": "scripts/nh_contacts/nh_contacts.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_dance_test",
+        "path": "scripts/nh_dance_test/nh_dance_test.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_palette",
+        "path": "scripts/nh_palette/nh_palette.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sh_ink",
+        "path": "shaders/sh_ink/sh_ink.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_cast",
+        "path": "sprites/spr_cast/spr_cast.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_ink",
+        "path": "sprites/spr_ink/spr_ink.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_fx_shuffle",
+        "path": "sounds/snd_fx_shuffle/snd_fx_shuffle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_camera",
+        "path": "scripts/nh_camera/nh_camera.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "nh_gallery",
+        "path": "scripts/nh_gallery/nh_gallery.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_paving",
+        "path": "sprites/spr_paving/spr_paving.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_roofs",
+        "path": "sprites/spr_roofs/spr_roofs.yy"
+      }
+    }
+  ],
+  "resourceType": "GMProject",
+  "resourceVersion": "2.0",
+  "RoomOrderNodes": [
+    {
+      "roomId": {
+        "name": "Room1",
+        "path": "rooms/Room1/Room1.yy"
+      }
+    }
+  ],
+  "templateType": "game",
+  "TextureGroups": [
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Default",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Default",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Actors",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Actors",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Streets",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Streets",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Details",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Details",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Station",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Station",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas0",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas0",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas1",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas1",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas2",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas2",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas3",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas3",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas4",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas4",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas5",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas5",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas6",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas6",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas7",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas7",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas8",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas8",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas9",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas9",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas10",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas10",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas11",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas11",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Atlas12",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Atlas12",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ]
+}

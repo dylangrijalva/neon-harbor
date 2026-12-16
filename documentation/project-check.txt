@@ -1,0 +1,26 @@
+{'name': 'ResourceTool', 'version': '2026.0.22'}
+80 MCP tools
+Project 'Eastward-Multiplayer' loaded from 'Eastward-Multiplayer.yyp'
+Command Successful
+┌─────────┬────────────────────────────┐
+│ TYPE    │ SUBTYPE                    │
+╞═════════╪════════════════════════════╡
+│ create  │ Event_Create               │
+├─────────┼────────────────────────────┤
+│ step    │ Event_Step                 │
+├─────────┼────────────────────────────┤
+│ draw    │ Event_Draw_Draw            │
+├─────────┼────────────────────────────┤
+│ draw    │ Event_Draw_PostDraw        │
+├─────────┼────────────────────────────┤
+│ other   │ Event_Async_Networking     │
+├─────────┼────────────────────────────┤
+│ cleanup │ Event_CleanUp              │
+├─────────┼────────────────────────────┤
+│ other   │ Event_Async_AudioRecording │
+├─────────┼────────────────────────────┤
+│ other   │ Event_Async_AudioPlayback  │
+└─────────┴────────────────────────────┘
+All table rows have DETAIL =
+Command Successful
+109 unique resources, controller, eight events, voice, 14 dynamic texture groups and macOS options verified

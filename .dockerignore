@@ -1,0 +1,8 @@
+**
+!server-rs/
+!server-rs/Cargo.toml
+!server-rs/Cargo.lock
+!server-rs/src/
+!server-rs/src/**
+!data/
+!data/*.json
