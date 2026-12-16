@@ -19,6 +19,7 @@ from PIL import Image
 
 parser = argparse.ArgumentParser(description="Render and audit the offline native gallery")
 parser.add_argument("--full", action="store_true", help="all outdoor combinations")
+parser.add_argument("--motion", action="store_true", help="also capture four three-second lighting sequences at 15 fps")
 parser.add_argument("--output", type=Path)
 args = parser.parse_args()
 out = args.output or Path(".build/gallery-full" if args.full else ".build/gallery")
@@ -45,7 +46,7 @@ def actor(person, d, room, x, y, profile, job="", emote=""):
 def add(tag, d=6, room=-1, x=720, y=218, sky="clear", minutes=720, q=2,
         zoom=1, relay=0, flash=False, panel="", page=0, pose="", tick=405):
     assert tag not in cases
-    if room >= 0:
+    if room >= 0 and room != 13:
         x, y = (192, 212) if room == 6 else (240, 203)
     npcs = []
     label = city[d]["name"]
@@ -57,6 +58,8 @@ def add(tag, d=6, room=-1, x=720, y=218, sky="clear", minutes=720, q=2,
             k = d*2+i
             npcs.append(actor(-200-k, d, room, (92,375)[i], (183,219)[i], cast["terrace"][k], job))
         label += " terrace"
+    elif room == 13:
+        label = "Bellwake Bay"
     elif room >= 0:
         door = room % 7
         k = d*6+door
@@ -225,6 +228,45 @@ for d, view in locations:
         add(f"light-d{d}-v{view}-{sky}-{hour}-q{q}", d, 6 if view==3 else -1,
             x=240+480*view, sky=sky, minutes=hours[hour], q=q)
 
+# The ferry is a distinct room, outside the six-address building loop.
+add("bellwake-ferry", 3, x=807, y=255, minutes=1074)
+for sky, hour in (("clear", "noon"), ("rain", "night"), ("snow", "dusk")):
+    tag = "bellwake-" + sky
+    add(tag, 3, 13, x=285, y=175, minutes=hours[hour], sky=sky)
+    cases[tag]["state"].update(sparWins=5)
+rivals = json.loads(Path("data/bellwake.json").read_text())
+
+def spar(tag, foe, phase, move=""):
+    add(tag, 3, 13, x=215, y=188)
+    group = rivals[foe]["group"]
+    hearts, ticks, coins = {"Tide Choir":(3,54,8),"Lantern Admiral":(4,42,14),"Sea Emperor":(5,33,22)}[group]
+    cases[tag]["state"]["spar"] = dict(
+        foe=foe, phase=phase, hp=0 if phase=="lost" else 3,
+        maxEnemy=hearts, enemy=0 if phase=="won" else hearts-(phase=="hit"),
+        round=0 if phase=="intro" else 1, move=move, remaining=ticks//2,
+        duration=ticks, reward=coins if phase in ("won","intro") else 0)
+
+for index in range(len(rivals)):
+    spar(f"bellwake-rival-{index:02}", index, "intro")
+for i, move in enumerate(("strike","guard","dodge")):
+    spar("bellwake-" + move, (0,11,15)[i], "cue", move)
+for phase in ("hit", "miss", "won", "lost"):
+    spar("bellwake-" + phase, 16, phase, "strike")
+
+# Use the actual 30 Hz simulation clock, not interpolation between captures.
+# Each shot is three seconds long. Optional motion frames remain outside
+# the normal gallery count so old and new frame hashes stay comparable.
+if args.motion:
+    shots = [
+        dict(d=0, x=240, minutes=720),
+        dict(d=2, x=1200, sky="rain", minutes=1380),
+        dict(d=5, room=7, minutes=1074),
+        dict(d=3, room=6, minutes=1380, relay=2),
+    ]
+    for scene, shot in enumerate(shots):
+        for frame in range(45):
+            add(f"motion-{scene*45+frame:03}", tick=360+2*frame, **shot)
+
 # GameMaker sandbox on the installed macOS development runner. Every run gets
 # a fresh directory. Stale screenshots can never satisfy the route checks.
 save = Path(os.environ.get("NH_RUNNER_SAVE", Path.home()/"Library/Application Support/com.yoyogames.macyoyorunner"))
@@ -246,6 +288,10 @@ try:
             or f"GALLERY DONE {len(cases)}" not in report.splitlines()
             or re.search(r"^(ERROR|TIMEOUT|HANDSHAKE|WELCOME|TextureLoadManager::)", report, re.M)):
         raise SystemExit(f"Gallery did not complete cleanly. Inspect {log}\n"+report[-1300:])
+    project = json.loads(re.sub(r",(\s*[}\]])", r"\1", Path("Eastward-Multiplayer.yyp").read_text()))
+    expected = {node["roomId"]["name"] for node in project["RoomOrderNodes"]} - {"rm_neon_harbor"}
+    visited = set(re.findall(r"^ROOM (rm_\w+)$", report, re.M))
+    assert visited == expected, f"Room coverage differs: {sorted(visited ^ expected)}"
     assert len(list(work.glob("*.png"))) == len(cases)
     cards = []
     errors = []
@@ -276,6 +322,10 @@ try:
     assert audit["flash"]["sha256"] != audit["flash-reduced"]["sha256"]
     assert len({audit["ui-title"+suffix]["sha256"] for suffix in ("","-hover","-pressed")}) == 3
     assert len({audit["ui-phone-"+mode]["sha256"] for mode in ("thread","request","blocked","remove","pending","away","empty")}) == 7
+    if args.motion:
+        for scene in range(len(shots)):
+            hashes = {audit[f"motion-{scene*45+frame:03}"]["sha256"] for frame in range(45)}
+            assert len(hashes) >= 16, f"Frozen lighting sequence {scene}"
     print("All frames are 480 × 270 and use only master swatches.")
 finally:
     shutil.rmtree(work)

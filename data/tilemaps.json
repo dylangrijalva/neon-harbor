@@ -27,5 +27,13 @@
       {"name":"east parapet", "col":18, "row":8, "span":12, "depth":30},
       {"name":"relay base", "col":14, "row":13, "span":2, "depth":12}
     ]
+  },
+  "bellwake": {
+    "tileWidth": 16, "tileHeight": 15, "columns": 30, "rows": 18,
+    "bounds": [30, 450, 76, 243],
+    "solids": [
+      {"name":"port capstan", "col":2, "row":15, "span":2, "depth":15},
+      {"name":"starboard capstan", "col":26, "row":15, "span":2, "depth":15}
+    ]
   }
 }

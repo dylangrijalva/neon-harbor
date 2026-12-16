@@ -57,14 +57,20 @@ class Loft(Paint):
         self.t = self.accent
 
     def grain(self, t, x, y, u, v, n, vertical=False):
-        for _ in range((u - x) * (v - y) // 21):
-            a = self.i(x, u)
-            b = self.i(y, v)
-            c = t[n + self.pick((-1, 1))]
+        # A chisel mark has a shaded cut and a short, lit return. Keep the
+        # faces quiet beside the finer book spines and brass hardware.
+        if u - x < 4 or v - y < 4:
+            return
+        for _ in range((u - x) * (v - y) // 106):
+            a = self.i(x, u - 3)
+            b = self.i(y, v - 3)
+            size = self.i(2, 5)
             if vertical:
-                self.l(c, a, b, a, min(v, b + self.i(2, 9)))
+                self.l(t[n - 1], a, b, a, min(v, b + size))
+                self.l(t[n + 1], a + 1, b + 1, a + 1, b + 3)
             else:
-                self.l(c, a, b, min(u, a + self.i(2, 10)), b)
+                self.l(t[n - 1], a, b, min(u, a + size), b)
+                self.l(t[n + 1], a + 1, b + 1, a + 3, b + 1)
 
     def joinery(self, x, y, u, v, t=None):
         t = t or self.wood
@@ -168,6 +174,14 @@ class Loft(Paint):
         self.im = Image.new("P", room.size, 8)
         self.draw = ImageDraw.Draw(self.im)
         self.distant(x, y, u, v, self.address, moon)
+        # A pair of stepped reflections per pane. The mullions go on top,
+        # so a glint cannot cut across the timber or the arched frame.
+        for j in range(n):
+            a = x + round((u - x) * j / n) + 6
+            b = y + (v - y) // 3 + 10 + (self.address + j) % 5
+            self.l(211, a, b, a + 7, b - 7, w=2)
+            self.l(251, a + 3, b - 4, a + 6, b - 7)
+            self.l(224, a + 6, b + 1, a + 9, b - 2)
         for j in range(1, n):
             a = x + round((u - x) * j / n)
             self.l(20, a, y, a, v, w=4)
@@ -179,11 +193,6 @@ class Loft(Paint):
         ):
             self.l(20, x, b, u, b, w=3)
             self.l(73, x, b + 1, u, b + 1)
-        for _ in range(7):
-            a = self.i(x + 4, u - 11)
-            b = self.i(y + 6, v - 8)
-            self.l(176, a, b, a + 6, b - 6)
-            self.dot(211, a + 1, b + 2)
         view = self.im
         self.im = room
         self.draw = ImageDraw.Draw(room)
@@ -220,7 +229,10 @@ class Loft(Paint):
             pen.rounded_rectangle((x, y, u, v), round_top, 1)
             pen.rectangle((x, y + round_top, u, v), 1)
             self.joinery(x - 12, v + 1, u + 12, v + 10)
-            self.l(207, x - 10, v + 2, u - 13, v + 2)
+            self.l(t[5], x - 10, v + 2, u - 13, v + 2)
+            for start in range(x - 8, u - 12, 33):
+                self.l(243, start, v + 2, start + 4, v + 2)
+                self.l(t[2], start + 5, v + 5, start + 12, v + 5)
             if round_top:
                 self.arc(
                     154,
@@ -252,6 +264,8 @@ class Loft(Paint):
         self.l(t[5], x - w + 1, y - 2, x - w + 1, y - h + 2, x - 1, y - h)
         self.r(215, x - w + 1, y - h + 4, x + w - 1, y - 3)
         self.dot(105, x, y - 4)
+        self.l(251, x - w + 1, y - h + 1, x - w + 1, y - h + 2)
+        self.l(t[5], x, y - 2, x + w - 1, y - 2)
 
     def stack(self, x, y, w=22, h=4, fabric=False):
         for _ in range(h):
@@ -333,9 +347,10 @@ class Loft(Paint):
             self.grain(t, x + 5, y + 5, u - 4, v - 4, 3)
         m = (x + u) // 2
         yy = (y + v) // 2
-        self.r(26, m - 4, yy - 2, m + 4, yy + 2)
+        self.r(ink, m - 4, yy - 2, m + 4, yy + 2)
         self.r(154, m - 3, yy - 2, m + 3, yy)
-        self.l(215, m - 2, yy - 1, m + 2, yy - 1)
+        self.l(247, m - 2, yy - 1, m, yy - 1)
+        self.l(93, m + 1, yy, m + 3, yy)
         self.l(t[4], x + 2, v - 3, u - 4, v - 3)
 
     def table(self, x, y, u, v, t=None, under="drawers"):
@@ -382,7 +397,14 @@ class Loft(Paint):
         self.r(t[2], x - 3, y + 10, u + 3, y + 13)
         self.l(t[5], x - 3, y + 9, u + 3, y + 9)
         self.l(t[4], x, y + 11, u - 2, y + 11)
-        self.l(207, x + 3, y + 9, x + width // 4, y + 9)
+        # Plank joints turn down over the edge of the counter.
+        for seam in range(x + 24, u - 8, 46):
+            self.l(t[3], seam + 1, y - 3, seam, y + 8)
+            self.l(ink, seam, y + 9, seam, y + 13)
+            self.l(t[5], seam + 1, y + 10, seam + 1, y + 12)
+            self.l(243, seam + 2, y + 9, seam + 6, y + 9)
+        self.l(207, x + 3, y + 9, x + 12, y + 9)
+        self.l(ink, x + 3, y + 14, u - 3, y + 14)
 
     def clock(self, x, y, s=15, hour=4):
         for j, c in ((3, ink), (2, 93), (1, 207), (0, 26), (-2, 161), (-3, 232)):

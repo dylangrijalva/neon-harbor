@@ -17,7 +17,17 @@ import numpy as np
 from PIL import Image
 
 HOURS = ("dawn", "noon", "dusk", "night")
-WEATHER = ("clear", "overcast", "drizzle", "rain", "heavy", "storm", "fog", "wind", "snow")
+WEATHER = (
+    "clear",
+    "overcast",
+    "drizzle",
+    "rain",
+    "heavy",
+    "storm",
+    "fog",
+    "wind",
+    "snow",
+)
 GRADE = range(3)
 WORLD = range(8)
 VIEWS = range(4)
@@ -66,18 +76,37 @@ def references(path, folder, rows):
     print("All 256 swatches occur in the twelve reference samples.")
 
 
+def check_zoom(frame, tag):
+    # The HUD, interaction prompt and nameplates are drawn at 1x. Sample
+    # façades to either side and the road below the labels, including the
+    # actor silhouettes. Every 2x block must reproduce exactly one RGB.
+    for x0, y0, x1, y1 in ((0, 38, 128, 128), (360, 38, 480, 128), (0, 128, 480, 212)):
+        crop = frame[y0:y1, x0:x1]
+        expected = crop[::2, ::2].repeat(2, axis=0).repeat(2, axis=1)
+        mismatch = np.argwhere(np.any(crop != expected, axis=2))
+        if len(mismatch):
+            y, x = mismatch[0]
+            raise AssertionError(f"{tag} splits a world pixel at {x0+x},{y0+y}")
+
+
 def check(folder, reference_dir):
     audit = json.loads((folder / "audit.json").read_text())
     assert all(row["outside"] == 0 for row in audit.values())
     rows = {}
     if reference_dir:
         references(reference_dir, folder, rows)
+    zoomed = 0
     for tag, entry in audit.items():
         assert re.fullmatch(r"[A-Za-z0-9_-]+", tag)
         frame = load(folder / (tag + ".png"))
         assert frame.shape == (270, 480, 3), tag
         assert hashlib.sha256(frame.tobytes()).hexdigest() == entry["sha256"], tag
+        if re.fullmatch(r"d[0-7]-(canopy-2|courtyard-2|zoom)", tag):
+            check_zoom(frame, tag)
+            zoomed += 1
         rows[tag] = [tag + ".png", metrics(frame)]
+    assert zoomed == 24, zoomed
+    print(f"Verified exact 2x world pixels in {zoomed} close-ups.")
     streets = {}
     for d, v, weather, hour, q in itertools.product(
         WORLD, VIEWS, WEATHER, HOURS, GRADE

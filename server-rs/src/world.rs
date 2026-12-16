@@ -7,6 +7,7 @@ use std::sync::LazyLock;
 mod actions;
 mod collision;
 mod economy;
+mod spar;
 mod town;
 use actions::*;
 use town::*;
@@ -59,10 +60,11 @@ struct Pos {
 }
 impl Pos {
     fn of(v: &Value) -> Self {
+        let d = whole(&v["d"]).filter(|i| (0..8).contains(i)).unwrap_or(6) as usize;
         Self {
-            d: whole(&v["d"]).filter(|i| (0..8).contains(i)).unwrap_or(6) as usize,
+            d,
             inside: whole(&v["inside"])
-                .filter(|i| (-1..=12).contains(i))
+                .filter(|&i| (-1..=12).contains(&i) || (d == spar::HARBOR && i == spar::BAY))
                 .unwrap_or(-1),
             x: v["x"].as_f64().unwrap_or(720.),
             y: v["y"].as_f64().unwrap_or(218.),
@@ -133,6 +135,7 @@ pub struct Player {
     trip: Option<(usize, u64)>,
     dialog: Option<Dialogue>,
     game: Option<(u64, f64)>,
+    spar: Option<spar::Bout>,
     next_action: u64,
     next_dance: u64,
 }
@@ -156,24 +159,34 @@ impl Player {
         if i.seq <= self.inputs.back().map_or(self.ack, |last| last.seq) {
             return;
         }
+        // Keep acknowledging input while the player is in the ring. A burst
+        // of held movement must not walk them away when the panel closes.
+        if self.spar.is_some() {
+            self.ack = i.seq;
+            return;
+        }
         if self.inputs.len() == 6 {
             self.inputs.pop_front();
         }
         self.inputs.push_back(i);
     }
-    fn relocate(&mut self, inside: i64, x: i64, y: i64) {
-        self.data["inside"] = json!(inside);
-        self.data["x"] = json!(x);
-        self.data["y"] = json!(y);
-        self.data["dir"] = json!(270);
+    fn stop_motion(&mut self) {
         if let Some(last) = self.inputs.back() {
             self.ack = last.seq;
         }
         self.inputs.clear();
         self.movement = Input::default();
         self.emote.clear();
+    }
+    fn relocate(&mut self, inside: i64, x: i64, y: i64) {
+        self.data["inside"] = json!(inside);
+        self.data["x"] = json!(x);
+        self.data["y"] = json!(y);
+        self.data["dir"] = json!(270);
+        self.stop_motion();
         self.dialog = None;
         self.game = None;
+        self.spar = None;
         self.dirty = true;
     }
     fn move_one(&mut self) {
@@ -239,6 +252,9 @@ impl Player {
             v["shuffleEnd"] = json!(self.emote_end);
         }
         v["chat"] = json!(self.chat);
+        if let Some(bout) = &self.spar {
+            v["sparFoe"] = json!(bout.foe);
+        }
         v
     }
 }
@@ -280,6 +296,7 @@ impl World {
             }
         }
         economy::restore_wallet(&mut data);
+        spar::restore_record(&mut data);
         let p = Pos::of(&data);
         let (x, y) = collision::layout(p.inside).restore(p.x, p.y);
         data["d"] = json!(p.d);
@@ -346,9 +363,12 @@ impl World {
         if !self.players.contains_key(&id) {
             return;
         }
+        let now = self.tick;
         match m["t"].as_str().unwrap_or("") {
             "input" => self.person(id).enqueue(m),
             "wallet" => self.send_wallet(id),
+            "spar" => self.person(id).spar_input(now, m),
+            _ if self.players[&id].spar.is_some() => (),
             "look" => self.set_look(id, m["look"].clone()),
             "travel" => {
                 if let Some(d @ 0..=7) = whole(&m["d"]) {
@@ -392,6 +412,7 @@ impl World {
         self.tick += 1;
         for (&id, c) in &mut self.players {
             c.move_one();
+            c.advance_spar(self.tick);
             if self.tick >= c.emote_end {
                 c.emote.clear();
             }
@@ -480,6 +501,10 @@ impl World {
             "restored":self.lights.iter().filter(|&&lit|lit).count(),"charge":charge,"hint":hint,"action":action,
             "train":train,"drops":drops,"place":place,"story":story});
         state["arcade"] = arcade(c, self.tick);
+        state["sparWins"] = c.data["sparWins"].clone();
+        if let Some(bout) = &c.spar {
+            state["spar"] = bout.snapshot(self.tick);
+        }
         state["doors"] = json!(self.doors[p.d].map(|until| until > self.tick));
         let mut occupancy = [0; 6];
         for c in self.players.values() {

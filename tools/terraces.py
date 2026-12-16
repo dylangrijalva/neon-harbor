@@ -57,6 +57,8 @@ class Deck(Paint):
         self.bevel(t, x - s - 2, y - 6, x + s + 2, y)
         self.bevel(t, x - s - 2, y - h, x + s + 2, y - h + 6)
         self.l(t[5], x - s + 2, y - h + 8, x - s + 2, y - 8)
+        self.l(t[1], x - s + 1, y - h + 7, x + s - 1, y - h + 7)
+        self.l(t[6], x - s + 2, y - h + 8, x - s + 2, y - h + 10)
         self.nail(x, y - h + 4)
         if lit:
             self.lantern(x, y - h - 8, max(6, s - 1), 1, False)
@@ -65,13 +67,18 @@ class Deck(Paint):
         self.r(t[1], x, y - 4, u, y)
         self.l(t[4], x, y - 4, u, y - 4)
         for a in range(x, u - 6, 10):
-            self.r(t[1], a + 1, y - depth, a + 5, y - 5)
+            self.r(ink, a + 1, y - depth, a + 5, y - 5)
+            self.r(t[2], a + 2, y - depth, a + 4, y - 6)
             self.l(t[4], a + 2, y - depth, a + 2, y - 6)
-            self.e(t[2], a + 3, y - depth + 7, 4, 3)
+            self.e(ink, a + 3, y - depth + 7, 4, 3)
+            self.e(t[2], a + 3, y - depth + 7, 3, 2)
             self.e(t[4], a + 2, y - depth + 7, 2, 2)
+            self.l(t[5], a + 1, y - depth + 6, a + 2, y - depth + 6)
             self.r(t[3], a, y - 8, a + 6, y - 6)
         self.bevel(t, x, y - depth - 2, u, y - depth + 3)
-        self.l(t[5], x + 6, y - depth - 1, u - 8, y - depth - 1)
+        for start in range(x + 4, u - 8, 30):
+            self.l(t[5], start, y - depth - 1, start + 7, y - depth - 1)
+            self.l(t[6], start, y - depth - 1, start + 2, y - depth - 1)
 
     def steps(self):
         d = self.d
@@ -86,9 +93,14 @@ class Deck(Paint):
             self.r(t[1], 240 - w - 1, y - 1, 240 + w + 1, y + 4)
             self.r(t[3], 240 - w, y, 240 + w, y + 2)
             self.l(t[4], 240 - w + 1, y, 240 + w - 1, y)
-            for _ in range(5):
-                x = self.i(242 - w, 231 + w)
-                self.l(self.pick([t[2], t[3], t[5]]), x, y + 1, x + self.i(3, 8), y + 1)
+            # The stair noses pick up the two lamps beside the handrails.
+            # Offset stone joints from one tread to the next.
+            self.l(t[2], 241 - w, y + 2, 239 + w, y + 2)
+            for edge in (240 - w + 3, 240 + w - 9):
+                self.l(t[5], edge, y, edge + 5, y)
+            x = 240 + (10 if j % 2 else -12)
+            self.l(t[1], x, y, x, y + 2)
+            self.l(t[4], x + 1, y + 1, x + 3, y + 1)
             self.l(154, 238, y + 1, 242, y + 1)
         for s in (-1, 1):
             self.p(
@@ -255,11 +267,13 @@ class Deck(Paint):
             u = x + 4 + a * 21
             self.bevel(bronze, u, y - 15, u + 18, y - 3)
             self.l(93, u + 3, y - 5, u + 15, y - 13, w=2)
-            for k in range(5):
-                self.e(26, u + 3 + k * 3, y - 21 + self.i(-2, 0), 4)
-                self.e(
-                    (135, 116, 153, 207)[kind], u + 3 + k * 3, y - 22 + self.i(-2, 0), 3
-                )
+            for k in range(4):
+                xx = u + 2 + k * 5
+                yy = y - 22 + self.i(-2, 0)
+                self.e(ink, xx, yy, 4)
+                self.e((135, 116, 153, 207)[kind], xx, yy, 3)
+                self.l(247, xx - 2, yy - 1, xx - 1, yy - 2)
+                self.l(65, xx, yy - 3, xx + 2, yy - 4)
         self.l(207, x, y - 17, x + 68, y - 17)
         self.p(
             26,
@@ -291,9 +305,10 @@ class Deck(Paint):
                 y - 43,
             )
             self.l(t[5], a, y - 43, x + 5 + 8 * k, y - 59)
-            self.e(26, a + 5, y - 41, 6, 6)
+            self.e(ink, a + 5, y - 41, 6, 6)
             self.e(col, a + 5, y - 42, 5, 5)
-            self.l(207, a + 2, y - 39, a + 7, y - 39)
+            self.l(t[2], a + 2, y - 39, a + 7, y - 39)
+            self.l(207, a + 2, y - 41, a + 4, y - 41)
         self.l(207, x - 7, y - 43, x + 76, y - 43)
         self.light(x + 34, y - 29, 51, 29, 2, 0.76)
 
@@ -476,18 +491,23 @@ class Deck(Paint):
             self.l(93, a, y - h, a + s // 3, y - 11)
             self.p(116, a, y - h - 10, a + 10, y - h - 8, a, y - h - 6)
         self.e(207, x - s // 2, y - 9, 2)
-        self.light(x - s // 2, y - 9, 13)
+        self.dot(254, x - s // 2, y - 10)
 
     def harbor(self):
         # Water lanes under the piers, fishing fleet, striped harbor light.
         self.r(64, 0, 79, 479, 160)
-        for j in range(440):
+        # Wave crests and troughs are a single shape. Group them around
+        # the reflected column below the sun, leaving calm water between.
+        for j in range(125):
             x = self.i(-8, 476)
             y = self.i(80, 154)
-            self.l(self.pick((39, 64, 91, 101, 146, 194)), x, y, x + self.i(2, 14), y)
-        for y in range(79, 141):
-            x = self.i(351, 381)
-            self.l(self.pick((176, 194, 211, 232)), x, y, x + self.i(4, 17), y)
+            self.l(39, x, y + 1, x + self.i(5, 11), y + 1)
+            self.l(self.pick((101, 146, 194)), x + 3, y, x + 7, y)
+        for y in range(79, 141, 4):
+            x = self.i(356, 372)
+            self.l(146, x - 4, y + 1, x + 13, y + 1)
+            self.l(211, x, y, x + self.i(4, 10), y)
+            self.l(254, x + 1, y, x + 3, y)
         self.crane(116, 81, 51, slate)
         self.schooner(150, 110, 31)
         self.schooner(389, 109, 43)
@@ -559,11 +579,13 @@ class Deck(Paint):
 
     def falls(self, x, y, w, h):
         self.r(39, x, y, x + w, y + h)
-        for j in range(w):
-            k = self.pick((64, 77, 101, 122, 146, 194, 211))
-            self.l(k, x + j, y, x + j, y + h)
+        for j in range(1, w - 2, 5):
+            a = x + j
+            self.r(77, a, y, min(a + 3, x + w - 1), y + h)
+            self.r(self.pick((122, 146, 194)), a, y, a + 1, y + h)
             b = y + self.i(3, h - 6)
-            self.l(222, x + j, b, x + j, b + self.i(2, 6))
+            self.l(240, a, b, a, b + 4)
+            self.l(194, a + 2, b + 1, a + 2, b + 3)
         for a in range(x, x + w + 1, 5):
             self.e(194, a, y + h, 6, self.i(2, 4))
             self.e(240, a, y + h - 1, 4, 2)
@@ -683,6 +705,8 @@ class Deck(Paint):
             self.bevel(bronze, u - 14, y - 55, u + 14, y - 26)
             self.r(39, u - 10, y - 51, u + 10, y - 30)
             self.p(91, u - 9, y - 31, u + 4, y - 51, u + 9, y - 51, u - 5, y - 31)
+            self.l(211, u - 4, y - 37, u + 2, y - 46)
+            self.l(224, u, y - 36, u + 3, y - 40)
             self.l(207, u - 10, y - 51, u + 10, y - 51)
             self.e(26, u, y - 14, 8)
             self.e(226, u, y - 15, 5)
@@ -733,12 +757,16 @@ class Deck(Paint):
             self.lantern(x, 53, 9, 1)
 
     def balloon(self, x, y, r, t):
-        self.e(t[0], x, y, r + 2, r + 4)
+        self.e(ink, x, y, r + 2, r + 4)
         self.e(t[3], x, y, r, r + 3)
         self.e(t[5], x - 2, y - 1, r - 4, r + 1)
         self.e(t[3], x + 2, y, r // 2, r + 2)
         self.e(t[5], x, y, r // 4, r + 2)
         self.arc(t[6], x, y, r - 2, r + 1, 182, 266, w=2)
+        self.arc(t[2], x, y, r - 1, r + 2, 12, 82, w=2)
+        self.arc(t[4], x, y, r // 2, r + 1, 112, 227)
+        self.l(t[6], x - 3, y - r + 3, x - 1, y - r + 6)
+        self.l(243, x - r + 5, y - 4, x - r + 6, y - 7)
         for k in (-1, 1):
             self.l(26, x + k * r // 2, y + r, x + 4 * k, y + r + 11)
         self.bevel(bronze, x - 6, y + r + 9, x + 6, y + r + 17)
@@ -909,10 +937,6 @@ class Deck(Paint):
                 self.leaf(x, y, self.pick((-1, 1)), moss, 4)
                 if j % 3 == 0:
                     self.flower(x, y - 2, self.pick((rose, lilac)))
-        for x in (0, 480):
-            self.light(x, 148, 103, 41, 0, 1.1)
-            self.light(x, 238, 127, 98, 0, 0.96)
-        self.light(240, 154, 420, 12, 0, 0.68)
         return self.finish()
 
 

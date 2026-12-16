@@ -51,6 +51,9 @@ Use Left or Right in the bag to view your wallet and the last six receipts.
 Guest play works immediately. Hosts can enable Discord in documentation/DISCORD.md.
 J opens the journal. Ask Tess at Central Station for a delivery, then
 look for Aki in Lantern Market and Sola in Old Harbor.
+For Bellwake Bay, ride to Old Harbor and walk south from Quay Station.
+Press E at the bell and E again beside a rival. Enter starts a match.
+Use Left to strike, Up to guard and Right to dodge. Esc leaves the bout.
 Q opens the emote wheel. Press 9 there for the Citrus Shuffle.
 P opens Harbor Chat for contacts and messages. H offers or accepts a high-five.
 Enter opens chat. Tab switches chat channels. Esc opens settings.

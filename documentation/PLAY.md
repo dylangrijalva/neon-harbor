@@ -48,3 +48,25 @@ For a friend on another network, use a reachable Rust host with TLS and enter it
 To high-five, stand together. One player presses **H** or chooses **High five** on the wheel. The other presses **H** within five seconds. Movement cancels most gestures. Escape closes the wheel. **Voice starts off.** Enable **Nearby voice** in settings, return to play and hold **V** to speak. Releasing V closes capture. The [voice guide](VOICE.md) covers the microphone prompt, distance, room boundaries and privacy.
 
 The left stick moves, right shoulder sprints, south interacts, west performs the contextual action, north opens the bag and left shoulder opens gestures. Select opens the map and Start opens settings. Use a keyboard for text and push-to-talk. Physical controller testing is pending.
+
+## Bellwake Bay
+
+Open the rail map with **M**, select **Old Harbor** and confirm with **Enter**. Walk straight down from Quay Station to the brass bell beside the Bellwake sign. Press **E** to board the ferry.
+
+Walk up to a challenger and press **E** for their introduction. Start with **Enter**. You have three hearts. When a cue lights up, tap its matching key before the gold bar runs out. A correct response costs the rival one heart. A wrong or late response costs you one.
+
+| Cue | Keyboard | Controller |
+| --- | --- | --- |
+| Strike | Left arrow or A | D-pad left |
+| Guard | Up arrow or W | D-pad up |
+| Dodge | Right arrow or D | D-pad right |
+
+| Opponents | Hearts | Time per cue | First win each |
+| --- | ---: | ---: | ---: |
+| Tide Choir pirates · Captain Vesper, Oona, Kiln, Purl, Crick, Flax, Morrow, Dot, Glaze and Rook | 3 | 1.8 s | 8 coins |
+| Lantern Admirals · Solace, Nacre and Bramble | 4 | 1.4 s | 14 coins |
+| Sea Emperors · Fig, Auric, Thaw and Cinder | 5 | 1.1 s | 22 coins |
+
+A star marks each first victory. The counter at the top shows how many of the 17 challengers you’ve beaten. Friends can take on the same challenger at the same time. Each player has their own match, win record and rewards.
+
+**Enter** starts a rematch. **Esc** leaves the match at any time. On a controller, use the bottom face button to meet or start and the right face button to leave. Walk to the gangplank at the bottom center and press **E** to return to Old Harbor.

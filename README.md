@@ -13,7 +13,9 @@
   <a href="marketing/public/assets/teaser.mp4"><strong>▶ Watch One More Stop · 28 seconds</strong></a>
   &nbsp; / &nbsp; <a href="marketing/public/assets/teaser.vtt">Captions</a>
   &nbsp; / &nbsp; <a href="#along-the-tideline">Screenshots</a>
+  &nbsp; / &nbsp; <a href="#spar-at-bellwake-bay">Bellwake Bay</a>
   &nbsp; / &nbsp; <a href="#play-on-mac">Play on Mac</a>
+  &nbsp; / &nbsp; <a href="#inspect-the-city-in-gamemaker">Room Editor</a>
   &nbsp; / &nbsp; <a href="DEVELOPING.md">Developer guide</a>
 </p>
 
@@ -26,6 +28,12 @@ The Tideline Railway connects **eight districts** built around the remains of an
 ## Along the Tideline
 
 Meet under the clock at Central Station, then ride to Lantern Market. At Mikan Grocer, look for the fruit delivery downstairs. Take the stairs to the Roof Nursery to see what grew from a single pip.
+
+[Watch the new lighting in motion · 12 seconds](documentation/lighting-in-motion.png)
+
+The redrawn streets, interiors and terraces use the same dark outlines and crisp blocks of color as the characters and props. On **High** graphics, sunlight catches dust near the windows, rain breaks up neon reflections in Neon Heights, and moonlight glints on the water at Old Harbor. Watch for snow collecting on exposed roofs and railings.
+
+Open **Esc → Settings** to switch between **1×** and **2×** street views or reduce flashes. The camera follows your direction of travel and stops at the edge of each street. Indoors and on the decks, the whole room stays in view.
 
 <table>
   <tr>
@@ -47,6 +55,27 @@ Meet under the clock at Central Station, then ride to Lantern Market. At Mikan G
 </table>
 
 [Watch the weather](documentation/WEATHER.md) · [Compare day and night](documentation/visual-reference.md#native-comparison-after-the-redraw) · [Explore all 48 addresses](BUILDINGS.md) · [Browse the artwork](documentation/visual-inventory.md)
+
+## Spar at Bellwake Bay
+
+Press **M** and take the train to **Old Harbor**. Walk south from Quay Station to the [brass bell](documentation/visual/bellwake-ferry.png) and press **E** to board the ferry. On the festival deck, meet [17 original challengers](documentation/visual-inventory.md#bellwake-bay). Start with Captain Vesper near the gangplank or head to the far rail to face the Sea Emperors.
+
+<table>
+  <tr>
+    <td width="50%"><img src="documentation/visual/bellwake-clear.png" width="100%" alt="Seventeen challengers on the compass deck at Bellwake Bay"><br><strong>Bellwake Bay</strong> · Choose a challenger</td>
+    <td width="50%"><img src="documentation/visual/bellwake-guard.png" width="100%" alt="A sparring match with Admiral Nacre showing the guard cue and both heart meters"><br><strong>Lantern Admiral</strong> · Guard before the timer runs out</td>
+  </tr>
+</table>
+
+Press **E** beside a rival, then **Enter** to fight. You have three hearts. Match the cue before the gold bar runs out with **← / A** to strike, **↑ / W** to guard or **→ / D** to dodge. A correct move costs your rival a heart. A wrong or late move costs you one.
+
+| Rivals | Hearts | Time per cue | First win per rival |
+| --- | ---: | ---: | ---: |
+| 10 Tide Choir pirates | 3 | 1.8 s | 8 coins |
+| 3 Lantern Admirals | 4 | 1.4 s | 14 coins |
+| 4 Sea Emperors | 5 | 1.1 s | 22 coins |
+
+Friends can challenge the same rival at the same time. The host tracks each bout separately and saves [first wins](documentation/visual/bellwake-won.png) to your profile. Collect all 17 gold stars to earn **210 coins** in total. Press **Enter** for a free rematch or **Esc** to leave. Press **E** on the gangplank to sail back. [Full roster and controller guide](documentation/PLAY.md#bellwake-bay)
 
 ## Meet the regulars
 
@@ -88,7 +117,7 @@ Press **Enter**, name your character, and use **Space** to cycle through four st
   </tr>
 </table>
 
-Start with **15 coins**. Earn more by finishing deliveries, repairing relays or selling finds. Talk to a shopkeeper with **E** to compare offers. The [coin guide](documentation/ECONOMY.md) lists prices and shows how to earn a Copper cap.
+Start with **15 coins**. Earn more by finishing deliveries, repairing relays, selling finds or winning your first bout against each Bellwake rival. Talk to a shopkeeper with **E** to compare offers. The [coin guide](documentation/ECONOMY.md) lists prices and shows how to earn a Copper cap.
 
 | Controls | In town |
 | --- | --- |
@@ -100,13 +129,44 @@ Start with **15 coins**. Earn more by finishing deliveries, repairing relays or 
 | Q · H | Emote wheel or high five |
 | Esc · F11 | Settings or fullscreen |
 
+## Inspect the city in GameMaker
+
+Open [Eastward-Multiplayer.yyp](Eastward-Multiplayer.yyp) and expand **Rooms** in the Asset Browser. The eight district folders contain **113 playable rooms** with editable tilemaps and **1,664 placed instances**. The separate `rm_neon_harbor` startup room holds the persistent controller.
+
+| Open in the Room Editor | What to inspect |
+| --- | --- |
+| [`rm_central_station_street`](rooms/rm_central_station_street/) | Shopfronts, street furniture, lights and crossings |
+| [`rm_central_station_04_1f_last_train_ramen`](rooms/rm_central_station_04_1f_last_train_ramen/) | Counter, shopkeeper, stairs and exit |
+| [`rm_old_harbor_street`](rooms/rm_old_harbor_street/) | The ferry bell on the Signs layer |
+| [`rm_old_harbor_bellwake_bay`](rooms/rm_old_harbor_bellwake_bay/) | All 17 challengers on the Residents layer, the player spawn and capstan collisions |
+
+The editor shows starting positions and idle poses. The Rust host synchronizes live players, movement and rewards. When moving a challenger, update the matching coordinates in [the roster](data/bellwake.json) too.
+
+To browse without the IDE, run `npm run rooms:inspect` with Node 24 and open `dist/NeonHarbor-Rooms.html`. Select an object for its instance name, frame and coordinates. Toggle **Collisions** to see the footprints. The [room editing guide](DEVELOPING.md#inspect-and-edit-a-room) explains which changes affect live play.
+
+[![Lantern Market with a bench selected, its coordinates and the room layer controls](documentation/room-inspector.png)](DEVELOPING.md#inspect-and-edit-a-room)
+
 ## Work on the project
 
-Neon Harbor draws the city on a **480 × 270** grid. The streets, 96 interiors, eight terraces, character layers and station signs share a [256-color palette](art/palette.hex). The game streams **26 GameMaker tilesets** and shares [collision layouts](data/tilemaps.json) between the client and the Rust host. After [setting up the drawing tools](DEVELOPING.md#edit-an-asset), run `npm run art` to regenerate the images and GameMaker resources. A normal build uses the included files. After a full gallery capture, `npm run review` creates an offline tour of 366 verified native views in `dist/NeonHarbor-Visual-Review.html`.
+Neon Harbor draws on a **480 × 270** grid. Eight streets, 96 interiors, eight terraces and the Bellwake deck share a [256-color palette](art/palette.hex) with the characters, effects and interface. The game streams **27 GameMaker tilesets**. The client and Rust host use the same [collision layouts](data/tilemaps.json).
+
+The checkout includes the artwork and GameMaker resources. After [setting up the drawing tools](DEVELOPING.md#edit-an-asset), run `npm run art` to regenerate them. Regular imports preserve room edits.
+
+With [both binaries built](DEVELOPING.md#build-the-game-on-apple-silicon), run the Bellwake playtest and build the offline tour from **5,250 native captures**.
+
+```sh
+bash tests/bellwake.sh
+bash tests/gallery.sh --full --output .build/visual-redraw
+npm run review
+open dist/NeonHarbor-Visual-Review.html
+```
+
+The tour includes **394 views**. Choose Bellwake Bay to see all 17 introductions, compare the deck in different weather and inspect the sparring cues.
 
 | Start here | What you’ll find |
 | --- | --- |
 | [Tilesets and movement](DEVELOPING.md#edit-a-tileset-or-collision) | Room grids, collision footprints and movement tests |
+| [Bellwake Bay](DEVELOPING.md#bellwake-bay) | Challenger placement, character poses, cue timing and rewards |
 | [Development](DEVELOPING.md) | Build steps, source map, editing recipes and tests |
 | [Marketing page and wishlist](marketing/README.md) | Run the site with `npm run marketing` on Node 24 |
 | [City directory](BUILDINGS.md) | Buildings, upstairs layouts and clues |

@@ -70,11 +70,10 @@ function nh_upper(_site, _t) {
             break;
         case 7:
             _lamp = 349; _height = 99;_tint = #98d4f6;
-            // The open channel is between the desk ornaments and telescope.
-            var _boat = 253 + round(16 * sin(_t * .28));
-            nh_detail_frame(56 + floor(_t * 4) mod 8, _flip ? 479 - _boat : _boat, 107, 0.52);
             break;
     }
+    nh_window_boats(_t, _flip);
+    nh_interior_machines(_t);
     nh_glow(_flip ? 480 - _lamp : _lamp, _height, 43, _tint, 0.27 + 0.04 * sin(_t * 3));
 }
 
@@ -154,15 +153,19 @@ function nh_stitch(_tile, _x, _y, _thread, _trim, _width = 1) {
     }
 }
 
-function nh_house_runner(_site, _up, _tile) {
+function nh_house_runner(_runner) {
+    // One frame per address, with the upstairs set immediately after it.
+    var _frame = floor(_runner.image_index);
+    var _site = buildings[_frame mod array_length(buildings)];
+    var _up = _frame >= array_length(buildings);
+    var _tile = nh_house_stitches(_site);
     // A 2:1 stitch on the floor matches a square on a vertical cabinet face.
     static _cloth = [(#6a2631), #532f19, #38275d, #2d4463, #1d3738, #2f4b35, #17254c, #47366c];
     static _trim = [(#ff864b), #db995f, #f89ba5, #68c7cd, #86c6b6, #a4b870, #83abdc, #b5aefc];
     var _d = _site.d;
     var _edge = _trim[_d], _thread = _up ? #e0b566 : #ffd4a7;
     var _w = 61 + 6 * (_site.door mod 3);
-    var _x = _up ? 212 + (_site.door * 13 + _d * 19) mod 57 : 240;
-    var _y = _up ? 222 : max(225, nh_floor_y(138) + 13);
+    var _x = _runner.x, _y = _runner.y;
     draw_set_alpha(.67);
     draw_set_color(ink);
     draw_rectangle(_x - _w, _y - 10, _x + _w, _y + 11, false);
@@ -188,70 +191,90 @@ function nh_house_runner(_site, _up, _tile) {
     draw_set_alpha(1);
 }
 
+function nh_draw_staircase(_stair, _site, _up, _close) {
+    var _x = _stair.x, _y = _stair.y;
+    var _label_y = _y - (_up ? 54 : 74);
+    var _light = _close ? sea : yellow;
+    if (_stair.image_index == 16) {
+        // Flat threshold. Keep the painted stairs and machine fronts unobscured.
+        _label_y = _y - nh_floor_y(158) + (_site.kind == "hotel" ? 102 : nh_floor_y(138) - 10);
+        draw_set_color(ink);
+        draw_rectangle(_x - 21, _y - 5, _x + 21, _y + 4, false);
+        draw_set_color(#2d4463);
+        draw_rectangle(_x - 20, _y - 4, _x + 20, _y + 3, false);
+        draw_set_color(_light);
+        for (var _k = -1; _k <= 1; _k++) {
+            var _u = _x + 12 * _k;
+            draw_line(_u - 4, _y + 1, _u, _y - 2);
+            draw_line(_u, _y - 2, _u + 4, _y + 1);
+        }
+        nh_glow(_x, _y, 21, _light, _close ? .41 : .13);
+    } else {
+        nh_contact(_x, _y, 26, 6);
+        draw_sprite(_stair.sprite_index, _stair.image_index, _x, _y);
+        nh_glow(_x, _y - 20, 31, _light, _close ? .49 : .19);
+    }
+    if (!_close) {
+        nh_box(_x - 16, _label_y, 32, 12, ink, slate);
+        nh_center(_x, _label_y + 2, _up ? "1F  v" : "2F  ^", cream);
+    }
+}
+
+function nh_draw_clue(_display, _inspect, _t) {
+    var _x = _display.x, _y = _display.y;
+    nh_contact(_x, _y, 23, 5);
+    // Keep translucent props separate until the scene's final palette pass.
+    var _frame = floor(_display.image_index);
+    var _site = buildings[_frame mod array_length(buildings)];
+    var _up = _frame >= array_length(buildings);
+    nh_life_cell(16 + (_site.d + _site.door * 3) mod 8, _x, _y);
+    nh_life_cell(24 + (_up ? _site.upperProp : _site.groundProp), _x, _y);
+    nh_inlay(_x - 6, _y - 16, 13, 11, ink, 2);
+    nh_stitch(nh_house_stitches(_site), _x, _y - 11, #e0b566, sea);
+    var _yf = _y - 52 + round(sin(_t * 2) * 2);
+    var _c = _inspect ? sea : yellow;
+    draw_set_color(ink);
+    draw_circle(_x, _yf, 4, false);
+    draw_set_color(_c);
+    draw_line(_x - 3, _yf, _x + 3, _yf);
+    draw_line(_x, _yf - 3, _x, _yf + 3);
+    nh_glow(_x, _yf, 16, _c, .37);
+}
+
 function nh_fixtures(_site, _up, _t) {
-    var _style = (_site.d + _site.door * 3) mod 8;
-    var _x = nh_floor_x(96), _y = nh_floor_y(138);
-    var _steps = nh_floor_x(392);
+    // Server interaction radii use logical floor coordinates. The native
+    // instances are projected positions and can be moved in the room editor.
     var _close = point_distance(px, py, 392, 158) <= 38;
     var _inspect = point_distance(px, py, 96, 168) <= 35;
     var _busker = !_up && _site.kind == "station" && (snap.weather == "heavy" || snap.weather == "storm");
-    var _tile = nh_house_stitches(_site);
-    nh_house_runner(_site, _up, _tile);
-    var _ly = _y - (_up ? 54 : 74);
-    var _light = _close ? sea : yellow;
-    if (!_up && (_site.kind == "hotel" || _site.kind == "laundry" || _site.kind == "arcade")) {
-        // Keep the painted hotel stairs and the working fronts of the
-        // machines visible. Mark the landing at the actual interaction point.
-        var _landing = nh_floor_y(158);
-        _ly = _site.kind == "hotel" ? 102 : _y - 10;
-        draw_set_color(ink);
-        draw_rectangle(_steps - 21, _landing - 5, _steps + 21, _landing + 4, false);
-        draw_set_color(#2d4463);
-        draw_rectangle(_steps - 20, _landing - 4, _steps + 20, _landing + 3, false);
-        draw_set_color(_light);
-        for (var _k = -1; _k <= 1; _k++) {
-            var _u = _steps + 12 * _k;
-            draw_line(_u - 4, _landing + 1, _u, _landing - 2);
-            draw_line(_u, _landing - 2, _u + 4, _landing + 1);
-        }
-        nh_glow(_steps, _landing, 21, _light, _close ? .41 : .13);
-    } else {
-        nh_contact(_steps, _y, 26, 6);
-        nh_life_cell((_up ? 8 : 0) + _style, _steps, _y);
-        nh_glow(_steps, _y - 20, 31, _light, _close ? 0.49 : 0.19);
-    }
+    var _runners = nh_room_instances(obj_house_runner);
+    for (var _i = 0; _i < array_length(_runners); _i++) nh_house_runner(_runners[_i]);
+
+    var _stairs = nh_room_instances(obj_staircase);
+    for (var _i = 0; _i < array_length(_stairs); _i++) nh_draw_staircase(_stairs[_i], _site, _up, _close);
+
     if (!_busker) {
-        nh_contact(_x, _y, 23, 5);
-        nh_life_cell(16 + _style, _x, _y);
-        nh_life_cell(24 + (_up?_site.upperProp:_site.groundProp), _x, _y);
-        nh_inlay(_x - 6, _y - 16, 13, 11, ink, 2);
-        nh_stitch(_tile, _x, _y - 11, #e0b566, sea);
-        var _yf = _y - 52 + round(sin(_t * 2) * 2);
-        var _c = _inspect ? sea : yellow;
-        draw_set_color(ink);
-        draw_circle(_x, _yf, 4, false);
-        draw_set_color(_c);
-        draw_line(_x - 3, _yf, _x + 3, _yf);
-        draw_line(_x, _yf - 3, _x, _yf + 3);
-        nh_glow(_x, _yf, 16, _c, .37);
+        var _displays = nh_room_instances(obj_clue_display);
+        for (var _i = 0; _i < array_length(_displays); _i++) nh_draw_clue(_displays[_i], _inspect, _t);
     }
-    if (!_close) {
-        // Tiny floor sign. The nearby contextual prompt uses the bound key.
-        nh_box(_steps - 16, _ly, 32, 12, ink, slate);
-        nh_center(_steps, _ly + 2, _up ? "1F  v" : "2F  ^", cream);
+    var _exits = nh_room_instances(obj_room_exit);
+    for (var _i = 0; _i < array_length(_exits); _i++) {
+        var _sign = _exits[_i];
+        var _label = _sign.image_index == 1 ? "v   DOWNSTAIRS   v" : "v   EXIT   v";
+        var _w = nh_len(_label) + 16;
+        nh_box(_sign.x - _w * .5, _sign.y, _w, 14, ink, #866240);
+        nh_center(_sign.x, _sign.y + 2, _label, #ffe98d);
     }
-    var _label = _up ? "v   DOWNSTAIRS   v" : "v   EXIT   v";
-    var _w = nh_len(_label) + 16;
-    nh_box(240 - _w * .5, 246, _w, 14, ink, #866240);
-    nh_center(240, 248, _label, #ffe98d);
 }
 
 function nh_door_activity(_d, _cx, _cy) {
     if (is_undefined(snap) || !variable_struct_exists(snap, "doors")) return;
-    for (var _i = 0; _i < 6; _i++) {
-        var _x = 120 + _i * 240 - _cx;
+    var _doors = nh_room_instances(obj_street_door);
+    for (var _n = 0; _n < array_length(_doors); _n++) {
+        var _door = _doors[_n];
+        var _i = _door.image_index mod 6;
+        var _x = _door.x - _cx, _y = _door.y - _cy;
         if (_x < -50 || _x > 530) continue;
-        var _y = 174 - _cy;
         var _count = snap.occupancy[_i];
         if (snap.doors[_i]) {
             // Occupied entrances open onto a lit sill and a recessed landing.
@@ -276,7 +299,7 @@ function nh_door_activity(_d, _cx, _cy) {
             nh_box(_x + 17, _y - 48, 19, 11, ink, sea);
             nh_center(_x + 26, _y - 47, string(_count), sea);
         }
-        if (abs(px - _cx - _x) <= 42 && py <= 213) {
+        if (abs(px - _door.x) <= 42 && py <= _door.y + 39) {
             var _label = buildings[_d * 6 + _i].name;
             var _w = nh_len(_label) + 15;
             // Allow for a raised canopy with a plate above it. At 2× the
@@ -288,14 +311,15 @@ function nh_door_activity(_d, _cx, _cy) {
     }
     // The two market passages open only for the evening shift.
     if (snap.minutes >= 1020 && snap.minutes < 1380) {
-        for (var _k = 0; _k < 2; _k++) {
-            var _wx = 240 + 960 * _k;
-            var _x = _wx - _cx;
+        var _gates = nh_room_instances(obj_courtyard_gate);
+        for (var _k = 0; _k < array_length(_gates); _k++) {
+            var _gate = _gates[_k];
+            var _x = _gate.x - _cx, _y = _gate.y - _cy;
             if (_x < -42 || _x > 522) continue;
-            nh_life_cell(40 + _d, _x, 175 - _cy);
-            nh_glow(_x, 154 - _cy, 26, yellow, .26);
-            if (abs(px - _wx) < 83) {
-                var _sy = (zoom == 1 ? 101 : 107) - _cy;
+            nh_street_sprite(_gate, _cx, _cy);
+            nh_glow(_x, _y - 21, 26, yellow, .26);
+            if (abs(px - _gate.x) < 83) {
+                var _sy = _y - (zoom == 1 ? 74 : 68);
                 nh_box(_x - 32, _sy, 64, 13, ink, yellow);
                 nh_center(_x, _sy + 2, "COURTYARD", yellow);
             }
@@ -329,30 +353,33 @@ function nh_job_detail(_p, _x, _y, _t) {
 
 // All clients use the same deceleration curve and signal phases. At red the
 // bumper waits just short of the crossing until the next cycle begins.
-function nh_crossing(_d, _cx, _cy, _px, _py, _t) {
+function nh_crossing(_cx, _cy, _px, _py, _t) {
     if (!is_undefined(snap) && variable_struct_exists(snap, "signal")) {
         var _s = snap.signal == "green" ? 2 : (snap.signal == "amber" ? 1 : 0);
-        for (var _i = 0; _i < 3; _i++) {
-            var _wx = 240 + 480 * _i + 40;
-            var _x = _wx - _cx;
+        var _signals = nh_room_instances(obj_traffic_signal);
+        for (var _i = 0; _i < array_length(_signals); _i++) {
+            var _signal = _signals[_i];
+            var _x = _signal.x - _cx, _y = _signal.y - _cy;
             if (_x < -18 || _x > 498) continue;
-            var _alpha = abs(_px - _wx) < 17 && _py >= 209 && _py < 265 ? .34 : 1;
-            nh_life_cell(34 + _s, _x, 264 - _cy, _alpha);
-            nh_glow(_x, 226 - _cy + _s * 8, 10, _s == 2 ? sea : (_s == 1 ? yellow : rose), .35 * _alpha);
+            var _alpha = abs(_px - _signal.x) < 17 && _py >= _signal.y - 55 && _py <= _signal.y ? .34 : 1;
+            nh_life_cell(34 + _s, _x, _y, _alpha);
+            nh_glow(_x, _y - 38 + _s * 8, 10, _s == 2 ? sea : (_s == 1 ? yellow : rose), .35 * _alpha);
         }
         _t = snap.tick / 30;
     }
-    if (_d == 0 || _d == 1 || _d == 2 || _d == 6) {
-        var _p = min(1, (_t mod 10) / 6);
-        var _dist = _p * _p * (3 - 2 * _p);
-        var _vehicle = 185 + 480 * _dist - _cx;
-        for (var _i = -1; _i <= 2; _i++) {
-            if ((_i + floor(_t / 10)) mod 2 != 0) continue;
-            var _x = _vehicle + 480 * _i;
-            if (_x < -48 || _x > 528) continue;
-            var _fade = abs(_px - _cx - _x) < 60 && _py > 254 ? .34 : 1;
-            nh_prop_cell(88 + _d, _x, 302 - _cy, 1, _fade);
-            nh_glow(_x + 39, 282 - _cy, 22, yellow, .27 * _fade);
-        }
+    var _cars = nh_room_instances(obj_traffic);
+    var _p = min(1, (_t mod 10) / 6);
+    var _travel = 480 * _p * _p * (3 - 2 * _p);
+    for (var _i = 0; _i < array_length(_cars); _i++) {
+        var _car = _cars[_i];
+        var _world_x = _car.x + _travel;
+        // Alternate departures. In the opposite phase the easternmost
+        // car enters from the west, one street-width behind its room anchor.
+        var _west = (_i + floor(_t / 10)) mod 2 != 0;
+        var _x = _world_x - _cx - (_west ? 1440 : 0), _y = _car.y - _cy;
+        if (_x < -48 || _x > 528) continue;
+        var _fade = abs(_px - _cx - _x) < 60 && _py > _car.y - 48 ? .34 : 1;
+        draw_sprite_ext(_car.sprite_index, _car.image_index, round(_x), _y, 1, 1, 0, c_white, _fade);
+        nh_glow(_x + 39, _y - 20, 22, yellow, .27 * _fade);
     }
 }

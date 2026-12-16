@@ -22,6 +22,7 @@ def environment_pages():
         yield f"quay{district}", f"tiles_{name}_street", "street"
         yield f"floor{district}", f"tiles_{name}_ground_floors", "indoor"
         yield f"loft{district}", f"tiles_{name}_upper_floors", "indoor"
+    yield "bellwake", "tiles_bellwake_deck", "bellwake"
     yield "sheetj", "tiles_west_terraces", "terrace"
     yield "sheetk", "tiles_east_terraces", "terrace"
 
@@ -77,16 +78,4 @@ def register_tileset(key, sprite, sheet, texture_group, gm, res, register):
             tile_count=count,
         ),
         "Tilesets",
-    )
-
-
-def gml_layouts():
-    layout = json.dumps(LAYOUTS, indent=4)
-    groups = []
-    for prefix in ("quay", "floor", "loft", "sheet"):
-        names = [name for key, (name, _) in PAGES.items() if key.startswith(prefix)]
-        groups.append("[\n        " + ",\n        ".join(names) + "\n    ]")
-    return (
-        f"function nh_tile_layouts() {{ return {layout}; }}\n"
-        "function nh_tileset_pages() {\n    return [" + ", ".join(groups) + "];\n}\n"
     )

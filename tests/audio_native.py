@@ -140,9 +140,21 @@ def read_yy(path):
     return json.loads(re.sub(r",\s*([}\]])", r"\1", (ROOT / path).read_text()))
 
 
+def bootstrap_project():
+    """The isolated probes copy only the bootstrap room, never the world."""
+    project = read_yy("Eastward-Multiplayer.yyp")
+    project["RoomOrderNodes"] = [
+        node
+        for node in project["RoomOrderNodes"]
+        if node["roomId"]["name"] == "rm_neon_harbor"
+    ]
+    assert len(project["RoomOrderNodes"]) == 1
+    return project
+
+
 def setup(work):
     yyp = "Eastward-Multiplayer.yyp"
-    project = read_yy(yyp)
+    project = bootstrap_project()
     project["IncludedFiles"] = []
     project["resources"] = [
         res
@@ -151,7 +163,12 @@ def setup(work):
         or res["id"]["name"] in ("scr_audio_mixer", "rm_neon_harbor")
     ]
     (work / yyp).write_text(json.dumps(project))
-    for folder in ("options", "sounds", "scripts/scr_audio_mixer", "rooms/rm_neon_harbor"):
+    for folder in (
+        "options",
+        "sounds",
+        "scripts/scr_audio_mixer",
+        "rooms/rm_neon_harbor",
+    ):
         shutil.copytree(ROOT / folder, work / folder)
     room = "rooms/rm_neon_harbor/rm_neon_harbor.yy"
     probe = read_yy(room)

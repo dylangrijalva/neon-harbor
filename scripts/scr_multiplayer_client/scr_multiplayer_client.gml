@@ -73,6 +73,7 @@ function nh_snapshot(_s) {
     var _me = undefined;
     for (var _k = 0;_k < array_length(_s.players);_k++) if (_s.players[_k].id == my_id) _me = _s.players[_k];
     if (is_undefined(_me)) return;
+    if (_me.inside == 13 && variable_struct_exists(_s, "spar")) nh_spar_sync(_s.spar);
     var _changed = is_undefined(hero) || hero.d != _me.d || hero.inside != _me.inside;
     if (_changed) {
         nh_load_area(_me.d, _me.inside);
@@ -82,6 +83,7 @@ function nh_snapshot(_s) {
 
         }
         if (panel == "phone")keyboard_string = "";
+        if (_me.inside == 13) ttl = 0;
         pending = [];
         roster = [];
         fade = 1;

@@ -1,48 +1,50 @@
-// Only the active map is resident. A hidden layer lets the lighting passes
-// draw it at the same snapped origin as actors, foreground and weather.
+// The persistent controller survives travel. All placeable instances belong
+// to the current GMRoom, so cached IDs must never cross a room boundary.
 function nh_init_tilemaps() {
     world_layouts = nh_tile_layouts();
-    tileset_pages = nh_tileset_pages();
-    scenery_layer = layer_create(100, "Scenery");
-    layer_set_visible(scenery_layer, false);
+    world_rooms = nh_room_directory();
+    target_room = room;
     scenery_map = -1;
+    room_placements = {};
 }
 
 function nh_room_layout(_inside) {
     if (_inside < 0) return world_layouts.street;
+    if (_inside == 13) return world_layouts.bellwake;
     if (_inside == 6) return world_layouts.terrace;
     return world_layouts.indoor;
 }
 
-function nh_load_tilemap(_district, _inside) {
-    var _layout = nh_room_layout(_inside);
-    var _page = _district;
-    var _slot = 0;
-    var _bank = 0;
-    var _mirror = false;
-    if (_inside == 6) {
-        _bank = 3;
-        _page = _district div 4;
-        _slot = _district mod 4;
-    } else if (_inside >= 0) {
-        _bank = _inside >= 7 ? 2 : 1;
-        _slot = _inside mod 7;
-        _mirror = _inside >= 7 && (_district + _slot) mod 2 == 1;
-    }
-    var _tiles = tileset_pages[_bank][_page];
-    if (scenery_map != -1) layer_tilemap_destroy(scenery_map);
-    scenery_map = layer_tilemap_create(scenery_layer, 0, 0, _tiles, _layout.columns, _layout.rows);
+function nh_enter_room() {
+    room_placements = {};
+    scenery_map = -1;
+    if (room == rm_neon_harbor) return;
 
-    // The first row is reserved for the empty tile. Mirror both the column
-    // order and each tile so windows stay aligned with the upper-room lights.
-    var _per_row = _inside < 0 ? 1 : (_inside == 6 ? 2 : 3);
-    var _stride = _per_row * _layout.columns;
-    var _start = (_slot div _per_row * _layout.rows + 1) * _stride + (_slot mod _per_row) * _layout.columns;
-    for (var _row = 0; _row < _layout.rows; _row++) {
-        for (var _col = 0; _col < _layout.columns; _col++) {
-            var _index = _start + _row * _stride + _col;
-            var _dest = _mirror ? _layout.columns - 1 - _col : _col;
-            tilemap_set(scenery_map, _mirror ? tile_set_mirror(_index, true) : _index, _dest, _row);
-        }
+    // The custom renderer draws the native tilemap, animated props and
+    // network actors in depth order on a single lit 480 x 270 surface.
+    scenery_map = layer_tilemap_get_id("Scenery");
+    layer_set_visible("Scenery", false);
+    with (obj_room_placement) {
+        visible = false;
+        image_speed = 0;
     }
+    if (test_mode != "") show_debug_message("ROOM " + room_get_name(room));
+}
+
+// Keep street variants in world order even if the IDE's creation order
+// changes when an artist copies or moves an instance.
+function nh_room_instances(_object) {
+    var _key = object_get_name(_object);
+    if (!variable_struct_exists(room_placements, _key)) {
+        var _items = [];
+        var _count = instance_number(_object);
+        for (var _i = 0; _i < _count; _i++) {
+            array_push(_items, instance_find(_object, _i));
+        }
+        array_sort(_items, function(_a, _b) {
+            return sign(_a.x - _b.x);
+        });
+        variable_struct_set(room_placements, _key, _items);
+    }
+    return variable_struct_get(room_placements, _key);
 }

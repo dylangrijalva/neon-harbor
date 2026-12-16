@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neon Harbor · Room inspector</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --sky: #a2c1d5;
+      --sun: #f6d86a;
+      --mint: #86e3b6;
+      --edge: #3f2f53;
+    }
+    body {
+      margin: 0;
+      background: #0c0e25;
+      color: #e6e9de;
+      font:
+        15px system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1800px;
+      margin: auto;
+      padding: 24px clamp(12px, 3vw, 54px);
+    }
+    header,
+    .bar,
+    .strip,
+    .layers,
+    label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header {
+      justify-content: space-between;
+      padding-bottom: 20px;
+    }
+    h1 {
+      font-size: 21px;
+      margin: 0;
+    }
+    h1 span {
+      color: var(--sun);
+    }
+    output,
+    code,
+    small,
+    b {
+      font:
+        13px ui-monospace,
+        monospace;
+    }
+    output,
+    small {
+      color: var(--sky);
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      background: #1a113e;
+      border: 1px solid #5f8697;
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: 4px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--sun);
+      color: var(--sun);
+    }
+    :focus-visible {
+      outline: 2px solid var(--sun);
+    }
+    #size {
+      margin-left: auto;
+    }
+    .strip {
+      justify-content: space-between;
+      margin: 18px 0 10px;
+      overflow-wrap: anywhere;
+    }
+    code {
+      color: var(--mint);
+    }
+    .stage {
+      overflow: auto;
+      background: #000112;
+      box-shadow: 0 0 0 1px var(--edge);
+      padding: 14px;
+      max-height: 72vh;
+    }
+    canvas {
+      display: block;
+      margin: auto;
+      image-rendering: pixelated;
+      cursor: crosshair;
+      touch-action: pan-x pan-y;
+    }
+    #detail {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      color: var(--sun);
+      border-bottom: 1px solid var(--edge);
+    }
+    .layers {
+      gap: 6px 19px;
+      margin: 12px 0;
+    }
+    label {
+      gap: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      min-height: 30px;
+    }
+    input {
+      accent-color: var(--mint);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+    b {
+      color: var(--sky);
+    }
+    p {
+      color: var(--sky);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+  </style>
+  <main>
+    <header>
+      <h1><span>Neon Harbor</span> &nbsp; Room inspector</h1>
+      <output id="count"></output>
+    </header>
+    <div class="bar">
+      <button id="prev" aria-label="Previous room">←</button>
+      <button id="next" aria-label="Next room">→</button>
+      <select id="district" aria-label="District"></select>
+      <select id="place" aria-label="Location"></select>
+      <select id="size" aria-label="Zoom">
+        <option value="0">Fit</option>
+        <option value="1">1×</option>
+        <option value="2">2×</option>
+        <option value="3">3×</option>
+      </select>
+      <label><input id="grid" type="checkbox" />Grid</label>
+    </div>
+    <div class="strip"><code id="name"></code><small id="dimensions"></small></div>
+    <div class="stage"><canvas aria-label="Room layer preview"></canvas></div>
+    <output id="detail" aria-live="polite"></output>
+    <div class="layers"></div>
+    <p>
+      Select a visible object to see its GameMaker instance and origin. Use the arrow keys to change rooms.
+      The poses here show the saved layout. In play, the server controls arrivals and movement.
+    </p>
+  </main>
+  <script id="project" type="application/json">
+    /* ROOM_DATA */
+  </script>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const { rooms, images } = JSON.parse($('#project').textContent);
+    const canvas = $('canvas'),
+      ctx = canvas.getContext('2d');
+    const district = $('#district'),
+      place = $('#place'),
+      size = $('#size'),
+      grid = $('#grid');
+    const textures = new Map();
+    let current = -1,
+      hits = [],
+      selected = null;
+    function load(png) {
+      if (!textures.has(png)) {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + images[png];
+        textures.set(png, image);
+      }
+      return textures.get(png);
+    }
+    function zoom() {
+      const room = rooms[current];
+      const scale = Number(size.value) || Math.min(3, ($('.stage').clientWidth - 28) / room.width);
+      canvas.style.width = Math.floor(room.width * scale) + 'px';
+    }
+    function background(layer) {
+      const { tileWidth: w, tileHeight: h, across, out_columns, cells } = layer;
+      const image = load(layer.png);
+      cells.forEach((cell, n) => {
+        const tile = cell & 0x7ffff;
+        if (!tile) return;
+        const x = (n % across) * w + layer.x,
+          y = Math.floor(n / across) * h + layer.y;
+        ctx.save();
+        ctx.translate(x + w / 2, y + h / 2);
+        if (cell & 0x40000000) ctx.rotate(-Math.PI / 2);
+        ctx.scale(cell & 0x10000000 ? -1 : 1, cell & 0x20000000 ? -1 : 1);
+        ctx.drawImage(
+          image,
+          (tile % out_columns) * w,
+          Math.floor(tile / out_columns) * h,
+          w,
+          h,
+          -w / 2,
+          -h / 2,
+          w,
+          h,
+        );
+        ctx.restore();
+      });
+    }
+    function draw() {
+      const room = rooms[current];
+      ctx.clearRect(0, 0, room.width, room.height);
+      hits = [];
+      for (const layer of [...room.layers].reverse()) {
+        if (!layer.visible) continue;
+        if (layer.cells) {
+          background(layer);
+          continue;
+        }
+        for (const obj of layer.objects) {
+          const image = load(obj.png);
+          ctx.save();
+          ctx.translate(obj.x, obj.y);
+          ctx.rotate((-obj.rotation * Math.PI) / 180);
+          ctx.scale(obj.scaleX, obj.scaleY);
+          ctx.translate(-obj.xorigin, -obj.yorigin);
+          hits.push({ obj, layer: layer.name, transform: ctx.getTransform(), image });
+          ctx.drawImage(image, 0, 0);
+          ctx.restore();
+        }
+      }
+      const bank = room.layers.find((l) => l.cells);
+      if (grid.checked) {
+        ctx.fillStyle = '#ceffff42';
+        for (let x = 0; x < room.width; x += bank.tileWidth) ctx.fillRect(x, 0, 1, room.height);
+        for (let y = 0; y < room.height; y += bank.tileHeight) ctx.fillRect(0, y, room.width, 1);
+      }
+      const hit = hits.find((h) => h.obj === selected);
+      const info = $('#detail');
+      if (!hit) {
+        info.textContent = 'Select an object to inspect its position.';
+        return;
+      }
+      const { obj, layer, image, transform } = hit;
+      info.textContent = [
+        obj.object,
+        obj.name,
+        layer,
+        'x ' + obj.x + '  y ' + obj.y,
+        'Frame ' + obj.imageIndex,
+      ].join('   ·   ');
+      ctx.save();
+      ctx.setTransform(transform);
+      ctx.strokeStyle = '#f6d86a';
+      ctx.strokeRect(-0.5, -0.5, image.width + 1, image.height + 1);
+      ctx.restore();
+      ctx.fillStyle = '#f6d86a';
+      ctx.fillRect(obj.x - 2, obj.y, 5, 1);
+      ctx.fillRect(obj.x, obj.y - 2, 1, 5);
+    }
+    canvas.onclick = (e) => {
+      const box = canvas.getBoundingClientRect();
+      const point = new DOMPoint(
+        ((e.clientX - box.left) * canvas.width) / box.width,
+        ((e.clientY - box.top) * canvas.height) / box.height,
+      );
+      const sample = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      const matches = hits
+        .filter(({ transform, image }) => {
+          const p = point.matrixTransform(transform.inverse());
+          if (p.x < 0 || p.y < 0 || p.x >= image.width || p.y >= image.height) return false;
+          sample.clearRect(0, 0, 1, 1);
+          sample.drawImage(image, Math.floor(p.x), Math.floor(p.y), 1, 1, 0, 0, 1, 1);
+          return sample.getImageData(0, 0, 1, 1).data[3] > 0;
+        })
+        .reverse();
+      selected = matches[(matches.findIndex((h) => h.obj === selected) + 1) % matches.length]?.obj;
+      draw();
+      if (!selected) {
+        const bank = rooms[current].layers.find((l) => l.cells);
+        const col = Math.floor((point.x - bank.x) / bank.tileWidth),
+          row = Math.floor((point.y - bank.y) / bank.tileHeight);
+        $('#detail').textContent =
+          bank.bank +
+          '  ·  Column ' +
+          col +
+          '  ·  Row ' +
+          row +
+          '  ·  Tile ' +
+          (bank.cells[row * bank.across + col] & 0x7ffff);
+      }
+    };
+    async function show(index) {
+      current = (index + rooms.length) % rooms.length;
+      const room = rooms[current];
+      selected = null;
+      district.value = room.district;
+      place.replaceChildren();
+      rooms.forEach((r, i) => {
+        if (r.district === room.district) place.add(new Option(r.title, i));
+      });
+      place.value = current;
+      $('#name').textContent = room.name;
+      $('#count').textContent = 'Room ' + (current + 1) + ' / ' + rooms.length;
+      $('#dimensions').textContent =
+        room.width +
+        ' × ' +
+        room.height +
+        '  ·  ' +
+        room.layers.reduce((n, l) => n + (l.objects?.length || 0), 0) +
+        ' instances';
+      $('.layers').replaceChildren();
+      const pending = [];
+      for (const layer of room.layers) {
+        const label = document.createElement('label'),
+          check = document.createElement('input'),
+          count = document.createElement('b');
+        check.type = 'checkbox';
+        check.checked = layer.visible;
+        check.onchange = () => {
+          layer.visible = check.checked;
+          draw();
+        };
+        count.textContent = layer.objects?.length ?? '';
+        label.append(check, layer.name.replace(/([a-z])([A-Z])/g, '$1 $2'), count);
+        $('.layers').append(label);
+        if (layer.png) pending.push(load(layer.png).decode());
+        for (const obj of layer.objects || []) pending.push(load(obj.png).decode());
+      }
+      canvas.width = room.width;
+      canvas.height = room.height;
+      ctx.imageSmoothingEnabled = false;
+      zoom();
+      $('.stage').scrollTo(0, 0);
+      await Promise.all(pending);
+      if (rooms[current] === room) draw();
+    }
+    for (const name of new Set(rooms.map((r) => r.district))) district.add(new Option(name, name));
+    district.onchange = () => show(rooms.findIndex((r) => r.district === district.value));
+    place.onchange = () => show(Number(place.value));
+    $('#next').onclick = () => show(current + 1);
+    $('#prev').onclick = () => show(current - 1);
+    size.onchange = zoom;
+    grid.onchange = draw;
+    window.onresize = zoom;
+    window.onkeydown = (e) => {
+      if (e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowRight') show(current + 1);
+      if (e.key === 'ArrowLeft') show(current - 1);
+    };
+    show(0);
+  </script>
+</html>

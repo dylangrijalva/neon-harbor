@@ -2,14 +2,29 @@ function nh_plates(_cx, _cy, _z, _l, _top) {
     // Work on a separate list. The roster itself stays in feet-depth order.
     // Place the local player and speakers first, then peers and residents.
     var _plates = [], _taken = [], _portraits = [];
+    if (hero.inside == 13) {
+        // Idle names yield to the deck's seventeen faces and their ribbons.
+        var _deck = nh_room_instances(obj_bellwake_challenger);
+        for (var _i = 0; _i < array_length(_deck); _i++) {
+            var _npc = _deck[_i];
+            array_push(_portraits, [_npc.x - 15, _npc.y - 36, _npc.x + 15, _npc.y]);
+            array_push(_portraits, [_npc.x - 28, _npc.y, _npc.x + 28, _npc.y + 15]);
+        }
+    }
     for (var _i = 0;_i < array_length(roster);_i++) {
         var _p = roster[_i], _local = _p.id < 0;
         if (_local && point_distance(_p.x, _p.y, px, py) > 53) continue;
         var _x = (round(_p.sx) - _cx) * _z - _l, _y = (round(_p.sy) - _cy) * _z - _top;
-        if (hero.inside >= 0 && hero.inside != 6 && (_p.id >= 0 || _p.job == "resident" || _p.job == "musician")) {
-            _x = nh_floor_x(round(_p.sx));
-            if (_p.id < 0 && _p.job == "resident") _x = nh_resident_x(_x);
-            _y = (_local && _p.job == "resident") ? nh_floor_y(138) - 2 : nh_floor_y(round(_p.sy));
+        if (hero.inside >= 0 && hero.inside != 6 && hero.inside != 13) {
+            if (_local && _p.job != "musician") {
+                var _position = nh_indoor_npc_position(_p);
+                if (is_undefined(_position)) continue;
+                _x = _position[0];
+                _y = _position[1];
+            } else {
+                _x = nh_floor_x(round(_p.sx));
+                _y = nh_floor_y(round(_p.sy));
+            }
         }
         // Reserve the highest point of the whole animation so the label
         // doesn't bob with the hair, hat, jumping pose or canopy. Only the
@@ -61,7 +76,8 @@ function nh_plates(_cx, _cy, _z, _l, _top) {
         }
         if (_y < _limit && _slot.rank > 0) continue;
         _y = max(_rise, _y);
-        if (_z == 2 && _slot.rank >= 2) {
+        if (hero.inside == 13 && !_speech && _y < 41) continue;
+        if ((_z == 2 && _slot.rank >= 2) || (hero.inside == 13 && !_speech)) {
             var _covered = false;
             for (var _j = 0; _j < array_length(_portraits); _j++) {
                 var _body = _portraits[_j];

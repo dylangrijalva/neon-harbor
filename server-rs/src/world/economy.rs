@@ -25,6 +25,9 @@ impl Reward {
     pub const PLAQUE: Self = Self::new("Plaque", 8);
     pub const STORY: Self = Self::new("Keepsake", 4);
     pub const ARCADE: Self = Self::new("Pulse cabinet", 5);
+    pub const CREW: Self = Self::new("Tide Choir", 8);
+    pub const ADMIRAL: Self = Self::new("Lantern Admiral", 14);
+    pub const EMPEROR: Self = Self::new("Sea Emperor", 22);
     pub const CORE: Self = Self::new("Eight lights", 24);
     pub const RELAY: Self = Self::new("Relay", 6);
     pub const RELAY_DUET: Self = Self::new("Relay duet", 12);
@@ -141,8 +144,12 @@ impl Player {
         self.dirty = true;
     }
 
+    pub(super) fn available_payout(&self, reward: Reward) -> i64 {
+        reward.coins.min(MAX_BALANCE - self.balance())
+    }
+
     pub(super) fn earn(&mut self, reward: Reward) -> i64 {
-        let amount = reward.coins.min(MAX_BALANCE - self.balance());
+        let amount = self.available_payout(reward);
         if amount > 0 {
             self.transfer(reward.label, amount);
         }

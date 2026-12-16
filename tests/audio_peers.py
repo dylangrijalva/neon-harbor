@@ -14,7 +14,7 @@ import sys
 import tempfile
 import time
 
-from audio_native import ROOT, RUNTIME, read_yy
+from audio_native import ROOT, RUNTIME, bootstrap_project, read_yy
 
 sys.path.insert(0, str(ROOT / "tools"))
 import voice_resources
@@ -184,7 +184,7 @@ if (sender) {
 
 
 def make_project(work, port):
-    project = read_yy("Eastward-Multiplayer.yyp")
+    project = bootstrap_project()
     project["IncludedFiles"] = [
         {
             "$GMIncludedFile": "",
@@ -199,11 +199,14 @@ def make_project(work, port):
     project["resources"] = [
         r
         for r in project["resources"]
-        if r["id"]["name"] in ("rm_neon_harbor", "obj_game_controller", "scr_audio_mixer")
+        if r["id"]["name"]
+        in ("rm_neon_harbor", "obj_game_controller", "scr_audio_mixer")
         or r["id"]["path"].startswith("sounds/")
     ]
     voice = "scripts/scr_voice_chat/scr_voice_chat"
-    project["resources"].append({"id": {"name": "scr_voice_chat", "path": voice + ".yy"}})
+    project["resources"].append(
+        {"id": {"name": "scr_voice_chat", "path": voice + ".yy"}}
+    )
     (work / "Eastward-Multiplayer.yyp").write_text(json.dumps(project))
     for folder in (
         "options",
@@ -231,6 +234,18 @@ def make_project(work, port):
     with (work / (voice + ".gml")).open("a") as source:
         source.write(SUPPORT)
     controller = work / "objects/obj_game_controller"
+    # Room Start binds the city layers. Neither the layers nor their GML
+    # belong to the one-room audio fixture. Keep the network and voice events.
+    metadata = controller / "obj_game_controller.yy"
+    obj = read_yy(metadata)
+    obj["eventList"] = [
+        event
+        for event in obj["eventList"]
+        if (event["eventType"], event["eventNum"]) != (7, 4)
+    ]
+    obj["persistent"] = False
+    metadata.write_text(json.dumps(obj))
+    (controller / "Other_4.gml").unlink(missing_ok=True)
     (controller / "Create_0.gml").write_text(CREATE.replace("PORT_NUMBER", str(port)))
     (controller / "Other_68.gml").write_text(NETWORK)
     (controller / "Step_0.gml").write_text(STEP)
@@ -261,7 +276,6 @@ def make_project(work, port):
         input=b"double nh_denied(void) { return 2.0; }",
         check=True,
     )
-    subprocess.run(["bash", "tools/build.sh"], cwd=work, timeout=120, check=True)
 
 
 def run_game(work):
@@ -269,6 +283,7 @@ def run_game(work):
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
     make_project(work, port)
+    subprocess.run(["bash", "tools/build.sh"], cwd=work, timeout=120, check=True)
     command = [
         RUNTIME / "mac/YoYo Runner.app/Contents/MacOS/Mac_Runner",
         "-game",

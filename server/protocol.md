@@ -34,7 +34,8 @@ Every row specifies fields in addition to `t`. Coordinates, indices and IDs are 
 | Type | Fields | Effect |
 |---|---|---|
 | `input` | `seq` nonnegative increasing integer, `dx`, `dy` numbers in [-1,1], `sprint` boolean or 0/1 | Send a direction per 30 Hz step. The server normalizes nonzero vectors to 2 pixels per tick walking or 4 sprinting. Send zeros to stop. |
-| `interact` | None | E at a door, exit, stair, counter, evening shortcut, relay or resident. |
+| `interact` | None | E at a door, exit, stair, counter, evening shortcut, relay, ferry, resident or challenger. |
+| `spar` | `move` string, `round` integer for a cue response | Send `start`, `leave` or the indicated response during a [Bellwake bout](#bellwake-bay). |
 | `action` | None | F performs the contextual action advertised by the snapshot. |
 | `choice` | `id` integer from the dialogue, `choice` integer | Select the indexed response from the current dialogue. |
 | `travel` | `d` integer 0 through 7 | Join the next synchronized train to the district. |
@@ -81,6 +82,7 @@ Reconcile local prediction from the actor with the ID in `welcome`. Drop pending
 | `drops` | Array of objects with numeric `x`, `y` and string `item` for available street collectibles. |
 | `lights`, `restored`, `charge` | Eight booleans in district order, integer total lit and integer seconds left for a pending pulse in the current district, zero if idle. |
 | `arcade` | Object containing boolean `active`, numeric `marker` and `target` in [0,1], and integer `seconds` and `best`. |
+| `sparWins`, `spar` | Private 17-bit record of first wins and an optional object for the current bout. Other players in the bay only see a numeric `sparFoe` field on the challenger's actor while the encounter is open. |
 
 The server filters actors by room, district and exact floor. Outside, it additionally limits street actors to within two 240-pixel blocks of the viewer's block. Room presence, district door counts and the shared relay grid remain visible independently of actor filtering.
 
@@ -125,6 +127,7 @@ District indices follow [world.json](../data/world.json), from Lantern Market at
 | Ground, `inside=0..5` | x 50–430, y 138–238. E near (392,158) within 38 px ascends to floor index 7 + door. At y ≥ 206 within 45 px of x=240, E returns to that door's street at y=211. |
 | Upper, `inside=7..12` | Same bounds. E on the stairs or at the lower threshold descends to the matching ground floor. A stair transition arrives at (368,190). |
 | Terrace, `inside=6` | Walk south through y=286 within 40 px of x=480 or 960. Enter at (240,150), move within x 30–450, y 130–243. Walk north through y=130 within 42 px of x=240 to return at the original junction, y=263. |
+| Bellwake Bay, `d=3`, `inside=13` | E within 32 px of (840,272) on the Old Harbor street. Enter at (240,237), move within x 30–450, y 76–243. E within 22 px of the landing returns to (840,261). |
 
 The client and host load [the same tile layouts](../data/tilemaps.json). Resolve the normalized step in world coordinates at the player's feet. Clamp and test x before y, retaining the previous component on contact. The solid intervals include the left and top edges and exclude the right and bottom edges. Benches, signal bases, display stands, stair risers, terrace railings and the relay base block movement. Returning players whose saved position lies inside a solid move to the nearest open point on the same column. No collision information is accepted from the client.
 
@@ -135,6 +138,30 @@ At retail counters, choice 0 buys or uses the primary product, 1 sells all distr
 Talk to Tess on Central Station block 3, then visit Aki on Lantern Market block 3 and Sola on Old Harbor block 1. Partners with the same delivery target within 88 px receive cooperative credit. Trains depart on a common 90-tick schedule. The next stop is the selected district's station.
 
 E within 62 px of the terrace relay at (240,204) or F anywhere on the terrace sends a pulse. A second player there can answer immediately. Solo players wait at least three seconds and pulse again before twelve seconds elapse. Each character earns 12 coins for a duet or six solo once per district. After all eight lights are lit, claim the Core prism and 24 coins at any relay with space in the bag. Lit relays persist per room. Unfinished pulses expire when the room empties.
+
+## Bellwake Bay
+
+The [roster](../data/bellwake.json) gives the room's 17 fixed challengers in sprite frame order. Their positions use world pixels. They are local room objects, so `npcs` is empty here. Bit `i` of `sparWins` records a victory over roster entry `i`. Keep this order stable across releases.
+
+Press E within 32 px to meet the closest rival. The ferry exit takes priority at the landing. A pending departure prevents starting a bout. The server includes `spar` on each subsequent state until the encounter ends. It contains `foe` (zero-based index), `phase`, `hp`, `enemy`, `maxEnemy`, `round`, `move`, `remaining`, `duration` and `reward`. Times are 30 Hz simulation ticks for the current phase. The player's three hearts and the rival's hearts reset on each start.
+
+```jsonl
+{"t":"interact"}
+{"t":"spar","move":"start"}
+{"t":"spar","move":"guard","round":1}
+{"t":"spar","move":"leave"}
+```
+
+- During `intro`, send `start` to begin. Each `cue` asks for `strike`, `guard` or `dodge`. Echo the current round, starting at 1. The server accepts one valid move for that round. A match costs the rival one heart. A wrong response or timeout costs the player one heart.
+- `hit` and `miss` last 15 ticks before the next cue. At zero hearts, the server switches directly to `won` or `lost`. Send `start` from either result for a rematch. The intro closes after 60 seconds of inactivity and results after 20 seconds. Send `leave` at any time to close immediately.
+- The server acknowledges movement without changing position and ignores travel and other world actions during a bout. Each player has an independent clock and result. Disconnecting clears the encounter. The player's position, wins and wallet survive a reconnect through the normal profile save.
+- `reward` reports the available coins at introduction and the actual payment on a win. It is zero otherwise. The server credits each first win once, subject to wallet capacity. The win record and receipt share one profile checkpoint.
+
+| Group | Rival hearts | Ticks per cue | First win |
+| --- | ---: | ---: | ---: |
+| Tide Choir | 3 | 54 | 8 coins |
+| Lantern Admiral | 4 | 42 | 14 coins |
+| Sea Emperor | 5 | 33 | 22 coins |
 
 ## Clock and events
 

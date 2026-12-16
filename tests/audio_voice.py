@@ -10,10 +10,10 @@ import shutil
 import subprocess
 import tempfile
 
-from audio_native import ROOT, RUNTIME, read_yy
+from audio_native import ROOT, RUNTIME, bootstrap_project, read_yy
 
 ROOM = """
-var _lib = "libnhvoice.dylib";
+var _lib = "libnhvoice_probe.dylib";
 show_debug_message("VOICE_LIBRARY " + _lib + " present " + string(file_exists(_lib)));
 var _preflight = external_define(_lib,"nh_voice_permission",dll_cdecl,ty_real,0);
 var _gate = external_define(_lib,"nh_voice_gate",dll_cdecl,ty_real,3,ty_real,ty_real,ty_real);
@@ -77,7 +77,9 @@ call_later(1, time_source_units_frames, method(_probe, _probe.run), true);
 
 def prepare(work):
     (work / "datafiles").mkdir(parents=True, exist_ok=True)
-    library = work / "datafiles/libnhvoice.dylib"
+    # A development runner can have the production bridge loaded already.
+    # Keep this test-only binary under its own name in the runner cache.
+    library = work / "datafiles/libnhvoice_probe.dylib"
     subprocess.run(
         [
             "rustc",
@@ -91,7 +93,7 @@ def prepare(work):
         check=True,
     )
     yyp = "Eastward-Multiplayer.yyp"
-    project = read_yy(yyp)
+    project = bootstrap_project()
     project["IncludedFiles"] = [
         {
             "$GMIncludedFile": "",

@@ -1,0 +1,19 @@
+[
+  {"name":"Captain Vesper","group":"Tide Choir","x":64,"y":202,"line":"My crew sails by ear. Can you catch the beat?"},
+  {"name":"Oona","group":"Tide Choir","x":152,"y":202,"line":"One bright note can turn a whole tide."},
+  {"name":"Kiln","group":"Tide Choir","x":240,"y":202,"line":"Even a boiler needs a moment to breathe."},
+  {"name":"Purl","group":"Tide Choir","x":328,"y":202,"line":"I stitch a square for each visitor. Pick a color."},
+  {"name":"Crick","group":"Tide Choir","x":416,"y":202,"line":"Rain on the deck is my favorite metronome."},
+  {"name":"Flax","group":"Tide Choir","x":64,"y":145,"line":"I learned my footwork on a swaying loom."},
+  {"name":"Morrow","group":"Tide Choir","x":152,"y":145,"line":"I plot the stars. Tonight I want a surprise."},
+  {"name":"Dot","group":"Tide Choir","x":240,"y":145,"line":"The drums fell in the bay. We use our boots now."},
+  {"name":"Glaze","group":"Tide Choir","x":328,"y":145,"line":"Hear that chime? I made it from beach glass."},
+  {"name":"Rook","group":"Tide Choir","x":416,"y":145,"line":"My kite beat the west wind here by a whisker."},
+  {"name":"Solace","group":"Lantern Admiral","x":48,"y":83,"line":"The sun keeps time for my whole fleet."},
+  {"name":"Nacre","group":"Lantern Admiral","x":112,"y":83,"line":"A pearl takes years. You get a few beats."},
+  {"name":"Bramble","group":"Lantern Admiral","x":176,"y":83,"line":"We grew a garden on the flagship. Mind the roses."},
+  {"name":"Fig","group":"Sea Emperor","x":240,"y":83,"line":"The islands sent me fruit. You brought courage."},
+  {"name":"Auric","group":"Sea Emperor","x":304,"y":83,"line":"My brass heart skips a beat before every bout."},
+  {"name":"Thaw","group":"Sea Emperor","x":368,"y":83,"line":"Half the winter sea came to see this match."},
+  {"name":"Cinder","group":"Sea Emperor","x":432,"y":83,"line":"There is still one coal glowing in the bell."}
+]

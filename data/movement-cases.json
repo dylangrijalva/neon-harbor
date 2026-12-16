@@ -1,4 +1,6 @@
 [
+  {"name":"bellwake capstan", "inside":13, "from":[48,223], "direction":[0,1], "sprint":true, "to":[48,223]},
+  {"name":"bellwake rail", "inside":13, "from":[240,77], "direction":[0,-1], "sprint":false, "to":[240,76]},
   {"name":"bench back", "inside":-1, "from":[720,254], "direction":[0,1], "sprint":true, "to":[720,254]},
   {"name":"slide past bench", "inside":-1, "from":[720,254], "direction":[1,1], "sprint":true, "to":[722.828427125,254]},
   {"name":"leave seat", "inside":-1, "from":[710,269], "direction":[0,1], "sprint":false, "to":[710,271]},

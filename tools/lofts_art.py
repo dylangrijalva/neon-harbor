@@ -18,7 +18,8 @@ PIGMENTS = [
 ]
 assert len(PIGMENTS) == 256
 RGB = np.array([PIGMENTS[-1]] + PIGMENTS[:-1], dtype=np.uint8)
-ink, deep, indigo, iron = 4, 8, 20, 31
+# The same plum contour as the residents. Reserve deeper violet for cavities.
+ink, deep, indigo, iron = 20, 8, 20, 31
 # Ramps go from the darkest contour to the highlight on a beveled edge.
 oak = (26, 43, 70, 93, 127, 184, 208)
 bronze = (26, 46, 66, 104, 154, 207, 247)
@@ -110,30 +111,17 @@ class Paint:
     def light(self, x, y, rx, ry=None, tone=2, power=1):
         self.lights.append((x, y, rx, ry or rx, tone, power))
 
+    def cast_shadow(self, shade, *corners):
+        """Lay a cool, hard shadow over the existing material and its joints."""
+        mask = Image.new("1", self.im.size)
+        ImageDraw.Draw(mask).polygon(corners, 1)
+        self.im.paste(self.im.point(RAMPS[0, shade].tolist()), (0, 0), mask)
+
     def finish(self):
         im = np.asarray(self.im).copy()
-        # Pigment breaks in short horizontal clusters, following the plane of
-        # the boards. Narrow chips soften the edge of a pool of reflected light.
-        rng = np.random.default_rng(1931 + self.seed)
-
-        def tooth(w, h):
-            return (
-                rng.uniform(-1, 1, (271 // h + 1, 481 // w + 1))
-                .repeat(h, 0)
-                .repeat(w, 1)[:270, :480]
-            )
-
-        grain = tooth(2, 2) * 0.58 + tooth(1, 1) * 0.22 + tooth(5, 3) * 0.39
-        glaze = tooth(7, 4) * 0.51 + tooth(12, 6) * 0.29 + grain
-        # Keep hot highlights, lead lines and the clear glass faces crisp.
-        patches = (im > 23) & (im < 211)
-        worn = np.minimum(5, np.maximum(0, np.round(abs(glaze) * 3.4 - 1.6))).astype(
-            np.uint8
-        )
-        tint = np.where(
-            glaze < 0, 0, np.where((im == 64) | (im == 44) | (im == 39), 3, 1)
-        )
-        im[patches] = RAMPS[tint[patches], worn[patches], im[patches]]
+        # Local lights use three flat bands. Protect contour ink and points of
+        # reflected light even when the lamp and window masks overlap.
+        protected = (im <= 26) | (im >= 226)
         for x, y, rx, ry, tone, power in self.lights:
             x0, x1 = max(0, x - rx), min(480, x + rx + 1)
             y0, y1 = max(0, y - ry), min(270, y + ry + 1)
@@ -141,23 +129,21 @@ class Paint:
                 continue
             plane = im[y0:y1, x0:x1]
             dy, dx = np.ogrid[y0:y1, x0:x1]
-            amount = (
-                np.maximum(0, 1 - np.sqrt(((dx - x) / rx) ** 2 + ((dy - y) / ry) ** 2))
-                ** 1.15
-            )
-            if tone:
-                amount *= np.where(plane < 20, 0.66, 1)
-            pigment = amount * 8 * power
-            pigment += np.minimum(1, pigment * 0.8) * grain[y0:y1, x0:x1] * 1.12
-            k = np.clip(np.rint(pigment), 0, 8).astype(np.uint8)
+            radius = np.hypot((dx - x) / rx, (dy - y) / ry)
+            bands = np.clip(np.rint((1 - radius) * power * 3), 0, 3)
+            k = (bands * 2).astype(np.uint8)
+            k[protected[y0:y1, x0:x1]] = 0
             plane[:] = RAMPS[tone, k, plane]
         return Image.fromarray(RGB[im])
 
     def bevel(self, t, x, y, u, v, n=3):
-        self.r(t[0], x, y, u, v)
+        self.r(ink, x, y, u, v)
         self.r(t[n], x + 1, y + 1, u - 1, v - 1)
         self.l(t[n + 1], x + 1, v - 2, x + 1, y + 1, u - 2, y + 1)
         self.l(t[n - 2], x + 2, v - 1, u - 1, v - 1, u - 1, y + 2)
+        if u - x >= 7 and v - y >= 4:
+            # Catch light at the bevel's shoulder, away from the dark lip.
+            self.l(t[min(6, n + 2)], x + 1, y + 2, x + 1, y + 1, x + 4, y + 1)
 
     def nail(self, x, y, c=207):
         self.r(ink, x - 1, y - 1, x + 1, y + 1)
@@ -184,7 +170,7 @@ class Paint:
             self.e(135, xx, yy + 5, 2, 3)
             self.e(247, xx, yy + 5, 1, 2)
             self.dot(255, xx, yy + 4)
-            self.light(xx, yy + 4, 12, power=0.56)
+            self.l(226, xx - 1, yy + 6, xx, yy + 7)
 
     def lantern(self, x, y, s=8, kind=0, hanging=True):
         # Ribbed paper globe, brass carriage light, or a caged tube.
@@ -250,7 +236,7 @@ class Paint:
             if kind == 2:
                 for v in range(-h + 6, h - 2, 5):
                     self.l(93, x - s + 1, y + v, x + s - 1, y + v)
-        self.light(x, y, round(s * 3.35), power=1.22)
+        self.light(x, y, round(s * 2.7), power=0.95)
 
     def leaf(self, x, y, dir, t=moss, n=4, size=5):
         # Folded leaves grouped in sprays, with a two-pixel tip.
@@ -283,10 +269,12 @@ class Paint:
             x + dir * 2,
             y + 1,
         )
-        self.l(t[n + 1], x + dir * 2, y - 1, x + w - dir, y - 3)
+        self.l(ink, x + w, y - 2, x + w - dir, y + 1, x + dir * 2, y + 3)
+        self.l(t[n + 1], x + w - dir * 3, y - 2, x + w - dir, y - 3)
 
     def flower(self, x, y, p=rose, k=2):
-        self.e(p[1], x, y + 1, k + 1, k + 1)
+        self.e(ink, x, y, k + 2, k + 2)
+        self.e(p[1], x, y, k + 1, k + 1)
         for u, v in ((-1, 0), (0, -1), (1, 0), (0, 1)):
             self.e(p[4 if v == 1 else 5], x + u * k, y + v * k, k - 1)
         self.dot(p[6], x - 1, y - 1)
@@ -336,6 +324,8 @@ class Paint:
         self.e(t[1], x, y - s - 1, s + 1, 3)
         self.e(t[5], x, y - s - 2, s + 1, 2)
         self.e(26, x, y - s - 2, s - 1, 1)
+        self.l(t[6], x - s + 1, y - s - 1, x - s + 4, y - s)
+        self.l(t[5], x - s + 2, y - s + 2, x - s + 3, y - 3)
         self.spray(x, y - s - 3, s, h, moss, flowers)
 
     def clouds(self, x, y, w, c, lit):
@@ -493,12 +483,12 @@ class Paint:
             )
             while u < 480:
                 width = self.i(36, 79) if pattern == 0 else w
-                n = self.pick([2, 3, 3, 3, 3, 4])
+                n = self.pick((2, 3, 3, 3, 3, 3, 3, 3, 4))
                 a = u + 1
                 b = u + width - 1
                 self.r(t[n], a, v + 1, b, v + h - 1)
                 self.l(t[2], a, v + h - 1, a, v + 2)
-                self.l(t[n + 1], a + 1, v + 1, b - 1, v + 1)
+                self.l(t[n + 1], a + 1, v + 1, a + width // 3, v + 1)
                 if pattern == 2:
                     self.box(t[2], a + 2, v + 3, b - 2, v + h - 3)
                     for xx in (a + 1, b - 2):
@@ -528,19 +518,14 @@ class Paint:
                 if pattern == 6:
                     for xx in (a + 12, b - 11):
                         self.l(t[2], xx, v + 1, xx, v + h)
-                for k in range(5):
-                    x = self.i(a + 1, b - 3)
-                    yy = self.i(v + 2, v + h - 2)
-                    sz = self.i(2, 11)
-                    self.l(
-                        t[max(2, min(4, n + self.pick((-1, 1))))],
-                        x,
-                        yy,
-                        min(x + sz, b - 1),
-                        yy,
-                    )
-                    if k == 2:
-                        self.dot(t[n - 1], x - 1, yy - 1)
+                # Short paired chips in the walking surface leave the ceramic
+                # rosettes intact and keep grout distinct from material wear.
+                if pattern != 5 and self.i(0, 2):
+                    x = self.i(a + 3, b - 8)
+                    yy = self.i(v + 3, v + h - 3)
+                    size = self.i(2, 5)
+                    self.l(t[n - 1], x, yy, x + size, yy)
+                    self.l(t[n + 1], x + 2, yy + 1, x + 4, yy + 1)
                 if pattern == 0 and self.i(0, 3) == 0:
                     x = self.i(a + 7, b - 12)
                     yy = v + 5
@@ -556,18 +541,34 @@ class Paint:
                     self.l(t[4], x - 11, yy + 1, x, yy + 7, x + 11, yy + 1)
                     self.e(93, x, yy, 2, 1)
         for x in lights:
-            self.light(x, y + 13, self.i(25, 54), 99, 1, 0.8)
-            for v in range(y + 5, 270):
-                if self.i(0, 4) < 2:
+            # Reflections shorten down the floor and skip horizontal grout.
+            # The light source itself sits above the boards.
+            for v in range(y + 5, min(y + 79, 270), 5):
+                if (v - y) % h < 2 or self.i(0, 3) == 0:
                     continue
-                w = self.i(3, 17)
-                a = x + self.i(-9, 7) - w // 2
-                shade = self.pick(
-                    (t[4], 93, 127, 116, 154, 184, 207)[: max(2, 7 - (v - y) // 16)]
+                span = self.i(5, 12) if v - y < 38 else self.i(2, 5)
+                a = x + self.i(-6, 6) - span // 2
+                self.l(t[4], a, v, a + span, v)
+                if span >= 6:
+                    self.l(207, a + 2, v, a + 5, v)
+                    self.l(t[5], a - 3, v + 1, a + 1, v + 1)
+        # The projected silhouettes start under the skirting or balustrade.
+        # Parallel facets follow the room's corner returns and the rail posts.
+        edge = y + 19 if exterior else y
+        self.cast_shadow(4, 0, edge, 479, edge, 479, edge + 5, 0, edge + 5)
+        if exterior:
+            for a in (15, 65, 115, 165, 315, 365, 415, 465):
+                self.cast_shadow(
+                    3,
+                    a - 5,
+                    edge + 6,
+                    a + 5,
+                    edge + 6,
+                    a + 14,
+                    edge + 13,
+                    a + 4,
+                    edge + 13,
                 )
-                self.l(shade, a, v, a + w, v)
-        if not exterior:
-            self.light(240, y - 7, 600, 26, 0, 1)
-            self.light(-16, 250, 122, 180, 0, 1.15)
-            self.light(496, 250, 122, 180, 0, 1.15)
-        self.light(240, 310, 480, 63, 0, 0.8)
+        else:
+            self.cast_shadow(4, 0, y, 66, y, 33, y + 26, 33, 270, 0, 270)
+            self.cast_shadow(4, 479, y, 409, y, 444, y + 26, 444, 270, 479, 270)

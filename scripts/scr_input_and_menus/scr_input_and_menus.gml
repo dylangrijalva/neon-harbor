@@ -65,7 +65,7 @@ function nh_option_count(_i) {
     return array_contains(snap.unlocked, _i == 8?"Copper cap":"Indigo flower")?6:5;
 }
 function nh_pressed(_key) {
-    return (test_mode == "Tour" || test_mode == "Pen" || test_mode == "Pal" || test_mode == "ShuffleA" || test_mode == "ShuffleB") ? test_key == _key : keyboard_check_pressed(_key);
+    return (test_mode == "Bellwake" || test_mode == "Tour" || test_mode == "Pen" || test_mode == "Pal" || test_mode == "ShuffleA" || test_mode == "ShuffleB") ? test_key == _key : keyboard_check_pressed(_key);
 }
 
 // The lobby draws and dispatches this same ordered list. Changing an entry
@@ -189,6 +189,8 @@ function nh_controls() {
     var _dx = 0, _dy = 0, _fast = false;
     if (joining) {
         if (_back) nh_leave();
+    } else if (nh_spar_active()) {
+        nh_spar_controls(_ok, _back);
     } else if (panel == "discord") {
         nh_discord_controls(_ok, _back);
     } else if (panel == "phone") {
@@ -303,13 +305,13 @@ function nh_update() {
     var _menu = is_undefined(hero);
     var _weather = _menu?"rain":snap.weather;
     var _d = _menu?6:hero.d;
-    var _in = _menu?false:(hero.inside >= 0 && hero.inside != 6);
+    var _in = _menu?false:(hero.inside >= 0 && hero.inside != 6 && hero.inside != 13);
     var _next = _menu?"rain":snap.nextWeather, _blend = _menu?0:snap.blend;
     nh_weather_update(_weather, _next, _blend);
     if (clock_s >= next_beat) {
         next_beat = clock_s + .22;
         harbor_score("scene", _menu?(panel == "style"?-1:-2):_d, _in, _menu?18:snap.minutes / 60, _weather, _menu?undefined:snap, _menu?-1:hero.inside);
-        harbor_score("activity", _menu?0:(hero.emote == "dance" || snap.arcade.active?2:(snap.event != ""?1:0)), 0, 0, 0);
+        harbor_score("activity", _menu?0:(hero.emote == "dance" || snap.arcade.active || nh_spar_active()?2:(snap.event != ""?1:0)), 0, 0, 0);
     }
     nh_load_area(_d, _menu?-1:hero.inside);
     if (_menu) {

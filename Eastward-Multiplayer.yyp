@@ -105,6 +105,94 @@
       "name": "World",
       "resourceType": "GMFolder",
       "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Room Objects",
+      "folderPath": "folders/Room Objects.yy",
+      "name": "Room Objects",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Rooms",
+      "folderPath": "folders/Rooms.yy",
+      "name": "Rooms",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Lantern Market",
+      "folderPath": "folders/Rooms/Lantern Market.yy",
+      "name": "Lantern Market",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Room Sprites",
+      "folderPath": "folders/Room Sprites.yy",
+      "name": "Room Sprites",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Rustworks",
+      "folderPath": "folders/Rooms/Rustworks.yy",
+      "name": "Rustworks",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Neon Heights",
+      "folderPath": "folders/Rooms/Neon Heights.yy",
+      "name": "Neon Heights",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Old Harbor",
+      "folderPath": "folders/Rooms/Old Harbor.yy",
+      "name": "Old Harbor",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Underground City",
+      "folderPath": "folders/Rooms/Underground City.yy",
+      "name": "Underground City",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Green District",
+      "folderPath": "folders/Rooms/Green District.yy",
+      "name": "Green District",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Central Station",
+      "folderPath": "folders/Rooms/Central Station.yy",
+      "name": "Central Station",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Sky District",
+      "folderPath": "folders/Rooms/Sky District.yy",
+      "name": "Sky District",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
     }
   ],
   "ForcedPrefabProjectReferences": [],
@@ -1073,6 +1161,1278 @@
         "name": "scr_tile_collision",
         "path": "scripts/scr_tile_collision/scr_tile_collision.yy"
       }
+    },
+    {
+      "id": {
+        "name": "obj_room_placement",
+        "path": "objects/obj_room_placement/obj_room_placement.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_street",
+        "path": "rooms/rm_lantern_market_street/rm_lantern_market_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_street_door",
+        "path": "sprites/spr_room_street_door/spr_room_street_door.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_street_door",
+        "path": "objects/obj_street_door/obj_street_door.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_festoon",
+        "path": "sprites/spr_room_festoon/spr_room_festoon.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_festoon",
+        "path": "objects/obj_festoon/obj_festoon.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_courtyard_gate",
+        "path": "sprites/spr_room_courtyard_gate/spr_room_courtyard_gate.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_courtyard_gate",
+        "path": "objects/obj_courtyard_gate/obj_courtyard_gate.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_terrace_crossing",
+        "path": "sprites/spr_room_terrace_crossing/spr_room_terrace_crossing.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_terrace_crossing",
+        "path": "objects/obj_terrace_crossing/obj_terrace_crossing.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_street_find",
+        "path": "sprites/spr_room_street_find/spr_room_street_find.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_street_find",
+        "path": "objects/obj_street_find/obj_street_find.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_district_seal",
+        "path": "sprites/spr_room_district_seal/spr_room_district_seal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_district_seal",
+        "path": "objects/obj_district_seal/obj_district_seal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_bench",
+        "path": "sprites/spr_room_bench/spr_room_bench.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_bench",
+        "path": "objects/obj_bench/obj_bench.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_traffic_signal",
+        "path": "sprites/spr_room_traffic_signal/spr_room_traffic_signal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_traffic_signal",
+        "path": "objects/obj_traffic_signal/obj_traffic_signal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_street_lamp",
+        "path": "sprites/spr_room_street_lamp/spr_room_street_lamp.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_street_lamp",
+        "path": "objects/obj_street_lamp/obj_street_lamp.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_traffic",
+        "path": "sprites/spr_room_traffic/spr_room_traffic.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_traffic",
+        "path": "objects/obj_traffic/obj_traffic.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_cat",
+        "path": "sprites/spr_room_cat/spr_room_cat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_cat",
+        "path": "objects/obj_cat/obj_cat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_seabird",
+        "path": "sprites/spr_room_seabird/spr_room_seabird.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_seabird",
+        "path": "objects/obj_seabird/obj_seabird.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_flock",
+        "path": "sprites/spr_room_flock/spr_room_flock.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_flock",
+        "path": "objects/obj_flock/obj_flock.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_railing",
+        "path": "sprites/spr_room_railing/spr_room_railing.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_railing",
+        "path": "objects/obj_railing/obj_railing.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_verge_plant",
+        "path": "sprites/spr_room_verge_plant/spr_room_verge_plant.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_verge_plant",
+        "path": "objects/obj_verge_plant/obj_verge_plant.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_foreground_strip",
+        "path": "sprites/spr_room_foreground_strip/spr_room_foreground_strip.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_foreground_strip",
+        "path": "objects/obj_foreground_strip/obj_foreground_strip.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_player_spawn",
+        "path": "sprites/spr_room_player_spawn/spr_room_player_spawn.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_player_spawn",
+        "path": "objects/obj_player_spawn/obj_player_spawn.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_street_resident",
+        "path": "sprites/spr_room_street_resident/spr_room_street_resident.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_street_resident",
+        "path": "objects/obj_street_resident/obj_street_resident.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_station_musician",
+        "path": "sprites/spr_room_station_musician/spr_room_station_musician.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_station_musician",
+        "path": "objects/obj_station_musician/obj_station_musician.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_market_vendor",
+        "path": "sprites/spr_room_market_vendor/spr_room_market_vendor.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_market_vendor",
+        "path": "objects/obj_market_vendor/obj_market_vendor.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_pedestrian",
+        "path": "sprites/spr_room_pedestrian/spr_room_pedestrian.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_pedestrian",
+        "path": "objects/obj_pedestrian/obj_pedestrian.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_collision_footprint",
+        "path": "sprites/spr_room_collision_footprint/spr_room_collision_footprint.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_collision_footprint",
+        "path": "objects/obj_collision_footprint/obj_collision_footprint.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_terrace",
+        "path": "rooms/rm_lantern_market_terrace/rm_lantern_market_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_relay_pedestal",
+        "path": "sprites/spr_room_relay_pedestal/spr_room_relay_pedestal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_relay_pedestal",
+        "path": "objects/obj_relay_pedestal/obj_relay_pedestal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_terrace_exit",
+        "path": "sprites/spr_room_terrace_exit/spr_room_terrace_exit.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_terrace_exit",
+        "path": "objects/obj_terrace_exit/obj_terrace_exit.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_terrace_resident",
+        "path": "sprites/spr_room_terrace_resident/spr_room_terrace_resident.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_terrace_resident",
+        "path": "objects/obj_terrace_resident/obj_terrace_resident.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_01_1f_dragon_passage",
+        "path": "rooms/rm_lantern_market_01_1f_dragon_passage/rm_lantern_market_01_1f_dragon_passage.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_house_runner",
+        "path": "sprites/spr_room_house_runner/spr_room_house_runner.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_house_runner",
+        "path": "objects/obj_house_runner/obj_house_runner.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_clue_display",
+        "path": "sprites/spr_room_clue_display/spr_room_clue_display.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_clue_display",
+        "path": "objects/obj_clue_display/obj_clue_display.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_staircase",
+        "path": "sprites/spr_room_staircase/spr_room_staircase.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_staircase",
+        "path": "objects/obj_staircase/obj_staircase.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_room_exit",
+        "path": "sprites/spr_room_room_exit/spr_room_room_exit.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_room_exit",
+        "path": "objects/obj_room_exit/obj_room_exit.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_shopkeeper",
+        "path": "sprites/spr_room_shopkeeper/spr_room_shopkeeper.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_shopkeeper",
+        "path": "objects/obj_shopkeeper/obj_shopkeeper.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_01_2f_lantern_stitchery",
+        "path": "rooms/rm_lantern_market_01_2f_lantern_stitchery/rm_lantern_market_01_2f_lantern_stitchery.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_upstairs_resident",
+        "path": "sprites/spr_room_upstairs_resident/spr_room_upstairs_resident.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_upstairs_resident",
+        "path": "objects/obj_upstairs_resident/obj_upstairs_resident.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_02_1f_mikan_grocer",
+        "path": "rooms/rm_lantern_market_02_1f_mikan_grocer/rm_lantern_market_02_1f_mikan_grocer.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_counter_clerk",
+        "path": "sprites/spr_room_counter_clerk/spr_room_counter_clerk.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_counter_clerk",
+        "path": "objects/obj_counter_clerk/obj_counter_clerk.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_02_2f_roof_nursery",
+        "path": "rooms/rm_lantern_market_02_2f_roof_nursery/rm_lantern_market_02_2f_roof_nursery.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_03_1f_goldfin_noodles",
+        "path": "rooms/rm_lantern_market_03_1f_goldfin_noodles/rm_lantern_market_03_1f_goldfin_noodles.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_counter_chef",
+        "path": "sprites/spr_room_counter_chef/spr_room_counter_chef.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_counter_chef",
+        "path": "objects/obj_counter_chef/obj_counter_chef.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_stove_flame",
+        "path": "sprites/spr_room_stove_flame/spr_room_stove_flame.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_stove_flame",
+        "path": "objects/obj_stove_flame/obj_stove_flame.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_03_2f_goldfin_family_flat",
+        "path": "rooms/rm_lantern_market_03_2f_goldfin_family_flat/rm_lantern_market_03_2f_goldfin_family_flat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_04_1f_teacup_terrace",
+        "path": "rooms/rm_lantern_market_04_1f_teacup_terrace/rm_lantern_market_04_1f_teacup_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_04_2f_tea_tin_studio",
+        "path": "rooms/rm_lantern_market_04_2f_tea_tin_studio/rm_lantern_market_04_2f_tea_tin_studio.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_05_1f_gatehouse_halt",
+        "path": "rooms/rm_lantern_market_05_1f_gatehouse_halt/rm_lantern_market_05_1f_gatehouse_halt.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_station_board",
+        "path": "sprites/spr_room_station_board/spr_room_station_board.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_station_board",
+        "path": "objects/obj_station_board/obj_station_board.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_station_train",
+        "path": "sprites/spr_room_station_train/spr_room_station_train.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_station_train",
+        "path": "objects/obj_station_train/obj_station_train.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_05_2f_kite_line_signals",
+        "path": "rooms/rm_lantern_market_05_2f_kite_line_signals/rm_lantern_market_05_2f_kite_line_signals.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_06_1f_lantern_flats",
+        "path": "rooms/rm_lantern_market_06_1f_lantern_flats/rm_lantern_market_06_1f_lantern_flats.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_window_boat",
+        "path": "sprites/spr_room_window_boat/spr_room_window_boat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_window_boat",
+        "path": "objects/obj_window_boat/obj_window_boat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_lantern_market_06_2f_reed_s_workroom",
+        "path": "rooms/rm_lantern_market_06_2f_reed_s_workroom/rm_lantern_market_06_2f_reed_s_workroom.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_street",
+        "path": "rooms/rm_rustworks_street/rm_rustworks_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_terrace",
+        "path": "rooms/rm_rustworks_terrace/rm_rustworks_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_01_1f_foundry_nine",
+        "path": "rooms/rm_rustworks_01_1f_foundry_nine/rm_rustworks_01_1f_foundry_nine.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_workshop_gear",
+        "path": "sprites/spr_room_workshop_gear/spr_room_workshop_gear.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_workshop_gear",
+        "path": "objects/obj_workshop_gear/obj_workshop_gear.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_01_2f_coil_bench",
+        "path": "rooms/rm_rustworks_01_2f_coil_bench/rm_rustworks_01_2f_coil_bench.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_02_1f_stack_house",
+        "path": "rooms/rm_rustworks_02_1f_stack_house/rm_rustworks_02_1f_stack_house.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_02_2f_orla_s_spare_room",
+        "path": "rooms/rm_rustworks_02_2f_orla_s_spare_room/rm_rustworks_02_2f_orla_s_spare_room.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_03_1f_kiln_repair",
+        "path": "rooms/rm_rustworks_03_1f_kiln_repair/rm_rustworks_03_1f_kiln_repair.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_03_2f_mould_archive",
+        "path": "rooms/rm_rustworks_03_2f_mould_archive/rm_rustworks_03_2f_mould_archive.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_04_1f_boiler_platform",
+        "path": "rooms/rm_rustworks_04_1f_boiler_platform/rm_rustworks_04_1f_boiler_platform.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_04_2f_pressure_control",
+        "path": "rooms/rm_rustworks_04_2f_pressure_control/rm_rustworks_04_2f_pressure_control.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_05_1f_rivet_supply",
+        "path": "rooms/rm_rustworks_05_1f_rivet_supply/rm_rustworks_05_1f_rivet_supply.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_05_2f_parts_loft",
+        "path": "rooms/rm_rustworks_05_2f_parts_loft/rm_rustworks_05_2f_parts_loft.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_06_1f_lift_twelve",
+        "path": "rooms/rm_rustworks_06_1f_lift_twelve/rm_rustworks_06_1f_lift_twelve.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_rustworks_06_2f_lift_survey",
+        "path": "rooms/rm_rustworks_06_2f_lift_survey/rm_rustworks_06_2f_lift_survey.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_street",
+        "path": "rooms/rm_neon_heights_street/rm_neon_heights_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_terrace",
+        "path": "rooms/rm_neon_heights_terrace/rm_neon_heights_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_01_1f_orchid_tower",
+        "path": "rooms/rm_neon_heights_01_1f_orchid_tower/rm_neon_heights_01_1f_orchid_tower.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_01_2f_balcony_garden",
+        "path": "rooms/rm_neon_heights_01_2f_balcony_garden/rm_neon_heights_01_2f_balcony_garden.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_02_1f_rose_monorail",
+        "path": "rooms/rm_neon_heights_02_1f_rose_monorail/rm_neon_heights_02_1f_rose_monorail.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_02_2f_monorail_control",
+        "path": "rooms/rm_neon_heights_02_2f_monorail_control/rm_neon_heights_02_2f_monorail_control.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_03_1f_starlight_arcade",
+        "path": "rooms/rm_neon_heights_03_1f_starlight_arcade/rm_neon_heights_03_1f_starlight_arcade.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_03_2f_chiptune_room",
+        "path": "rooms/rm_neon_heights_03_2f_chiptune_room/rm_neon_heights_03_2f_chiptune_room.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_04_1f_sunset_canteen",
+        "path": "rooms/rm_neon_heights_04_1f_sunset_canteen/rm_neon_heights_04_1f_sunset_canteen.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_04_2f_staff_bunks",
+        "path": "rooms/rm_neon_heights_04_2f_staff_bunks/rm_neon_heights_04_2f_staff_bunks.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_05_1f_cloud_wash",
+        "path": "rooms/rm_neon_heights_05_1f_cloud_wash/rm_neon_heights_05_1f_cloud_wash.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_laundry_drum",
+        "path": "sprites/spr_room_laundry_drum/spr_room_laundry_drum.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_laundry_drum",
+        "path": "objects/obj_laundry_drum/obj_laundry_drum.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_05_2f_ribbon_workshop",
+        "path": "rooms/rm_neon_heights_05_2f_ribbon_workshop/rm_neon_heights_05_2f_ribbon_workshop.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_06_1f_lotus_hotel",
+        "path": "rooms/rm_neon_heights_06_1f_lotus_hotel/rm_neon_heights_06_1f_lotus_hotel.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_neon_heights_06_2f_moon_suite",
+        "path": "rooms/rm_neon_heights_06_2f_moon_suite/rm_neon_heights_06_2f_moon_suite.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_street",
+        "path": "rooms/rm_old_harbor_street/rm_old_harbor_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_terrace",
+        "path": "rooms/rm_old_harbor_terrace/rm_old_harbor_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_01_1f_minnow_bait",
+        "path": "rooms/rm_old_harbor_01_1f_minnow_bait/rm_old_harbor_01_1f_minnow_bait.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_01_2f_tide_charts",
+        "path": "rooms/rm_old_harbor_01_2f_tide_charts/rm_old_harbor_01_2f_tide_charts.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_02_1f_skiff_yard",
+        "path": "rooms/rm_old_harbor_02_1f_skiff_yard/rm_old_harbor_02_1f_skiff_yard.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_02_2f_marine_radio",
+        "path": "rooms/rm_old_harbor_02_2f_marine_radio/rm_old_harbor_02_2f_marine_radio.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_03_1f_mackerel_bar",
+        "path": "rooms/rm_old_harbor_03_1f_mackerel_bar/rm_old_harbor_03_1f_mackerel_bar.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_03_2f_galley_bunks",
+        "path": "rooms/rm_old_harbor_03_2f_galley_bunks/rm_old_harbor_03_2f_galley_bunks.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_04_1f_quay_station",
+        "path": "rooms/rm_old_harbor_04_1f_quay_station/rm_old_harbor_04_1f_quay_station.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_04_2f_harbor_dispatch",
+        "path": "rooms/rm_old_harbor_04_2f_harbor_dispatch/rm_old_harbor_04_2f_harbor_dispatch.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_05_1f_beacon_hotel",
+        "path": "rooms/rm_old_harbor_05_1f_beacon_hotel/rm_old_harbor_05_1f_beacon_hotel.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_05_2f_pilot_s_suite",
+        "path": "rooms/rm_old_harbor_05_2f_pilot_s_suite/rm_old_harbor_05_2f_pilot_s_suite.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_06_1f_crane_vault",
+        "path": "rooms/rm_old_harbor_06_1f_crane_vault/rm_old_harbor_06_1f_crane_vault.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_06_2f_customs_attic",
+        "path": "rooms/rm_old_harbor_06_2f_customs_attic/rm_old_harbor_06_2f_customs_attic.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_street",
+        "path": "rooms/rm_underground_city_street/rm_underground_city_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_terrace",
+        "path": "rooms/rm_underground_city_terrace/rm_underground_city_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_01_1f_blue_culvert",
+        "path": "rooms/rm_underground_city_01_1f_blue_culvert/rm_underground_city_01_1f_blue_culvert.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_01_2f_river_survey",
+        "path": "rooms/rm_underground_city_01_2f_river_survey/rm_underground_city_01_2f_river_survey.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_02_1f_spore_wash",
+        "path": "rooms/rm_underground_city_02_1f_spore_wash/rm_underground_city_02_1f_spore_wash.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_02_2f_lost_property",
+        "path": "rooms/rm_underground_city_02_2f_lost_property/rm_underground_city_02_2f_lost_property.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_03_1f_tunnel_exchange",
+        "path": "rooms/rm_underground_city_03_1f_tunnel_exchange/rm_underground_city_03_1f_tunnel_exchange.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_03_2f_night_dispatch",
+        "path": "rooms/rm_underground_city_03_2f_night_dispatch/rm_underground_city_03_2f_night_dispatch.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_04_1f_below_market",
+        "path": "rooms/rm_underground_city_04_1f_below_market/rm_underground_city_04_1f_below_market.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_04_2f_moss_lab",
+        "path": "rooms/rm_underground_city_04_2f_moss_lab/rm_underground_city_04_2f_moss_lab.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_05_1f_dynamo_service",
+        "path": "rooms/rm_underground_city_05_1f_dynamo_service/rm_underground_city_05_1f_dynamo_service.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_05_2f_valve_clinic",
+        "path": "rooms/rm_underground_city_05_2f_valve_clinic/rm_underground_city_05_2f_valve_clinic.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_06_1f_dripstone_flats",
+        "path": "rooms/rm_underground_city_06_1f_dripstone_flats/rm_underground_city_06_1f_dripstone_flats.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_underground_city_06_2f_poolside_flat",
+        "path": "rooms/rm_underground_city_06_2f_poolside_flat/rm_underground_city_06_2f_poolside_flat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_street",
+        "path": "rooms/rm_green_district_street/rm_green_district_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_terrace",
+        "path": "rooms/rm_green_district_terrace/rm_green_district_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_01_1f_branch_library",
+        "path": "rooms/rm_green_district_01_1f_branch_library/rm_green_district_01_1f_branch_library.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_01_2f_roof_herbarium",
+        "path": "rooms/rm_green_district_01_2f_roof_herbarium/rm_green_district_01_2f_roof_herbarium.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_02_1f_canopy_house",
+        "path": "rooms/rm_green_district_02_1f_canopy_house/rm_green_district_02_1f_canopy_house.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_02_2f_dyer_s_attic",
+        "path": "rooms/rm_green_district_02_2f_dyer_s_attic/rm_green_district_02_2f_dyer_s_attic.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_03_1f_glasshouse",
+        "path": "rooms/rm_green_district_03_1f_glasshouse/rm_green_district_03_1f_glasshouse.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_03_2f_seed_vault",
+        "path": "rooms/rm_green_district_03_2f_seed_vault/rm_green_district_03_2f_seed_vault.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_04_1f_wisteria_cafe",
+        "path": "rooms/rm_green_district_04_1f_wisteria_cafe/rm_green_district_04_1f_wisteria_cafe.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_04_2f_listening_room",
+        "path": "rooms/rm_green_district_04_2f_listening_room/rm_green_district_04_2f_listening_room.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_05_1f_pavilion_halt",
+        "path": "rooms/rm_green_district_05_1f_pavilion_halt/rm_green_district_05_1f_pavilion_halt.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_05_2f_garden_signals",
+        "path": "rooms/rm_green_district_05_2f_garden_signals/rm_green_district_05_2f_garden_signals.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_06_1f_root_shrine",
+        "path": "rooms/rm_green_district_06_1f_root_shrine/rm_green_district_06_1f_root_shrine.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_green_district_06_2f_canopy_lookout",
+        "path": "rooms/rm_green_district_06_2f_canopy_lookout/rm_green_district_06_2f_canopy_lookout.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_street",
+        "path": "rooms/rm_central_station_street/rm_central_station_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_terrace",
+        "path": "rooms/rm_central_station_terrace/rm_central_station_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_01_1f_clockside_rooms",
+        "path": "rooms/rm_central_station_01_1f_clockside_rooms/rm_central_station_01_1f_clockside_rooms.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_01_2f_porter_s_flat",
+        "path": "rooms/rm_central_station_01_2f_porter_s_flat/rm_central_station_01_2f_porter_s_flat.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_02_1f_star_palace",
+        "path": "rooms/rm_central_station_02_1f_star_palace/rm_central_station_02_1f_star_palace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_02_2f_whale_studio",
+        "path": "rooms/rm_central_station_02_2f_whale_studio/rm_central_station_02_2f_whale_studio.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_03_1f_central_station",
+        "path": "rooms/rm_central_station_03_1f_central_station/rm_central_station_03_1f_central_station.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_03_2f_signal_office",
+        "path": "rooms/rm_central_station_03_2f_signal_office/rm_central_station_03_2f_signal_office.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_04_1f_last_train_ramen",
+        "path": "rooms/rm_central_station_04_1f_last_train_ramen/rm_central_station_04_1f_last_train_ramen.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_04_2f_family_apartment",
+        "path": "rooms/rm_central_station_04_2f_family_apartment/rm_central_station_04_2f_family_apartment.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_05_1f_night_basket",
+        "path": "rooms/rm_central_station_05_1f_night_basket/rm_central_station_05_1f_night_basket.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_05_2f_stock_room",
+        "path": "rooms/rm_central_station_05_2f_stock_room/rm_central_station_05_2f_stock_room.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_06_1f_bubble_wash",
+        "path": "rooms/rm_central_station_06_1f_bubble_wash/rm_central_station_06_1f_bubble_wash.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_central_station_06_2f_mending_loft",
+        "path": "rooms/rm_central_station_06_2f_mending_loft/rm_central_station_06_2f_mending_loft.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_street",
+        "path": "rooms/rm_sky_district_street/rm_sky_district_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_terrace",
+        "path": "rooms/rm_sky_district_terrace/rm_sky_district_terrace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_01_1f_sunline_hotel",
+        "path": "rooms/rm_sky_district_01_1f_sunline_hotel/rm_sky_district_01_1f_sunline_hotel.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_01_2f_dawn_suite",
+        "path": "rooms/rm_sky_district_01_2f_dawn_suite/rm_sky_district_01_2f_dawn_suite.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_02_1f_cloud_deck_cafe",
+        "path": "rooms/rm_sky_district_02_1f_cloud_deck_cafe/rm_sky_district_02_1f_cloud_deck_cafe.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_02_2f_wind_garden",
+        "path": "rooms/rm_sky_district_02_2f_wind_garden/rm_sky_district_02_2f_wind_garden.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_03_1f_high_line",
+        "path": "rooms/rm_sky_district_03_1f_high_line/rm_sky_district_03_1f_high_line.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_03_2f_sky_dispatch",
+        "path": "rooms/rm_sky_district_03_2f_sky_dispatch/rm_sky_district_03_2f_sky_dispatch.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_04_1f_aerial_house",
+        "path": "rooms/rm_sky_district_04_1f_aerial_house/rm_sky_district_04_1f_aerial_house.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_04_2f_weather_studio",
+        "path": "rooms/rm_sky_district_04_2f_weather_studio/rm_sky_district_04_2f_weather_studio.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_05_1f_relay_workshop",
+        "path": "rooms/rm_sky_district_05_1f_relay_workshop/rm_sky_district_05_1f_relay_workshop.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_05_2f_antenna_bench",
+        "path": "rooms/rm_sky_district_05_2f_antenna_bench/rm_sky_district_05_2f_antenna_bench.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_06_1f_wind_door",
+        "path": "rooms/rm_sky_district_06_1f_wind_door/rm_sky_district_06_1f_wind_door.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_sky_district_06_2f_survey_loft",
+        "path": "rooms/rm_sky_district_06_2f_survey_loft/rm_sky_district_06_2f_survey_loft.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_clothesline",
+        "path": "sprites/spr_room_clothesline/spr_room_clothesline.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_clothesline",
+        "path": "objects/obj_clothesline/obj_clothesline.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_butterfly_patch",
+        "path": "sprites/spr_room_butterfly_patch/spr_room_butterfly_patch.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_butterfly_patch",
+        "path": "objects/obj_butterfly_patch/obj_butterfly_patch.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_roof_fan",
+        "path": "sprites/spr_room_roof_fan/spr_room_roof_fan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_roof_fan",
+        "path": "objects/obj_roof_fan/obj_roof_fan.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_harbor_skiff",
+        "path": "sprites/spr_room_harbor_skiff/spr_room_harbor_skiff.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_harbor_skiff",
+        "path": "objects/obj_harbor_skiff/obj_harbor_skiff.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_roof_turbine",
+        "path": "sprites/spr_room_roof_turbine/spr_room_roof_turbine.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_roof_turbine",
+        "path": "objects/obj_roof_turbine/obj_roof_turbine.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_bellwake",
+        "path": "scripts/scr_bellwake/scr_bellwake.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_sparring",
+        "path": "scripts/scr_sparring/scr_sparring.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_bellwake_deck",
+        "path": "sprites/spr_bellwake_deck/spr_bellwake_deck.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_bellwake_deck",
+        "path": "tilesets/tiles_bellwake_deck/tiles_bellwake_deck.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_bellwake_challengers",
+        "path": "sprites/spr_bellwake_challengers/spr_bellwake_challengers.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_bellwake_ferry",
+        "path": "sprites/spr_room_bellwake_ferry/spr_room_bellwake_ferry.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_bellwake_ferry",
+        "path": "objects/obj_bellwake_ferry/obj_bellwake_ferry.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_old_harbor_bellwake_bay",
+        "path": "rooms/rm_old_harbor_bellwake_bay/rm_old_harbor_bellwake_bay.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_room_bellwake_challenger",
+        "path": "sprites/spr_room_bellwake_challenger/spr_room_bellwake_challenger.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_bellwake_challenger",
+        "path": "objects/obj_bellwake_challenger/obj_bellwake_challenger.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_bellwake_probe",
+        "path": "scripts/scr_bellwake_probe/scr_bellwake_probe.yy"
+      }
     }
   ],
   "resourceType": "GMProject",
@@ -1082,6 +2442,684 @@
       "roomId": {
         "name": "rm_neon_harbor",
         "path": "rooms/rm_neon_harbor/rm_neon_harbor.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_street",
+        "path": "rooms/rm_lantern_market_street/rm_lantern_market_street.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_terrace",
+        "path": "rooms/rm_lantern_market_terrace/rm_lantern_market_terrace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_01_1f_dragon_passage",
+        "path": "rooms/rm_lantern_market_01_1f_dragon_passage/rm_lantern_market_01_1f_dragon_passage.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_01_2f_lantern_stitchery",
+        "path": "rooms/rm_lantern_market_01_2f_lantern_stitchery/rm_lantern_market_01_2f_lantern_stitchery.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_02_1f_mikan_grocer",
+        "path": "rooms/rm_lantern_market_02_1f_mikan_grocer/rm_lantern_market_02_1f_mikan_grocer.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_02_2f_roof_nursery",
+        "path": "rooms/rm_lantern_market_02_2f_roof_nursery/rm_lantern_market_02_2f_roof_nursery.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_03_1f_goldfin_noodles",
+        "path": "rooms/rm_lantern_market_03_1f_goldfin_noodles/rm_lantern_market_03_1f_goldfin_noodles.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_03_2f_goldfin_family_flat",
+        "path": "rooms/rm_lantern_market_03_2f_goldfin_family_flat/rm_lantern_market_03_2f_goldfin_family_flat.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_04_1f_teacup_terrace",
+        "path": "rooms/rm_lantern_market_04_1f_teacup_terrace/rm_lantern_market_04_1f_teacup_terrace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_04_2f_tea_tin_studio",
+        "path": "rooms/rm_lantern_market_04_2f_tea_tin_studio/rm_lantern_market_04_2f_tea_tin_studio.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_05_1f_gatehouse_halt",
+        "path": "rooms/rm_lantern_market_05_1f_gatehouse_halt/rm_lantern_market_05_1f_gatehouse_halt.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_05_2f_kite_line_signals",
+        "path": "rooms/rm_lantern_market_05_2f_kite_line_signals/rm_lantern_market_05_2f_kite_line_signals.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_06_1f_lantern_flats",
+        "path": "rooms/rm_lantern_market_06_1f_lantern_flats/rm_lantern_market_06_1f_lantern_flats.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_lantern_market_06_2f_reed_s_workroom",
+        "path": "rooms/rm_lantern_market_06_2f_reed_s_workroom/rm_lantern_market_06_2f_reed_s_workroom.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_street",
+        "path": "rooms/rm_rustworks_street/rm_rustworks_street.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_terrace",
+        "path": "rooms/rm_rustworks_terrace/rm_rustworks_terrace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_01_1f_foundry_nine",
+        "path": "rooms/rm_rustworks_01_1f_foundry_nine/rm_rustworks_01_1f_foundry_nine.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_01_2f_coil_bench",
+        "path": "rooms/rm_rustworks_01_2f_coil_bench/rm_rustworks_01_2f_coil_bench.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_02_1f_stack_house",
+        "path": "rooms/rm_rustworks_02_1f_stack_house/rm_rustworks_02_1f_stack_house.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_02_2f_orla_s_spare_room",
+        "path": "rooms/rm_rustworks_02_2f_orla_s_spare_room/rm_rustworks_02_2f_orla_s_spare_room.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_03_1f_kiln_repair",
+        "path": "rooms/rm_rustworks_03_1f_kiln_repair/rm_rustworks_03_1f_kiln_repair.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_03_2f_mould_archive",
+        "path": "rooms/rm_rustworks_03_2f_mould_archive/rm_rustworks_03_2f_mould_archive.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_04_1f_boiler_platform",
+        "path": "rooms/rm_rustworks_04_1f_boiler_platform/rm_rustworks_04_1f_boiler_platform.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_04_2f_pressure_control",
+        "path": "rooms/rm_rustworks_04_2f_pressure_control/rm_rustworks_04_2f_pressure_control.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_05_1f_rivet_supply",
+        "path": "rooms/rm_rustworks_05_1f_rivet_supply/rm_rustworks_05_1f_rivet_supply.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_05_2f_parts_loft",
+        "path": "rooms/rm_rustworks_05_2f_parts_loft/rm_rustworks_05_2f_parts_loft.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_06_1f_lift_twelve",
+        "path": "rooms/rm_rustworks_06_1f_lift_twelve/rm_rustworks_06_1f_lift_twelve.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_rustworks_06_2f_lift_survey",
+        "path": "rooms/rm_rustworks_06_2f_lift_survey/rm_rustworks_06_2f_lift_survey.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_street",
+        "path": "rooms/rm_neon_heights_street/rm_neon_heights_street.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_terrace",
+        "path": "rooms/rm_neon_heights_terrace/rm_neon_heights_terrace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_01_1f_orchid_tower",
+        "path": "rooms/rm_neon_heights_01_1f_orchid_tower/rm_neon_heights_01_1f_orchid_tower.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_01_2f_balcony_garden",
+        "path": "rooms/rm_neon_heights_01_2f_balcony_garden/rm_neon_heights_01_2f_balcony_garden.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_02_1f_rose_monorail",
+        "path": "rooms/rm_neon_heights_02_1f_rose_monorail/rm_neon_heights_02_1f_rose_monorail.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_02_2f_monorail_control",
+        "path": "rooms/rm_neon_heights_02_2f_monorail_control/rm_neon_heights_02_2f_monorail_control.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_03_1f_starlight_arcade",
+        "path": "rooms/rm_neon_heights_03_1f_starlight_arcade/rm_neon_heights_03_1f_starlight_arcade.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_03_2f_chiptune_room",
+        "path": "rooms/rm_neon_heights_03_2f_chiptune_room/rm_neon_heights_03_2f_chiptune_room.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_04_1f_sunset_canteen",
+        "path": "rooms/rm_neon_heights_04_1f_sunset_canteen/rm_neon_heights_04_1f_sunset_canteen.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_04_2f_staff_bunks",
+        "path": "rooms/rm_neon_heights_04_2f_staff_bunks/rm_neon_heights_04_2f_staff_bunks.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_05_1f_cloud_wash",
+        "path": "rooms/rm_neon_heights_05_1f_cloud_wash/rm_neon_heights_05_1f_cloud_wash.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_05_2f_ribbon_workshop",
+        "path": "rooms/rm_neon_heights_05_2f_ribbon_workshop/rm_neon_heights_05_2f_ribbon_workshop.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_06_1f_lotus_hotel",
+        "path": "rooms/rm_neon_heights_06_1f_lotus_hotel/rm_neon_heights_06_1f_lotus_hotel.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_neon_heights_06_2f_moon_suite",
+        "path": "rooms/rm_neon_heights_06_2f_moon_suite/rm_neon_heights_06_2f_moon_suite.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_street",
+        "path": "rooms/rm_old_harbor_street/rm_old_harbor_street.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_terrace",
+        "path": "rooms/rm_old_harbor_terrace/rm_old_harbor_terrace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_01_1f_minnow_bait",
+        "path": "rooms/rm_old_harbor_01_1f_minnow_bait/rm_old_harbor_01_1f_minnow_bait.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_01_2f_tide_charts",
+        "path": "rooms/rm_old_harbor_01_2f_tide_charts/rm_old_harbor_01_2f_tide_charts.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_02_1f_skiff_yard",
+        "path": "rooms/rm_old_harbor_02_1f_skiff_yard/rm_old_harbor_02_1f_skiff_yard.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_02_2f_marine_radio",
+        "path": "rooms/rm_old_harbor_02_2f_marine_radio/rm_old_harbor_02_2f_marine_radio.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_03_1f_mackerel_bar",
+        "path": "rooms/rm_old_harbor_03_1f_mackerel_bar/rm_old_harbor_03_1f_mackerel_bar.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_03_2f_galley_bunks",
+        "path": "rooms/rm_old_harbor_03_2f_galley_bunks/rm_old_harbor_03_2f_galley_bunks.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_04_1f_quay_station",
+        "path": "rooms/rm_old_harbor_04_1f_quay_station/rm_old_harbor_04_1f_quay_station.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_04_2f_harbor_dispatch",
+        "path": "rooms/rm_old_harbor_04_2f_harbor_dispatch/rm_old_harbor_04_2f_harbor_dispatch.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_05_1f_beacon_hotel",
+        "path": "rooms/rm_old_harbor_05_1f_beacon_hotel/rm_old_harbor_05_1f_beacon_hotel.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_05_2f_pilot_s_suite",
+        "path": "rooms/rm_old_harbor_05_2f_pilot_s_suite/rm_old_harbor_05_2f_pilot_s_suite.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_06_1f_crane_vault",
+        "path": "rooms/rm_old_harbor_06_1f_crane_vault/rm_old_harbor_06_1f_crane_vault.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_06_2f_customs_attic",
+        "path": "rooms/rm_old_harbor_06_2f_customs_attic/rm_old_harbor_06_2f_customs_attic.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_street",
+        "path": "rooms/rm_underground_city_street/rm_underground_city_street.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_terrace",
+        "path": "rooms/rm_underground_city_terrace/rm_underground_city_terrace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_01_1f_blue_culvert",
+        "path": "rooms/rm_underground_city_01_1f_blue_culvert/rm_underground_city_01_1f_blue_culvert.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_01_2f_river_survey",
+        "path": "rooms/rm_underground_city_01_2f_river_survey/rm_underground_city_01_2f_river_survey.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_02_1f_spore_wash",
+        "path": "rooms/rm_underground_city_02_1f_spore_wash/rm_underground_city_02_1f_spore_wash.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_02_2f_lost_property",
+        "path": "rooms/rm_underground_city_02_2f_lost_property/rm_underground_city_02_2f_lost_property.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_03_1f_tunnel_exchange",
+        "path": "rooms/rm_underground_city_03_1f_tunnel_exchange/rm_underground_city_03_1f_tunnel_exchange.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_03_2f_night_dispatch",
+        "path": "rooms/rm_underground_city_03_2f_night_dispatch/rm_underground_city_03_2f_night_dispatch.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_04_1f_below_market",
+        "path": "rooms/rm_underground_city_04_1f_below_market/rm_underground_city_04_1f_below_market.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_04_2f_moss_lab",
+        "path": "rooms/rm_underground_city_04_2f_moss_lab/rm_underground_city_04_2f_moss_lab.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_05_1f_dynamo_service",
+        "path": "rooms/rm_underground_city_05_1f_dynamo_service/rm_underground_city_05_1f_dynamo_service.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_05_2f_valve_clinic",
+        "path": "rooms/rm_underground_city_05_2f_valve_clinic/rm_underground_city_05_2f_valve_clinic.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_06_1f_dripstone_flats",
+        "path": "rooms/rm_underground_city_06_1f_dripstone_flats/rm_underground_city_06_1f_dripstone_flats.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_underground_city_06_2f_poolside_flat",
+        "path": "rooms/rm_underground_city_06_2f_poolside_flat/rm_underground_city_06_2f_poolside_flat.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_street",
+        "path": "rooms/rm_green_district_street/rm_green_district_street.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_terrace",
+        "path": "rooms/rm_green_district_terrace/rm_green_district_terrace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_01_1f_branch_library",
+        "path": "rooms/rm_green_district_01_1f_branch_library/rm_green_district_01_1f_branch_library.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_01_2f_roof_herbarium",
+        "path": "rooms/rm_green_district_01_2f_roof_herbarium/rm_green_district_01_2f_roof_herbarium.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_02_1f_canopy_house",
+        "path": "rooms/rm_green_district_02_1f_canopy_house/rm_green_district_02_1f_canopy_house.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_02_2f_dyer_s_attic",
+        "path": "rooms/rm_green_district_02_2f_dyer_s_attic/rm_green_district_02_2f_dyer_s_attic.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_03_1f_glasshouse",
+        "path": "rooms/rm_green_district_03_1f_glasshouse/rm_green_district_03_1f_glasshouse.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_03_2f_seed_vault",
+        "path": "rooms/rm_green_district_03_2f_seed_vault/rm_green_district_03_2f_seed_vault.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_04_1f_wisteria_cafe",
+        "path": "rooms/rm_green_district_04_1f_wisteria_cafe/rm_green_district_04_1f_wisteria_cafe.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_04_2f_listening_room",
+        "path": "rooms/rm_green_district_04_2f_listening_room/rm_green_district_04_2f_listening_room.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_05_1f_pavilion_halt",
+        "path": "rooms/rm_green_district_05_1f_pavilion_halt/rm_green_district_05_1f_pavilion_halt.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_05_2f_garden_signals",
+        "path": "rooms/rm_green_district_05_2f_garden_signals/rm_green_district_05_2f_garden_signals.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_06_1f_root_shrine",
+        "path": "rooms/rm_green_district_06_1f_root_shrine/rm_green_district_06_1f_root_shrine.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_green_district_06_2f_canopy_lookout",
+        "path": "rooms/rm_green_district_06_2f_canopy_lookout/rm_green_district_06_2f_canopy_lookout.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_street",
+        "path": "rooms/rm_central_station_street/rm_central_station_street.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_terrace",
+        "path": "rooms/rm_central_station_terrace/rm_central_station_terrace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_01_1f_clockside_rooms",
+        "path": "rooms/rm_central_station_01_1f_clockside_rooms/rm_central_station_01_1f_clockside_rooms.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_01_2f_porter_s_flat",
+        "path": "rooms/rm_central_station_01_2f_porter_s_flat/rm_central_station_01_2f_porter_s_flat.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_02_1f_star_palace",
+        "path": "rooms/rm_central_station_02_1f_star_palace/rm_central_station_02_1f_star_palace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_02_2f_whale_studio",
+        "path": "rooms/rm_central_station_02_2f_whale_studio/rm_central_station_02_2f_whale_studio.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_03_1f_central_station",
+        "path": "rooms/rm_central_station_03_1f_central_station/rm_central_station_03_1f_central_station.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_03_2f_signal_office",
+        "path": "rooms/rm_central_station_03_2f_signal_office/rm_central_station_03_2f_signal_office.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_04_1f_last_train_ramen",
+        "path": "rooms/rm_central_station_04_1f_last_train_ramen/rm_central_station_04_1f_last_train_ramen.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_04_2f_family_apartment",
+        "path": "rooms/rm_central_station_04_2f_family_apartment/rm_central_station_04_2f_family_apartment.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_05_1f_night_basket",
+        "path": "rooms/rm_central_station_05_1f_night_basket/rm_central_station_05_1f_night_basket.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_05_2f_stock_room",
+        "path": "rooms/rm_central_station_05_2f_stock_room/rm_central_station_05_2f_stock_room.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_06_1f_bubble_wash",
+        "path": "rooms/rm_central_station_06_1f_bubble_wash/rm_central_station_06_1f_bubble_wash.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_central_station_06_2f_mending_loft",
+        "path": "rooms/rm_central_station_06_2f_mending_loft/rm_central_station_06_2f_mending_loft.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_street",
+        "path": "rooms/rm_sky_district_street/rm_sky_district_street.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_terrace",
+        "path": "rooms/rm_sky_district_terrace/rm_sky_district_terrace.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_01_1f_sunline_hotel",
+        "path": "rooms/rm_sky_district_01_1f_sunline_hotel/rm_sky_district_01_1f_sunline_hotel.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_01_2f_dawn_suite",
+        "path": "rooms/rm_sky_district_01_2f_dawn_suite/rm_sky_district_01_2f_dawn_suite.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_02_1f_cloud_deck_cafe",
+        "path": "rooms/rm_sky_district_02_1f_cloud_deck_cafe/rm_sky_district_02_1f_cloud_deck_cafe.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_02_2f_wind_garden",
+        "path": "rooms/rm_sky_district_02_2f_wind_garden/rm_sky_district_02_2f_wind_garden.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_03_1f_high_line",
+        "path": "rooms/rm_sky_district_03_1f_high_line/rm_sky_district_03_1f_high_line.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_03_2f_sky_dispatch",
+        "path": "rooms/rm_sky_district_03_2f_sky_dispatch/rm_sky_district_03_2f_sky_dispatch.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_04_1f_aerial_house",
+        "path": "rooms/rm_sky_district_04_1f_aerial_house/rm_sky_district_04_1f_aerial_house.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_04_2f_weather_studio",
+        "path": "rooms/rm_sky_district_04_2f_weather_studio/rm_sky_district_04_2f_weather_studio.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_05_1f_relay_workshop",
+        "path": "rooms/rm_sky_district_05_1f_relay_workshop/rm_sky_district_05_1f_relay_workshop.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_05_2f_antenna_bench",
+        "path": "rooms/rm_sky_district_05_2f_antenna_bench/rm_sky_district_05_2f_antenna_bench.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_06_1f_wind_door",
+        "path": "rooms/rm_sky_district_06_1f_wind_door/rm_sky_district_06_1f_wind_door.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_sky_district_06_2f_survey_loft",
+        "path": "rooms/rm_sky_district_06_2f_survey_loft/rm_sky_district_06_2f_survey_loft.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rm_old_harbor_bellwake_bay",
+        "path": "rooms/rm_old_harbor_bellwake_bay/rm_old_harbor_bellwake_bay.yy"
       }
     }
   ],
@@ -1593,6 +3631,40 @@
       "loadType": "dynamicgroup",
       "mipsToGenerate": 0,
       "name": "Quay7",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "RoomObjects",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "RoomObjects",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Bellwake",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Bellwake",
       "resourceType": "GMTextureGroup",
       "resourceVersion": "2.0",
       "targets": -1

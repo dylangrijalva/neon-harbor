@@ -11,7 +11,6 @@ const W = 480,
   H = 270;
 const colors = swatches.map((s) => Buffer.from(s.slice(1), 'hex'));
 const { floor, round, abs, sin, cos, PI, sqrt, min, max } = Math;
-const clamp = (v, a, b) => max(a, min(b, v));
 
 // Each ramp travels from contact shadow through local color to reflected
 // light. These are palette indices, including the glints and colored glass.
@@ -33,16 +32,22 @@ const brass = [25, 45, 77, 134, 206, 233],
   sage = [22, 36, 47, 81, 136, 187],
   milk = [30, 60, 112, 160, 209, 253],
   teak = [19, 25, 45, 65, 126, 183];
+// The walking surface is a step cooler and darker than the furniture.
+const slate = [3, 19, 38, 72, 116, 210];
+const midnight = [3, 7, 19, 39, 107, 194];
+const canal = [3, 14, 22, 43, 76, 121];
+const cherry = [3, 24, 35, 78, 115, 155];
+const walnut = [3, 25, 40, 69, 112, 153];
 const districts = [
   // Trim, fabric, light, spark, flooring. A merchant's textiles and fittings
   // continue the district vocabulary even in a borrowed ground-floor plan.
   [cedar, jade, 225, 211, oak],
-  [steel, brass, 203, 225, steel],
-  [indigo, plum, 211, 200, indigo],
+  [steel, brass, 203, 225, slate],
+  [indigo, plum, 211, 200, midnight],
   [blue, jade, 206, 198, blue],
-  [jade, steel, 193, 217, jade],
+  [jade, steel, 193, 217, canal],
   [sage, oak, 219, 195, sage],
-  [blue, brass, 233, 206, steel],
+  [blue, brass, 233, 206, slate],
   [milk, blue, 246, 223, oak],
 ];
 let grid, seed, site, d, k, A, B, light, spark, stone, lights, floorY;
@@ -115,40 +120,53 @@ function nail(x, y) {
   box(x - 1, y - 1, 2, 2, brass[3]);
   dot(x - 1, y - 1, brass[5]);
 }
-function chips(x, y, w, h, p, n = 1) {
-  if (w < 1 || h < 1) return;
-  for (let i = 0; i < n; i++) {
-    const u = random(w),
-      v = random(h);
-    const c = pick(p);
-    box(x + u, y + v, min(w - u, 1 + random(5)), 1, c);
-    if (chance(35) && v + 1 < h) dot(x + u, y + v + 1, c);
-  }
+// Broken edge highlights are short contiguous strokes. Keep a dark silhouette
+// around an entire object, with the broadest light plane facing the window.
+function glint(x, y, span, c) {
+  if (span < 5) return;
+  box(x, y, min(5, span - 2), 1, c);
+  if (span >= 10) box(x + 7, y, 2, 1, c);
 }
 function beam(x, y, w, h, r = oak) {
-  // A square timber, including the top plane, bevel and foot shadow.
+  box(x, y, w, h, ink);
   if (h > 2 * w) {
-    box(x, y, w, h, ink);
-    box(x + 1, y + 1, w - 2, h - 2, r[2]);
+    box(x + 1, y + 1, w - 2, h - 2, r[1]);
+    box(x + 1, y + 1, max(1, w - 3), h - 3, r[3]);
     box(x + 1, y + 2, 1, h - 5, r[4]);
-    for (let i = y + 5; i < y + h - 2; i += 16) dot(x + 2, i, r[1]);
+    for (let v = y + 8; v < y + h - 6; v += 31) {
+      box(x + 1, v, 1, 4, r[5]);
+      if (w >= 6) box(x + w - 3, v + 2, 2, 4, r[2]);
+    }
     return;
   }
-  box(x, y, w, h, ink);
+  const depth = max(1, floor(h / 3));
   box(x + 1, y + 1, w - 2, h - 2, r[1]);
   box(x + 1, y + 1, w - 3, h - 3, r[2]);
-  box(x + 2, y + 1, w - 4, max(1, floor(h / 4)), r[3]);
-  box(x + 1, y + 1, w - 3, 1, r[4]);
+  box(x + 1, y + 1, w - 3, depth, r[3]);
+  box(x + 2, y + 1, w - 5, 1, r[4]);
   box(x + 1, y + 2, 1, h - 4, r[3]);
-  chips(x + 2, y + 2, w - 4, max(1, h - 4), [r[3], r[1]], (w * h) / 84);
+  glint(x + 3, y + 1, w - 5, r[5]);
+  for (let u = x + 22; u < x + w - 10; u += 47) {
+    glint(u, y + 1, x + w - u - 2, r[5]);
+    if (h >= 8) {
+      box(u - 6, y + depth + 2, 7, 1, r[1]);
+      box(u - 8, y + depth + 1, 3, 1, r[1]);
+    }
+  }
 }
 function inset(x, y, w, h, r = oak, c = r[1]) {
   cut(x, y, w, h, 2, ink);
-  cut(x + 1, y + 1, w - 2, h - 2, 1, r[3]);
+  cut(x + 1, y + 1, w - 2, h - 2, 1, r[2]);
   box(x + 2, y + 2, w - 4, h - 4, r[0]);
   box(x + 3, y + 3, w - 6, h - 6, c);
-  line(x + 2, y + h - 2, x + w - 3, y + h - 2, r[4]);
-  line(x + 1, y + 2, x + 1, y + h - 3, r[2]);
+  box(x + 2, y + h - 2, w - 4, 1, r[4]);
+  box(x + w - 2, y + 2, 1, h - 4, r[3]);
+  if (w >= 14 && h >= 10) {
+    box(x + 3, y + 3, w - 6, 2, r[1]);
+    box(x + 3, y + 5, 2, h - 8, r[1]);
+    glint(x + w - 12, y + h - 2, 10, r[5]);
+    box(x + 2, y + 1, min(6, w - 4), 1, r[4]);
+  }
 }
 function arc(x, y, rx, ry, c, w = 1) {
   for (let i = 0; i <= rx * 4; i++) {
@@ -172,8 +190,9 @@ function glow(x, y, r, c = light, strength = 0.5) {
   lights.push({ x, y, r, c, strength });
 }
 function floorShadow(x, y, w, h) {
-  oval(x, y, w, h, stone[1]);
-  oval(x - 1, y, w - 3, max(1, h - 2), night);
+  oval(x + 2, y + 1, w + 1, h, stone[1]);
+  oval(x, y, w - 1, h, night);
+  oval(x, y - 1, w - 3, max(1, h - 2), ink);
 }
 function rope(x, y, u, v, dip, c = brass[3]) {
   for (let i = 0; i <= u - x; i++) {
@@ -184,107 +203,118 @@ function rope(x, y, u, v, dip, c = brass[3]) {
   }
 }
 
-// Light is accumulated separately, so a lamp warms the surrounding timbers
-// even when its housing is drawn first. Quantize once, directly to the master.
-const nearest = new Int16Array(1 << 18).fill(-1);
-function swatch(r, g, b) {
-  const key =
-    clamp(round(r / 4), 0, 63) * 4096 + clamp(round(g / 4), 0, 63) * 64 + clamp(round(b / 4), 0, 63);
-  if (nearest[key] < 0)
-    nearest[key] = closest((key >> 12) * 4 + 1, ((key >> 6) & 63) * 4 + 1, (key & 63) * 4 + 1);
-  return nearest[key];
+// A fixture casts three hard-edged pools of local colour. Protect ink and
+// glass highlights. The live renderer adds moving light and weather later.
+const tints = new Map();
+function reflectedColor(base, lamp, step) {
+  if (base === ink || base === 0 || base >= 240) return base;
+  const key = base + lamp * 256 + step * 65536;
+  if (!tints.has(key)) {
+    const [r, g, b] = colors[base];
+    const [lr, lg, lb] = colors[lamp];
+    const gain = [0, 0.035, 0.084, 0.155][step];
+    tints.set(key, closest(r + lr * gain, g + lg * gain, b + lb * gain));
+  }
+  return tints.get(key);
 }
-function develop() {
-  const field = new Float32Array(W * H * 3);
-  // Keep the grain contiguous. The long islands follow the wood or grout
-  // and the smaller clusters fracture both their edges and the lamp halos.
-  const patina = new Float32Array(W * H);
-  for (const [w, h, weight] of [
-    [20, 8, 0.1],
-    [9, 3, 0.082],
-    [4, 2, 0.066],
-    [2, 1, 0.041],
-  ]) {
-    for (let y = -random(h); y < H; y += h) {
-      for (let x = -random(w); x < W;) {
-        const stop = min(W, x + 1 + random(2 * w)),
-          tone = ((random(200) - 100) / 100) * weight;
-        for (let j = max(0, y); j < min(y + h, H); j++)
-          for (let u = max(0, x); u < stop; u++) patina[j * W + u] += tone;
-        x = stop;
-      }
+function drawLight({ x, y, r, c, strength }) {
+  const radius = max(4, round(r * (0.32 + 0.46 * strength)));
+  const reach = floor(radius * 0.78);
+  for (let dy = -reach; dy <= reach; dy++) {
+    const v = round(y) + dy;
+    if (v < 0 || v >= H) continue;
+    const edge = round(radius * sqrt(1 - (dy / reach) ** 2));
+    for (let dx = -edge; dx <= edge; dx++) {
+      const u = round(x) + dx;
+      if (u < 0 || u >= W) continue;
+      // Snap light breaks to the receiving timber or metal plane.
+      const snappedX = round(dx / 4) * 4,
+        snappedY = round(dy / 3) * 3;
+      const zone = snappedX ** 2 + 1.6 * snappedY ** 2;
+      const step = zone < radius * radius * 0.21 ? 3 : zone < radius * radius * 0.56 ? 2 : 1;
+      if (grid[v * W + u] <= night && step === 1) continue;
+      const at = v * W + u;
+      grid[at] = reflectedColor(grid[at], c, min(step, 1 + round(strength * 3)));
     }
   }
-  // Only inks at the back of the room cast contact shadows. Sample above
-  // and to the left of the receiving pixel for eaves, joinery and recesses.
-  const contact = new Float32Array(W * H);
-  for (let i = 0; i < grid.length; i++)
-    if (grid[i] < 26) {
-      contact[i + W] += 0.18;
-      contact[i + 1] += 0.05;
-      contact[i + W * 2] += 0.08;
-      contact[i + W + 1] += 0.06;
-      contact[i + W * 3 + 1] += 0.035;
-    }
-  for (const p of lights) {
-    const [r, g, b] = colors[p.c];
-    const apply = (i, n) => {
-      field[i] += r * n;
-      field[i + 1] += g * n;
-      field[i + 2] += b * n;
-    };
-    for (let y = max(0, floor(p.y - p.r)); y < min(H, p.y + p.r); y++) {
-      for (let x = max(0, floor(p.x - p.r)); x < min(W, p.x + p.r); x++) {
-        const w = 1 - sqrt((x - p.x) ** 2 + (y - p.y) ** 2) / p.r;
-        if (w > 0) apply(3 * (y * W + x), w * w * p.strength * 0.65 * (1 + patina[y * W + x]));
-      }
-    }
-    // Reflections sit in broken horizontal pools along the tile joints.
-    if (p.r < 30) continue;
-    for (let y = floorY; y < H; y++) {
-      const step = 3 + random(7),
-        width = 7 + (y - floorY) * 0.15 + random(8),
-        center = p.x + random(7) - 3;
-      const t = (0.44 + 0.43 * sin((y + step) * 0.49)) * p.strength * min(1, (y - floorY) / 18);
-      for (let x = max(0, floor(center - width)); x < min(W, center + width); x++) {
-        const amt = max(0, 1 - abs(center - x) / width);
-        apply(3 * (y * W + x), amt * amt * t * 0.38);
-      }
-    }
-  }
+}
+function renderPixels() {
+  lights.forEach(drawLight);
   const out = new PNG({ width: W, height: H });
-  for (let y = 0; y < H; y++)
-    for (let x = 0; x < W; x++) {
-      const i = y * W + x,
-        [r, g, b] = colors[grid[i]];
-      const vignette = 0.26 * (abs(x - 235) / 244) ** 3 + 0.18 * (abs(y - 137) / 141) ** 4;
-      const value = (r + 2 * g + b) / 1008;
-      const preserve = min(1, (1 - value) * 1.6);
-      const grime = patina[i] * 0.78;
-      const falloff = max(0, 1 - abs(y - floorY + 5) / 26);
-      const kick = sin(x * 0.032 + d + site.layout + 0.016 * y);
-      const shade = max(0, kick) * max(0, 1 - abs(y - 220) / 66);
-      const exposure =
-        1 - (vignette + 0.23 * falloff) * preserve - min(0.36, contact[i]) + grime + 0.105 * shade;
-      const ambient = [1, 0.95, 0.96, 1, 0.88, 0.99, 1, 1.04][d];
-      const factor = exposure * ambient;
-      const screen = 0.2 + preserve * (0.7 + value * 0.9);
-      const dust = grime * 18;
-      const index = swatch(
-        r * factor + field[i * 3] * screen + dust + shade * 6,
-        g * factor + field[i * 3 + 1] * screen + dust,
-        b * factor + 4 + field[i * 3 + 2] * screen * 0.86,
-      );
-      out.data.set(colors[index], i * 4);
-      out.data[i * 4 + 3] = 255;
-    }
+  for (let i = 0; i < grid.length; i++) {
+    out.data.set(colors[grid[i]], i * 4);
+    out.data[i * 4 + 3] = 255;
+  }
   return out;
 }
 
+// Wood grain follows the board. A split is drawn with one stepped notch
+// and a short return on its lower lip, never a spray of single pixels.
+function floorboard(x, y, w, h, r, level) {
+  box(x + 1, y + 1, w - 1, h - 1, r[level]);
+  box(x + 2, y + 1, w - 3, 1, r[level + 1]);
+  box(x + 1, y + 2, 1, h - 3, r[1]);
+  const start = x + 7 + random(w - 39);
+  const stripe = y + 3 + random(h - 5);
+  if (chance(64)) {
+    box(start, stripe, 11, 1, r[1]);
+    box(start + 10, stripe - 1, 5, 1, r[1]);
+    box(start + 17, stripe - 1, 3, 1, r[1]);
+    box(start + 5, stripe + 1, 5, 1, r[3]);
+  }
+  if (chance(44)) glint(start + 12, y + 1, 10, r[4]);
+  if (chance(26)) {
+    const knot = x + w - 15;
+    oval(knot, y + 5, 5, 1, r[1]);
+    box(knot - 2, y + 5, 5, 1, r[0]);
+    box(knot - 7, y + 6, 5, 1, r[3]);
+  }
+  box(x + 2, y + h - 1, w - 3, 1, r[max(0, level - 1)]);
+  for (const u of [x + 3, x + w - 4]) {
+    box(u, y + 3, 2, 2, r[0]);
+    dot(u, y + 3, r[3]);
+  }
+}
+
+function flagstone(x, y, w, h, r, level, industrial) {
+  const shade = r[level - 1],
+    lit = r[level + 1];
+  cut(x + 1, y + 1, w - 1, h - 1, 1, r[level]);
+  box(x + 2, y + 1, w - 4, 1, lit);
+  box(x + 1, y + 2, 1, h - 5, lit);
+  box(x + 2, y + h - 1, w - 4, 1, shade);
+  box(x + w - 1, y + 3, 1, h - 5, shade);
+  if (chance(36)) {
+    glint(x + 3, y + 1, 10, r[min(4, level + 2)]);
+    box(x + 2, y + 2, 4, 1, lit);
+  }
+  if (chance(41)) {
+    const u = x + 4 + random(w - 16);
+    box(u, y + 4, 7, 1, lit);
+    box(u - 2, y + 5, 4, 1, lit);
+    box(u + 9, y + 4, 2, 1, lit);
+  }
+  if (industrial) {
+    for (const [u, v] of [
+      [x + 3, y + 3],
+      [x + w - 5, y + h - 5],
+    ]) {
+      box(u, v, 3, 3, r[0]);
+      box(u, v, 2, 2, r[3]);
+      dot(u, v, r[4]);
+    }
+  } else if (chance(20)) {
+    const u = x + 6 + random(w - 18);
+    box(u, y + h - 2, 6, 1, shade);
+    box(u + 4, y + h - 3, 4, 1, shade);
+    box(u + 6, y + h - 4, 2, 1, lit);
+  }
+}
 function pavement() {
   const plank = ['ramen', 'cafe', 'apartment', 'library'].includes(site.kind);
   const industrial = ['workshop', 'laundry', 'hidden'].includes(site.kind);
-  const ramp = plank ? [teak, oak, cedar][(d + k) % 3] : stone;
+  const ramp = plank ? [teak, oak, cherry][(d + k) % 3] : stone;
+  const shadow = plank || stone === oak ? walnut : d === 4 ? canal : midnight;
   box(0, floorY - 14, W, H - floorY + 14, night);
   const h = plank ? 8 + random(4) : 12 + random(5),
     w = plank ? 67 + random(32) : 24 + random(13);
@@ -292,25 +322,30 @@ function pavement() {
   for (let row = 0, y = floorY - 12; y < H; row++, y += h) {
     const start = plank ? -random(w) : offset - w - ((d + k) % 3 === 1 ? (row % 2) * w * 0.5 : 0);
     for (let x = floor(start), col = 0; x < W; x += w, col++) {
-      let level = chance(22) ? 1 : 2;
+      let level = chance(16) ? 1 : 2;
       if (!plank && (d === 2 || site.kind === 'hotel') && (col + row) % 2 === 0) level = 3;
       if (d === 7 && chance(35)) level = 3;
-      box(x + 1, y + 1, w - 1, h - 1, ramp[level]);
-      box(x + 2, y + 1, w - 3, 1, ramp[level + 1]);
-      box(x + 1, y + 2, 1, h - 4, ramp[level + 1]);
-      if (chance(60)) box(x + random(w - 5), y + 1, 5, 1, ramp[min(4, level + 1)]);
-      if (chance(30)) box(x + 2, y + h - 1, w - 3, 1, ramp[max(0, level - 1)]);
-      chips(x + 2, y + 2, w - 3, h - 3, [ramp[1], ramp[2], ramp[3]], plank ? 6 : 4);
-      if (plank) {
-        dot(x + 3, y + 4, night);
-        dot(x + w - 4, y + 4, night);
-        if (chance(45)) box(x + 3, y + 3 + random(3), random(w - 7), 1, ramp[1]);
-      } else if (industrial && col % 3 === 0) {
-        dot(x + 3, y + 3, ramp[4]);
-        dot(x + w - 3, y + h - 3, ramp[0]);
-      } else if (chance(23)) {
-        path(ramp[1], x + 1, y + 1, x + 4, y + 2, x + 6, y + 4, x + 9, y + 4);
-      }
+      // Both side returns cast a stepped taper towards the middle of the room.
+      const edge = 82 - row * 6;
+      const shaded = row === 0 || x + w / 2 < edge || x + w / 2 > W - edge;
+      const finish = shaded ? shadow : ramp;
+      if (row === 0) level = 1;
+      if (plank) floorboard(x, y, w, h, finish, level);
+      else flagstone(x, y, w, h, finish, level, industrial && col % 3 === 0);
+    }
+  }
+  // The shadow under the back counter is one uninterrupted band.
+  box(0, floorY - 12, W, 4, ink);
+  box(0, floorY - 8, W, 2, night);
+  // Light from the side windows catches the raised lip of the stones.
+  for (const side of [-1, 1]) {
+    const center = 240 + side * (90 + 11 * (d % 4));
+    for (let row = 1; floorY - 12 + h * row < H - 2; row++) {
+      const y = floorY - 11 + h * row;
+      const x = center + side * row * 4;
+      glint(x, y, 12, ramp[4]);
+      if (row % 2) box(x + 12, y, 5, 1, ramp[3]);
+      if (row % 3 === 2) box(x - 9, y + 1, 11, 1, ramp[3]);
     }
   }
   // Recessed brass thresholds, service gratings and the unbroken exit lane.
@@ -321,7 +356,11 @@ function pavement() {
       box(u, y, 7, 1, night);
       dot(u + 1, y, A[3]);
       dot(u + 4, y, B[3]);
-      if (y % 6 === 0) box(u + 2, y, 3, 1, brass[3]);
+      if (y % 15 === 0) {
+        box(u + 1, y, 5, 4, ink);
+        box(u + 1, y, 5, 2, brass[3]);
+        box(u + 1, y, 2, 1, brass[5]);
+      }
     }
     if (industrial) {
       const u = 240 + side * 93;
@@ -332,20 +371,45 @@ function pavement() {
   beam(0, 261, 179, 9, A);
   beam(301, 261, 179, 9, A);
   for (let x = 0; x < 480; x += 16) if (x < 172 || x > 306) nail(x, 266);
+  // Pair of brass end caps around the foyer runner. Their straight front
+  // edge keeps the south-facing threshold clear beneath the exit plaque.
+  for (const side of [-1, 1]) {
+    const x = 240 + side * 65;
+    cut(x - 6, 258, 13, 11, 2, ink);
+    cut(x - 5, 259, 11, 8, 1, brass[2]);
+    box(x - 4, 259, 9, 2, brass[4]);
+    box(x - 4, 259, 4, 1, brass[5]);
+    nail(x, 264);
+  }
 }
 function walls() {
   box(0, 0, W, H, A[0]);
   const board = site.kind === 'apartment' || site.kind === 'library' || d === 6;
+  const recess = d === 4 ? canal : [ink, A[0], A[1], A[2], A[3]];
   const w = board ? 11 + random(4) : 20 + random(13),
     h = board ? 52 : 10 + random(6);
   for (let y = -2, row = 0; y < floorY; y += h, row++) {
     for (let x = -w + (row % 2) * floor(w / 2); x < W; x += w) {
-      const r = chance(38) ? B : A;
-      box(x + 1, y + 1, w - 1, h - 1, r[chance(45) ? 1 : 2]);
+      const inShadow = y < 26 || y + h > floorY - 34 || x < 50 || x + w > 430 || d === 4;
+      const r = chance(24) ? B : inShadow ? recess : A;
+      const level = chance(38) ? 1 : 2;
+      box(x + 1, y + 1, w - 1, h - 1, r[level]);
       box(x + 1, y + 1, w - 2, 1, r[3]);
       box(x + 1, y + 2, 1, h - 3, r[2]);
-      chips(x + 3, y + 3, w - 6, h - 5, [r[1], r[2], r[3]], 5);
-      if (board) box(x + 4, y + 2, 1, 14 + random(29), r[1]);
+      if (board) {
+        box(x + 3, y + 3, 2, 11 + random(19), r[1]);
+        box(x + w - 3, y + 1, 1, h - 2, r[0]);
+        box(x + 2, y + 2, 1, 7, r[3]);
+        if (chance(50)) nail(x + floor(w / 2), y + 5);
+      } else {
+        box(x + 2, y + h - 1, w - 4, 1, r[0]);
+        if (chance(40)) {
+          const u = x + 3 + random(w - 12);
+          box(u, y + 2, 6, 1, r[3]);
+          box(u + 5, y + 3, 3, 1, r[3]);
+        }
+        if (chance(24)) box(x + w - 6, y + h - 2, 4, 1, r[0]);
+      }
     }
   }
   pavement();
@@ -509,8 +573,16 @@ function seal(x, y, icon = icons[d], r = 12, ramp = A) {
   oval(x, y, r, r, ramp[1]);
   rim(x, y, r - 1, r - 1, brass[4]);
   rim(x, y, r - 3, r - 3, ramp[3]);
-  if (r > 16)
-    for (let i = 0; i < 8; i++) dot(x + (r - 2) * cos((i * PI) / 4), y + (r - 2) * sin((i * PI) / 4), white);
+  if (r > 16) {
+    for (let i = 0; i < 8; i++) {
+      const u = x + (r - 2) * cos((i * PI) / 4);
+      const v = y + (r - 2) * sin((i * PI) / 4);
+      box(u - 1, v - 1, 3, 3, brass[1]);
+      box(u - 1, v - 1, 2, 2, brass[4]);
+      dot(u - 1, v - 1, white);
+    }
+    path(white, x - 11, y - r + 5, x - 8, y - r + 3, x - 5, y - r + 2);
+  }
   crest(x, y + 1, icon, light, paper, r > 14 ? 2 : 1);
 }
 function pillar(x, y, h, w = 15, r = A) {
@@ -520,7 +592,11 @@ function pillar(x, y, h, w = 15, r = A) {
   box(x + 1, y, w - 4, h, r[2]);
   box(x + 2, y, 2, h, r[4]);
   box(x + 5, y, w - 10, h, r[3]);
-  chips(x + 4, y + 3, w - 9, h - 7, [r[1], r[2], r[3]], h / 8);
+  for (let v = y + 12; v < y + h - 18; v += 42) {
+    box(x + 2, v, 2, 6, r[5]);
+    box(x + 5, v + 10, 2, 7, r[2]);
+    box(x + 6, v + 16, 2, 3, r[2]);
+  }
   for (const v of [y, y + 11, y + h - 19, y + h - 7]) {
     beam(x - 3, v, w + 6, 7, r);
     box(x - 1, v + 1, w + 1, 1, brass[4]);
@@ -573,6 +649,7 @@ function lantern(x, y, size = 9, r = coral, lit = light, from = 0) {
   oval(x, y, size, size + 2, r[2]);
   oval(x - 1, y - 1, size - 2, size, r[3]);
   oval(x - 2, y - 1, round(size * 0.6), size - 2, lit);
+  oval(x - 3, y - 2, max(2, round(size * 0.31)), size - 4, white);
   for (let i = -size + 3; i <= size - 3; i += 4) {
     const w = round(sqrt((size + 1) ** 2 - i * i));
     box(x - w, y + i, w * 2, 1, r[2]);
@@ -582,7 +659,9 @@ function lantern(x, y, size = 9, r = coral, lit = light, from = 0) {
     box(x - size * 0.6 - 1, j, size * 1.2 + 2, 4, ink);
     box(x - size * 0.6, j + 1, size * 1.2, 1, brass[3]);
   }
+  box(x - 2, y + size + 4, 5, 5, ink);
   box(x - 1, y + size + 4, 3, 4, r[3]);
+  box(x - 1, y + size + 6, 1, 2, brass[4]);
   dot(x, y + size + 4, white);
   glow(x, y, 4 * size, lit, 0.64);
 }
@@ -592,6 +671,9 @@ function lamp(x, y, h = 11, r = brass, c = light) {
   cut(x - w, y - h, w * 2 + 1, h * 2 + 1, 2, r[3]);
   cut(x - w + 1, y - h + 1, w * 2 - 1, h * 2 - 1, 1, c);
   box(x - w + 3, y - h + 2, w * 2 - 6, h * 2 - 4, white);
+  box(x - w + 2, y - h + 3, 2, 4, 255);
+  box(x - w + 2, y + h - 3, w * 2 - 3, 2, brass[4]);
+  box(x + w - 3, y - h + 1, 1, h * 2 - 4, r[4]);
   for (const u of [x - w + 1, x + w - 2]) box(u, y - h + 1, 1, h * 2 - 1, r[2]);
   for (const j of [y - h - 3, y + h]) beam(x - w - 2, j, w * 2 + 5, 5, r);
   box(x - 1, y - h - 5, 3, 3, r[4]);
@@ -604,12 +686,19 @@ function pendant(x, y, h = 8, r = brass, c = light) {
   lamp(x, y, h, r, c);
 }
 function book(x, y, h, w, r) {
-  box(x, y - h, w, h, ink);
-  box(x + 1, y - h + 1, w - 1, h - 1, r[2]);
-  box(x + 1, y - h + 1, 1, h - 1, r[4]);
-  box(x + 1, y - h + 3, w - 1, 1, r[3]);
-  box(x + 1, y - 4, w - 1, 1, r[5]);
-  if (h > 15) box(x + 2, y - h + 6, w - 2, 3, r[3]);
+  // One glancing highlight and two gilt bands make the spine legible at 1x.
+  const top = y - h;
+  box(x, top, w, h, ink);
+  box(x + 1, top + 1, w - 1, h - 2, r[2]);
+  box(x + 1, top + 1, max(1, w - 3), h - 3, r[3]);
+  box(x + 1, top + 2, 1, h - 5, r[4]);
+  box(x + 1, top + 1, w - 2, 1, r[5]);
+  box(x + 1, y - 4, w - 1, 1, r[1]);
+  box(x + 1, y - 3, w - 2, 1, r[4]);
+  if (w >= 6 && h >= 12) {
+    box(x + 2, top + 4, w - 3, 4, r[1]);
+    box(x + 2, top + 4, w - 4, 2, brass[4]);
+  }
 }
 function books(x, y, w, h = 18) {
   for (let u = x; u < x + w - 3;) {
@@ -626,9 +715,12 @@ function figure(x, y, w, h, r, alight = false) {
   cut(x - b, y - h * 0.73, w + 1, round(h * 0.73), min(3, b), ink);
   cut(x - b + 1, y - h * 0.73 + 1, w - 1, round(h * 0.73) - 2, min(2, b - 1), r[2]);
   box(x - b + 2, y - h * 0.73 + 2, max(1, b - 1), h * 0.73 - 5, r[3]);
-  box(x - 2, y - h, 5, 2, r[4]);
+  box(x - 3, y - h - 1, 7, 3, ink);
+  box(x - 2, y - h, 5, 1, r[4]);
+  box(x - 2, y - h, 2, 1, r[5]);
   box(x - b + 1, y - h * 0.42, w - 1, 3, alight ? white : r[4]);
-  dot(x - b + 2, y - h * 0.63, white);
+  box(x - b + 2, y - h * 0.63, 2, 2, white);
+  if (w > 8) box(x - b + 2, y - h * 0.42 + 1, 3, 1, r[1]);
   if (alight) glow(x, y - h / 2, 15, r[4], 0.25);
 }
 function rowOfJars(x, y, w, h = 18) {
@@ -646,6 +738,7 @@ function ceramic(x, y, w = 16, r = milk, filled = false) {
     if (j > 0) box(x - u + 1, y - j, u * 2 - 1, 1, r[2]);
     if (j > 1) box(x - u + 1, y - j, u * 1.25, 1, r[j > h * 0.55 ? 4 : 3]);
   }
+  oval(x, y - h - 1, round(w * 0.5) + 1, 2, ink);
   oval(x, y - h, round(w * 0.5), 2, r[4]);
   oval(x, y - h, round(w * 0.5) - 2, 1, filled ? brass[3] : r[2]);
   if (filled) {
@@ -655,7 +748,9 @@ function ceramic(x, y, w = 16, r = milk, filled = false) {
   dot(x - 4, y - h, white);
 }
 function kettle(x, y, r = jade) {
-  rim(x + 1, y - 13, 8, 8, brass[2], 2);
+  rim(x, y - 14, 8, 8, ink, 4);
+  rim(x + 9, y - 9, 5, 5, ink, 4);
+  rim(x + 1, y - 13, 8, 8, brass[3], 2);
   rim(x + 10, y - 8, 5, 5, r[3], 2);
   oval(x, y - 7, 10, 8, ink);
   oval(x, y - 7, 9, 7, r[2]);
@@ -664,17 +759,28 @@ function kettle(x, y, r = jade) {
   path(r[4], x - 9, y - 5, x - 14, y - 12, x - 16, y - 12);
   box(x - 8, y - 14, 17, 2, r[4]);
   box(x - 2, y - 16, 4, 2, brass[4]);
-  dot(x - 4, y - 10, white);
+  box(x - 5, y - 11, 4, 2, r[4]);
+  box(x - 5, y - 11, 2, 1, white);
+  box(x - 3, y - 3, 8, 1, r[1]);
 }
 function drawer(x, y, w, h, r = oak) {
   inset(x, y, w, h, r, r[2]);
-  box(x + 3, y + 3, w - 6, 2, r[3]);
-  box(x + w / 2 - 4, y + h * 0.5, 8, 3, ink);
-  box(x + w / 2 - 3, y + h * 0.5, 6, 1, brass[4]);
+  const center = x + floor(w / 2);
+  box(x + 3, y + 3, w - 6, 1, r[3]);
+  glint(x + 4, y + 3, 10, r[4]);
+  cut(center - 6, y + 4, 13, 6, 1, ink);
+  box(center - 5, y + 5, 11, 3, brass[1]);
+  box(center - 4, y + 5, 9, 1, brass[4]);
+  box(center - 4, y + 5, 4, 1, brass[5]);
+  box(center - 3, y + 7, 7, 1, r[3]);
 }
 function chest(x, y, w, h, r = A) {
   floorShadow(x + w / 2, y, w / 2 + 3, 4);
-  box(x, y - h, w, h, r[0]);
+  box(x, y - h, w, h, ink);
+  for (const u of [x + 2, x + w - 7]) {
+    box(u, y - 5, 5, 6, ink);
+    box(u + 1, y - 5, 3, 4, r[3]);
+  }
   beam(x - 2, y - h - 3, w + 4, 7, r);
   for (let j = y - h + 5; j < y - 9; j += 12) drawer(x + 2, j, w - 4, 12, r);
 }
@@ -697,11 +803,14 @@ function stool(x, y, r = cedar) {
       line(x + dir * 7 + i, y - 28, x + dir * 10 + i, y - 1, i === -1 ? ink : i === 0 ? brass[4] : teak[2]);
   }
   beam(x - 9, y - 12, 19, 5, oak);
-  oval(x, y - 26, 14, 6, ink);
+  oval(x, y - 27, 15, 8, ink);
+  oval(x, y - 26, 14, 6, r[0]);
   oval(x, y - 27, 13, 5, r[1]);
   oval(x, y - 29, 13, 4, r[3]);
   oval(x - 1, y - 30, 11, 2, r[4]);
   box(x - 9, y - 30, 7, 1, r[5]);
+  box(x - 9, y - 25, 16, 1, r[2]);
+  box(x - 8, y - 24, 4, 1, r[4]);
 }
 function front(x, y, w, bottom, r = A, n = 5) {
   floorShadow(x + w / 2, bottom, w * 0.5 + 5, 5);
@@ -711,14 +820,26 @@ function front(x, y, w, bottom, r = A, n = 5) {
   for (let i = 0; i < n; i++) {
     const u = x + 5 + pitch * i;
     inset(u, y + 7, pitch - 2, bottom - y - 13, r, r[2]);
-    chips(u + 5, y + 12, pitch - 12, bottom - y - 24, [r[1], r[2], r[3]], 12);
+    if (pitch > 29 && bottom - y > 36) {
+      const edge = u + pitch - 10;
+      box(edge - 4, y + 15, 5, 2, r[3]);
+      box(edge - 2, y + 17, 3, 3, r[3]);
+      box(u + 8, bottom - 16, 6, 2, r[1]);
+      box(u + 8, bottom - 19, 2, 3, r[1]);
+    }
     if (pitch > 22 && bottom - y > 33) rect(u + 5, y + 12, pitch - 12, bottom - y - 23, r[3]);
     nail(u + 2, y + 10);
   }
   beam(x - 2, bottom - 6, w + 4, 6, r);
   beam(x - 4, y, w + 8, 8, brass);
   box(x - 3, y + 1, w + 6, 2, oak[4]);
-  box(x + 1, y + 2, w - 3, 1, brass[5]);
+  box(x + 1, y + 2, w - 3, 1, brass[4]);
+  for (let u = x + 5; u < x + w - 14; u += 33) glint(u, y + 2, 11, brass[5]);
+  for (const u of [x, x + w - 7]) {
+    cut(u, y + 1, 7, 7, 1, ink);
+    box(u + 1, y + 2, 5, 5, r[3]);
+    nail(u + 3, y + 4);
+  }
 }
 function dial(x, y, r = 8, angle = -0.9) {
   oval(x, y, r + 1, r + 1, ink);
@@ -754,14 +875,16 @@ function cable(x, y, w, h, r = steel) {
   }
 }
 function leaf(x, y, dir, size = 5, r = sage) {
-  const h = round(size * 0.65);
+  const width = round(size * 0.48);
   for (let i = 0; i < size; i++) {
-    const w = round(h * sin((i / size) * PI)),
-      v = y - round(i * 0.5);
-    box(x + dir * i, v - w / 2, 1, w + 1, r[1]);
-    box(x + dir * i, v - w / 2, 1, max(1, w - 1), r[2]);
-    dot(x + dir * i, v - round(w / 2), r[4]);
-    dot(x + dir * i, v - 1, r[3]);
+    const u = x + dir * i;
+    const v = y - floor(i / 2);
+    const half = round(width * 0.5 * sin((PI * i) / size));
+    box(u, v - half - 1, 1, half * 2 + 3, ink);
+    box(u, v - half, 1, half * 2 + 1, r[2]);
+    box(u, v - half, 1, half + 1, i < size * 0.45 ? r[3] : r[4]);
+    if (i > 1 && i < size - 1) dot(u, v + 1, r[1]);
+    if (i >= size - 4 && i < size - 1) dot(u, v - half, r[5]);
   }
 }
 function sprig(x, y, h = 20, n = 7, r = sage, flowers = 0) {
@@ -816,10 +939,14 @@ function windowBay(x, y, w, h, n = 3) {
   const top = d === 4 ? indigo : blue,
     cloud = d === 4 ? plum : milk;
   for (let i = 0; i < h; i++) box(x, y + i, w, 1, top[min(5, 2 + floor((5 * i) / h))]);
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 7; i++) {
     const u = random(w - 6),
       v = random(round(h * 0.5));
-    box(x + u, y + v, min(6 + random(28), w - u), 1, cloud[3 + random(3)]);
+    const extent = min(6 + random(28), w - u);
+    const hue = cloud[3 + random(3)];
+    box(x + u, y + v, extent, 1, hue);
+    box(x + u + 2, y + v + 1, extent - 4, 2, top[3]);
+    box(x + u + 3, y + v, floor(extent / 2), 2, hue);
   }
   const horizon = y + round(h * 0.77);
   for (let z = 0; z < 2; z++) {
@@ -837,7 +964,13 @@ function windowBay(x, y, w, h, n = 3) {
     }
   }
   box(x, horizon, w, y + h - horizon, top[2]);
-  chips(x, horizon, w, y + h - horizon, [top[3], top[4], light, top[1]], round(w * 0.8));
+  box(x, horizon, w, 2, top[1]);
+  for (let j = horizon + 2; j < y + h - 1; j += 4) {
+    for (let u = x + random(9); u < x + w - 10; u += 13 + random(12)) {
+      box(u, j, 5 + random(5), 1, top[3]);
+      box(u + 3, j + 1, 4, 1, chance(26) ? light : top[4]);
+    }
+  }
   for (let i = 1; i < n; i++) beam(x + round((i * w) / n) - 2, y, 4, h, teak);
   if (h > 42) beam(x, y + round(h * 0.34), w, 4, teak);
   beam(x - 8, y + h, w + 16, 7, oak);
@@ -865,9 +998,12 @@ function racks(x, y, w, rows = 3, h = 23, goods = 'jars', r = teak) {
         const rw = min(9 + random(10), x + w - j - 7),
           rh = 10 + random(h - 14);
         const tint = pick([A, B, cedar, teak, brass, sage, milk]);
-        cut(j, v - rh, rw, rh, 1, tint[2]);
+        cut(j, v - rh, rw, rh, 1, ink);
+        box(j + 1, v - rh + 1, rw - 2, rh - 2, tint[2]);
         rect(j + 1, v - rh + 1, rw - 2, rh - 2, tint[3]);
-        box(j + 1, v - rh + 1, rw - 3, 1, tint[4]);
+        box(j + 1, v - rh + 1, rw - 3, 2, tint[4]);
+        box(j + 2, v - rh + 1, min(4, rw - 4), 1, tint[5]);
+        box(j + rw - 3, v - rh + 3, 2, rh - 4, tint[1]);
         if (chance(32)) {
           box(j + 2, v - rh + 3, 2, rh - 5, tint[4]);
           box(j + 4, v - rh + 4, rw - 6, 1, light);
@@ -901,6 +1037,7 @@ function drape(x, y, w, h, r = B) {
   for (let j = 0; j < h; j++) {
     const fall = 0.5 + 0.48 * abs(j / h - 0.64) * 1.6;
     const amount = round(w * fall);
+    box(x - 1, y + j, amount + 2, 1, ink);
     for (let i = 0; i < amount; i++) {
       let fold = sin((i / amount) * 25);
       dot(x + i, y + j, fold < -0.55 ? r[1] : fold < 0.25 ? r[2] : fold < 0.85 ? r[3] : r[4]);
@@ -1149,12 +1286,18 @@ function roomFrame() {
     for (let i = 0; i < w; i++) {
       const u = x - dir * i;
       const base = floorY + 39 - floor(1.9 * i);
-      box(u, 0, 1, base, A[i % 6 === 0 ? 1 : 2]);
-      for (let j = 0; j < 8; j++) dot(u, base - j * 24, night);
+      const face = i < 3 ? ink : i < 7 ? A[0] : i % 7 === 0 ? A[2] : A[1];
+      box(u, 0, 1, base, face);
+      for (let j = 1; j < 11; j++) {
+        const edge = base - j * 24;
+        box(u, edge, 1, 2, ink);
+        if (i > 6) dot(u, edge + 2, A[3]);
+      }
       box(u, base, 1, 5, ink);
       dot(u, base - 1, brass[4]);
     }
-    pillar(x - dir * w, 0, floorY + 7, 11, A);
+    const timber = [ink, A[0], A[1], A[2], A[3], A[4]];
+    pillar(x - dir * w, 0, floorY + 7, 11, timber);
     const rear = x - dir * (w + 8);
     if (d === 1 || d === 4) pipe(rear - 3, 0, 111, steel);
     if (d === 0 || d === 5 || d === 7) vine(rear, 9, 75, d === 5 ? 216 : 0);
@@ -1269,8 +1412,10 @@ function ramen() {
   glow(294, 109, 49, 203, 0.43);
 }
 function dessert(x, y, r) {
+  oval(x, y, 11, 4, ink);
   oval(x, y, 10, 3, milk[2]);
   oval(x, y - 1, 10, 3, milk[4]);
+  cut(x - 8, y - 11, 17, 11, 2, ink);
   cut(x - 7, y - 9, 15, 8, 2, r[2]);
   cut(x - 6, y - 10, 13, 7, 2, r[4]);
   box(x - 6, y - 6, 12, 1, white);
@@ -1602,10 +1747,15 @@ function laundry() {
     const tint = x % 3 === 0 ? milk : steel;
     inset(x - 24, 89, 49, 77, tint, tint[3]);
     box(x - 22, 91, 44, 13, tint[4]);
+    box(x - 22, 104, 44, 2, tint[1]);
+    glint(x - 20, 91, 12, tint[5]);
+    box(x - 21, 107, 2, 46, tint[4]);
+    box(x + 20, 113, 2, 44, tint[2]);
     box(x - 19, 94, 15, 5, night);
     box(x - 18, 95, 8, 2, spark);
     nail(x + 16, 96);
     for (let i = 0; i < 3; i++) box(x + 1 + i * 4, 96, 3, 3, i === 2 ? coral[3] : steel[1]);
+    oval(x, 129, 22, 22, ink);
     oval(x, 128, 21, 21, tint[1]);
     oval(x, 128, 20, 20, tint[4]);
     oval(x, 128, 18, 18, ink);
@@ -1614,6 +1764,9 @@ function laundry() {
     oval(x + 3, 132, 10, 8, rr[3]);
     oval(x - 5, 135, 8, 5, milk[4]);
     path(210, x - 11, 123, x - 9, 119, x - 4, 117);
+    path(white, x - 14, 115, x - 11, 112, x - 6, 110);
+    box(x + 17, 125, 5, 7, ink);
+    box(x + 18, 126, 3, 5, tint[4]);
     box(x - 4, 151, 10, 2, tint[2]);
     for (let i = -12; i < 14; i += 4) box(x + i, 156, 2, 4, steel[2]);
   }
@@ -1675,7 +1828,11 @@ function gameCabinet(x, y, r, kind) {
   const c = kind % 2 === 0 ? 200 : 211;
   cut(x - 17, y - 74, 34, 27, 3, r[3]);
   cut(x - 15, y - 73, 30, 24, 3, indigo[1]);
-  for (let j = 0; j < 20; j++) dot(x + random(26) - 13, y - 51 - random(20), pick([r[4], r[3], indigo[2]]));
+  for (let j = 0; j < 4; j++) {
+    const u = x + (j % 2 === 0 ? -12 : 8);
+    box(u, y - 70 + j * 5, 4, 1, indigo[3]);
+    box(u + 1, y - 69 + j * 5, 2, 1, r[3]);
+  }
   crest(x, y - 61, ['fish', 'rail', 'moon', 'star'][kind], c, white, 2);
   for (let j = 0; j < 5; j++) box(x - 14 + j * 6, y - 88, 4, 4, c);
   box(x - 20, y - 81, 40, 2, c);
@@ -1711,7 +1868,12 @@ function arcade() {
     stool(x, 193, i % 2 ? plum : jade);
   }
   inset(98, 10, 284, 65, steel, indigo[0]);
-  for (let i = 0; i < 95; i++) dot(104 + random(270), 16 + random(53), pick([indigo[3], steel[4], 217, 211]));
+  for (let i = 0; i < 24; i++) {
+    const x = 104 + random(270),
+      y = 16 + random(53);
+    if (i % 6 === 0) sparkle(x, y, steel[4]);
+    else box(x, y, 2, 1, pick([indigo[3], steel[4], 217, 211]));
+  }
   for (const x of [119, 351]) {
     for (let j = 0; j < 3; j++) box(x - 4, 38 + j * 7, 24, 2, j % 2 ? 211 : 193);
   }
@@ -1763,7 +1925,10 @@ function staircase(side, r) {
     box(c - 24, y + 1, 2, 9, brass[3]);
     box(c + 22, y + 1, 2, 9, brass[3]);
     for (const u of [c - 39, c + 35]) box(u, y, 4, 9, teak[1]);
-    chips(c - 18, y + 2, 34, 7, [r[2], r[3]], 3);
+    box(c - 28, y + 9, 57, 1, ink);
+    glint(c - 21, y + 4, 11, r[5]);
+    box(c + 11, y + 4, 5, 1, r[5]);
+    for (const side of [-1, 1]) box(c + side * 20 - 1, y + 1, 3, 2, r[3]);
   }
   for (const x of [c - 40, c + 40]) {
     pillar(x, 40, 157, 11, brass);
@@ -2138,7 +2303,7 @@ function render(address) {
   };
   rooms[site.kind]();
   roomFrame();
-  return develop();
+  return renderPixels();
 }
 function generate() {
   const proofs = process.argv.includes('--proof');

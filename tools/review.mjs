@@ -64,6 +64,22 @@ for (let d = 0; d < 8; d++) {
   }
   chapters.push({ name: districts[d].name, pages });
 }
+const rivals = json('data/bellwake.json');
+const bay = (names) =>
+  Object.fromEntries(names.map((label) => [label, embed('bellwake-' + label.toLowerCase())]));
+chapters.push({
+  name: 'Bellwake Bay',
+  pages: [
+    { name: 'The ferry and deck', kind: 'Old Harbor', plates: bay(['Ferry', 'Clear', 'Rain', 'Snow']) },
+    { name: 'Match the cue', kind: 'Sparring', plates: bay(['Strike', 'Guard', 'Dodge']) },
+    { name: 'Bout results', kind: 'Sparring', plates: bay(['Hit', 'Miss', 'Won', 'Lost']) },
+    ...rivals.map((r, i) => ({
+      name: r.name,
+      kind: r.group,
+      plates: { Meet: embed('bellwake-rival-' + String(i).padStart(2, '0')) },
+    })),
+  ],
+});
 const ui = Object.keys(audit).filter((t) => /^ui-|^crowd-/.test(t));
 chapters.push({
   name: 'Interface',

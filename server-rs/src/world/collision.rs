@@ -8,6 +8,7 @@ struct Layouts {
     street: Layout,
     indoor: Layout,
     terrace: Layout,
+    bellwake: Layout,
 }
 
 #[derive(Deserialize)]
@@ -36,6 +37,7 @@ pub(super) fn layout(inside: i64) -> &'static Layout {
     match inside {
         -1 => &MAPS.street,
         6 => &MAPS.terrace,
+        super::spar::BAY => &MAPS.bellwake,
         _ => &MAPS.indoor,
     }
 }
@@ -100,7 +102,7 @@ mod tests {
             serde_json::from_str(include_str!("../../../data/movement-cases.json")).unwrap();
         for step in cases {
             let mut player = Player {
-                data: json!({"d":0, "inside":step.inside, "x":step.from[0], "y":step.from[1]}),
+                data: json!({"d":crate::world::spar::HARBOR, "inside":step.inside, "x":step.from[0], "y":step.from[1]}),
                 ..Default::default()
             };
             player.inputs.push_back(Input {
@@ -118,7 +120,7 @@ mod tests {
 
     #[test]
     fn all_columns_can_escape_and_saved_positions_are_repaired() {
-        for inside in [-1, 0, 6, 7] {
+        for inside in [-1, 0, 6, 7, crate::world::spar::BAY] {
             let map = layout(inside);
             let [left, right, top, bottom] = map.bounds;
             for solid in &map.solids {

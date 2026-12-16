@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { source } from './gml.mjs';
+import { readResource as resource, tileCells } from '../tools/room-data.mjs';
 
 const scripts = [
   source('camera_tracking'),
   source('weather_effects', ['sky_exposed']),
-  source('street_props', ['lamp_x']),
   source('resident_animation', ['cast_has_motion', 'cast_actor']),
   source('display_and_streaming', ['present', 'cursor_x', 'cursor_y']),
   source('world_rendering', ['scene', 'people', 'floor_x', 'floor_y']),
@@ -424,16 +424,15 @@ test('packed labels and speech bubbles reserve space without changing actor dept
 
 const layouts = JSON.parse(readFileSync('data/tilemaps.json'));
 
-test('all 112 areas stream one tileset and place every tile, including mirrored lofts', () => {
+test('travel selects one native room and one matching texture group per address', () => {
   const groups = new Set();
-  const pages = (kind) => Array.from({ length: 8 }, (_, d) => kind + d);
+  const visited = new Set();
+  const { RoomOrderNodes } = resource('Eastward-Multiplayer.yyp');
   const ctx = {
+    ...Object.fromEntries(RoomOrderNodes.map(({ roomId }) => [roomId.name, roomId.path])),
     current_area: -2,
+    room: 'rm_neon_harbor',
     loaded_atlases: [],
-    scenery_map: -1,
-    scenery_layer: 1,
-    world_layouts: layouts,
-    tileset_pages: [pages('Quay'), pages('Floor'), pages('Loft'), ['Atlas9', 'Atlas10']],
     test_mode: '',
     string: String,
     texturegroup_status_unloaded: 0,
@@ -442,46 +441,42 @@ test('all 112 areas stream one tileset and place every tile, including mirrored 
     texturegroup_unload: (g) => groups.delete(g),
     array_length: (a) => a.length,
     array_contains: (a, x) => a.includes(x),
-    layer_tilemap_create: (_, x, y, group, width, height) => ({ group, width, height, cells: [] }),
-    layer_tilemap_destroy: (map) => {
-      map.destroyed = true;
-    },
-    tile_set_mirror: (id, enabled) => (enabled ? -id : id),
-    tilemap_set: (map, tile, x, y) => {
-      map.cells[x + y * map.width] = tile;
-    },
   };
-  source('display_and_streaming', ['load_area']).runInNewContext(ctx);
-  source('world_tiles').runInNewContext(ctx);
+  source('display_and_streaming', ['load_area', 'area_ready']).runInNewContext(ctx);
+  source('city_data').runInNewContext(ctx);
+  ctx.world_rooms = ctx.nh_room_directory();
+  ctx.texturegroup_status_loaded = 1;
+  ctx.texture_prefetch = () => {};
   for (let d = 0; d < 8; d++) {
-    for (let inside = -1; inside <= 12; inside++) {
+    for (let inside = -1; inside <= (d === 3 ? 13 : 12); inside++) {
       const floor = inside < 0 ? 'Quay' : inside === 6 ? 'Atlas' : inside >= 7 ? 'Loft' : 'Floor';
-      const expected = floor + (inside === 6 ? 9 + Math.floor(d / 4) : d);
-      const previous = ctx.scenery_map;
+      const expected = inside === 13 ? 'Bellwake' : floor + (inside === 6 ? 9 + Math.floor(d / 4) : d);
       ctx.nh_load_area(d, inside);
-      if (previous !== -1) assert.equal(previous.destroyed, true);
+      assert.equal(ctx.nh_area_ready(), false, 'wait for Room Start before drawing');
       assert.deepEqual([...groups], [expected]);
-      const map = ctx.scenery_map;
+      ctx.room = ctx.target_room;
+      ctx.scenery_map = -1;
+      assert.equal(ctx.nh_area_ready(), false);
+      const room = resource(ctx.room);
+      const scenery = room.layers.find((l) => l.name === 'Scenery');
+      const bank = resource(scenery.tilesetId.path);
+      assert.equal(bank.textureGroupId.name, expected);
+      ctx.scenery_map = 1;
       ctx.nh_load_area(d, inside);
-      assert.equal(ctx.scenery_map, map);
-      assert.equal(map.group, expected);
-      const street = inside < 0;
-      const slot = street ? 0 : inside === 6 ? d % 4 : inside % 7;
-      const across = street ? 1 : inside === 6 ? 2 : 3;
-      const mirror = inside >= 7 && (d + slot) % 2 === 1;
-      const width = street ? 90 : 30,
-        height = street ? 20 : 18;
-      assert.deepEqual([map.width, map.height, map.cells.length], [width, height, width * height]);
-      for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-          const col = (slot % across) * width + (mirror ? width - x - 1 : x);
-          const row = 1 + Math.floor(slot / across) * height + y;
-          const tile = row * across * width + col;
-          assert.equal(map.cells[y * width + x], mirror ? -tile : tile);
-        }
-      }
+      assert.equal(ctx.nh_area_ready(), true);
+      visited.add(ctx.room);
+      const { SerialiseWidth: width, SerialiseHeight: height } = scenery.tiles;
+      const cells = tileCells(scenery.tiles);
+      assert.deepEqual(
+        [width * bank.tileWidth, height * bank.tileHeight],
+        [room.roomSettings.Width, room.roomSettings.Height],
+      );
+      assert.equal(cells.length, width * height);
+      assert.ok(cells.some(Boolean));
+      for (const cell of cells) assert.ok((cell & 0x7ffff) < bank.tile_count, room.name);
     }
   }
+  assert.equal(visited.size, 113);
 });
 
 test('predicted foot collisions match shared sprint, slide and threshold fixtures', () => {

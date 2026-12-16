@@ -2,13 +2,16 @@
 // Anchor to the same architectural plans used by tools/streets.mjs.
 function nh_gates(_d, _cx, _cy, _t) {
     var _minutes = is_undefined(snap) ? 1128 : snap.minutes;
-    for (var _i = 0; _i < 6; _i++) {
-        var _x = 120 + 240 * _i - _cx;
+    var _doors = nh_room_instances(obj_street_door);
+    for (var _n_door = 0; _n_door < array_length(_doors); _n_door++) {
+        var _door = _doors[_n_door];
+        var _i = _door.image_index mod 6;
+        var _x = _door.x - _cx, _offset = _cy + 174 - _door.y;
         if (_x < -88 || _x > 568) continue;
         var _plan = frontages[_d * 6 + _i], _type = _plan[3];
-        var _y = _plan[2] - _cy;
+        var _y = _plan[2] - _offset;
         if (_type == "clock") {
-            var _face = 64 - _cy;
+            var _face = 64 - _offset;
             for (var _hand = 0; _hand <= 1; _hand++) {
                 var _angle = 90 - _minutes * (_hand == 0 ? .5 : 6);
                 var _length = _hand == 0 ? 8 : 13;
@@ -21,7 +24,7 @@ function nh_gates(_d, _cx, _cy, _t) {
         }
         if (_type == "arch" || _type == "clock" || _type == "lift") {
             for (var _s = -1; _s <= 1; _s += 2) {
-                var _reader = _x + 31 * _s, _v = 147 - _cy;
+                var _reader = _x + 31 * _s, _v = 147 - _offset;
                 draw_set_color(_s > 0 ? #f67d8c : #86e3b6);
                 draw_line(_reader - 3, _v, _reader + 3, _v);
                 draw_set_color(cream);
@@ -30,13 +33,13 @@ function nh_gates(_d, _cx, _cy, _t) {
         } else if (_type == "arcade") {
             for (var _n = 0; _n < 17; _n++) {
                 if ((_n + floor(_t * 5)) mod 4 != 0) continue;
-                var _a = _x - 48 + _n * 6, _b = min(_y + 3, 92 - _cy) + 25;
+                var _a = _x - 48 + _n * 6, _b = min(_y + 3, 92 - _offset) + 25;
                 draw_set_color(cream);
                 draw_rectangle(_a - 1, _b - 1, _a + 1, _b + 1, false);
                 nh_glow(_a, _b, 10, #f371c7, .26);
             }
         } else if (_type == "bowl") {
-            nh_steam(_x, min(_y - 16, 70 - _cy) - 6, _t * .6, #fff6cb);
+            nh_steam(_x, min(_y - 16, 70 - _offset) - 6, _t * .6, #fff6cb);
         }
     }
 }

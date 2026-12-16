@@ -79,16 +79,18 @@ The same crop and calculations as the reference table give these values on High 
 
 | Capture | Luma 10 / 50 / 90 | Spread | Strong edges |
 | --- | ---: | ---: | ---: |
-| Clear streets at noon, median | 89 / 127 / 161 | 37 | 16.3% |
-| Clear streets at night, median | 50 / 78 / 139 | 36 | 14.3% |
-| [Central Station at noon](visual/light-d6-v1-clear-noon-q2.png) | 89 / 127 / 161 | 37 | 16.7% |
-| [Lantern Market at noon](visual/light-d0-v1-clear-noon-q2.png) | 89 / 150 / 184 | 34 | 16.4% |
-| [Sky District terrace at noon](visual/light-d7-v3-clear-noon-q2.png) | 65 / 124 / 196 | 47 | 23.8% |
-| [Sky District terrace at night](visual/light-d7-v3-clear-night-q2.png) | 34 / 65 / 138 | 54 | 16.4% |
-| [Foundry Nine at noon](visual/d1-door0.png) | 25 / 65 / 136 | 45 | 18.7% |
-| [Foundry Nine at night](visual/floor-d1-r0-night-q2.png) | 16 / 47 / 115 | 40 | 16.4% |
+| Clear streets at noon, median | 50 / 114 / 152 | 36 | 21.1% |
+| Clear streets at night, median | 37 / 78 / 127 | 41 | 17.6% |
+| [Central Station at noon](visual/light-d6-v1-clear-noon-q2.png) | 43 / 114 / 152 | 36 | 21.1% |
+| [Lantern Market at noon](visual/light-d0-v1-clear-noon-q2.png) | 47 / 129 / 169 | 36 | 22.1% |
+| [Sky District terrace at noon](visual/light-d7-v3-clear-noon-q2.png) | 50 / 103 / 186 | 45 | 22.7% |
+| [Sky District terrace at night](visual/light-d7-v3-clear-night-q2.png) | 37 / 45 / 114 | 54 | 13.1% |
+| [Foundry Nine at noon](visual/d1-door0.png) | 16 / 65 / 138 | 47 | 19.2% |
+| [Foundry Nine at night](visual/floor-d1-r0-night-q2.png) | 16 / 43 / 115 | 45 | 17.3% |
 
-The station median of 127 is seven luma units above the reference platform. Lantern Market reaches 150, close to the reference market at 149. Fine signs, visible merchandise and multiplayer characters raise the share of strong edges on the street to 16.3% at noon, compared with 11.1% in the platform reference. Larger, quieter areas of paving and grouped shadows separate feet from the background. The night views retain warm windows and cooler blue-violet paving. The measurements describe a visual comparison and do not imply identical projection or art.
+The station median is six luma units below the reference platform at 120. Lantern Market measures 129 against 149 in the reference market. Strong edges account for 21.1% of the typical street at noon, up from 16.3% before the latest lighting pass. The platform reference measures 11.1%. The darker contours help the shopfronts and paving read at the same scale as the characters. The original and reference captures have different compositions and source resolutions.
+
+The new scenery groups neighboring pixels into patches of light and shadow. Across the eight ground-floor sheets, the average share of pixels with no matching neighbor above, below or on either side fell from 9.31% to 1.46%. In the [lighting preview](lighting-in-motion.png), look for the short reflections below the lamps and the changing glints on the pier. The shader keeps the ink around the characters intact as the light changes. The gallery test checks exact 2× pixel blocks in 24 close-ups, excluding the nameplates and interface drawn at 1×.
 
 ## Repeat the review
 
@@ -104,6 +106,6 @@ open .build/visual-redraw/review.html
 
 To repeat the original color sampling and enable side-by-side reference presets, pass `--references .build/palette` to the last Python command. That local directory holds the twelve gallery JPEGs named `1.jpg` through `12.jpg`. The tool reads them locally. They are excluded from the game and source kit.
 
-The gallery checks 5,222 native captures, including all 96 floors at four times and three graphics settings, 3,456 exterior combinations, 384 pose frames, 52 UI states and both zoom levels at entrances and courtyards. The comparison script checks RGB hashes, 756 exterior and 288 interior noon/night pairs, and gate visibility at all three quality levels. The [inventory](visual-inventory.md) gives each location and interface state a capture identifier. The fixed scenes do not exhaust network timing, player outfits or crowd arrangements.
+The gallery checks 5,250 native captures, including all 96 floors at four times and three graphics settings, 3,456 exterior combinations, 384 pose frames, 52 UI states and both zoom levels at entrances and courtyards. The comparison script checks RGB hashes, 756 exterior and 288 interior noon/night pairs, and gate visibility at all three quality levels. The [inventory](visual-inventory.md) gives each location and interface state a capture identifier. The fixed scenes do not exhaust network timing, player outfits or crowd arrangements.
 
-Open `dist/NeonHarbor-Visual-Review.html` for an offline tour of 366 captures. Choose a district and location to compare day and night, compare snowfall and storms on the street, or choose Interface to see the menus, chat and multiplayer examples. Use the arrow keys to change scenes. The file embeds only the game’s native captures.
+Open `dist/NeonHarbor-Visual-Review.html` for an offline tour of 394 captures. Choose Bellwake Bay to meet all 17 challengers and check the sparring cues. Choose a district and location to compare day and night, compare snowfall and storms on the street, or choose Interface to see the menus, chat and multiplayer examples. Use the arrow keys to change scenes. The file embeds only the game’s native captures.

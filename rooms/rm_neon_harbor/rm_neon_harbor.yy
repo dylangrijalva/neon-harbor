@@ -99,8 +99,8 @@
   ],
   "name": "rm_neon_harbor",
   "parent": {
-    "name": "Eastward-Multiplayer",
-    "path": "Eastward-Multiplayer.yyp"
+    "name": "Rooms",
+    "path": "folders/Rooms.yy"
   },
   "parentRoom": null,
   "physicsSettings": {

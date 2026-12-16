@@ -3,6 +3,10 @@ function nh_interface() {
         nh_boarding();
         return;
     }
+    if (nh_spar_active()) {
+        nh_spar_card(snap.spar);
+        return;
+    }
     if (!is_undefined(hero) && (panel == "" || panel == "chat" || panel == "dialogue")) nh_hud();
     switch (panel) {
         case "title": nh_title(); break;

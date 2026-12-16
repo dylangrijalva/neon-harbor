@@ -3,6 +3,8 @@
     "actors_body": "spr_player_outfits",
     "actors_head": "spr_player_faces",
     "actors_legs": "spr_player_footwear",
+    "bellwake": "spr_bellwake_deck",
+    "bellwake_cast": "spr_bellwake_challengers",
     "cast": "spr_resident_poses",
     "details": "spr_animated_fixtures",
     "ink": "spr_palette_lookup",

@@ -6,6 +6,7 @@ function nh_load_area(_d, _inside) {
     var _group;
     if (_inside < 0) _group = "Quay" + string(_d);
     else if (_inside == 6) _group = "Atlas" + string((36 + _d) div 4);
+    else if (_inside == 13) _group = "Bellwake";
     else if (_inside >= 7) _group = "Loft" + string(_d);
     else _group = "Floor" + string(_d);
     var _want = [_group];
@@ -18,7 +19,7 @@ function nh_load_area(_d, _inside) {
         if (!array_contains(_want, loaded_atlases[_i])) texturegroup_unload(loaded_atlases[_i]);
     }
     loaded_atlases = _want;
-    nh_load_tilemap(_d, _inside);
+    target_room = world_rooms[_d][_inside + 1];
     current_area = _area;
     if (test_mode != "")show_debug_message("ATLAS " + json_stringify(_want));
 }
@@ -55,6 +56,7 @@ function nh_cursor_y() {
 // Dynamic groups are read asynchronously. Do not draw unloaded sprite pages,
 // even on the first frame before the main menu has entered the station.
 function nh_area_ready() {
+    if (room != target_room || scenery_map == -1) return false;
     for (var _i = 0;_i < array_length(loaded_atlases);_i++) {
         var _state = texturegroup_get_status(loaded_atlases[_i]);
         if (_state < texturegroup_status_loaded)return false;

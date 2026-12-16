@@ -113,8 +113,8 @@ function nh_score_arrange(_mix) {
     }
     var _d = _mix.district;
     var _inside = _mix.indoor;
-    var _upper = _mix.room_id >= 7;
-    var _terrace = _mix.room_id == 6;
+    var _upper = _mix.room_id >= 7 && _mix.room_id <= 12;
+    var _terrace = _mix.room_id == 6 || _mix.room_id == 13;
     var _sheltered = _d == 4 || _d < 0;
     var _weather = _sheltered ? "clear" : _mix.weather;
     var _from = nh_weather_levels(_weather);

@@ -6,6 +6,8 @@ import json, re, uuid, shutil, struct, soundfile
 from fontTools.ttLib import TTFont
 from lettering import draw_lettering
 import tilesets
+import rooms as world_rooms
+import argparse
 from io import BytesIO
 
 
@@ -47,6 +49,18 @@ def res(name, folder):
     return ref(name, f"{folder}/{name}/{name}.yy")
 
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--reset-room",
+    metavar="NAME",
+    help="Replace this room's edited layers with the original layout.",
+)
+args = parser.parse_args()
+if args.reset_room and args.reset_room not in world_rooms.known_rooms():
+    parser.error(
+        f"Unknown room {args.reset_room}. Use the exact resource name from the Room Editor."
+    )
+
 project = Path("Eastward-Multiplayer.yyp")
 yyp = read(project)
 resource_names = read("data/resource-names.json")
@@ -70,7 +84,7 @@ def group(g):
         yyp["TextureGroups"].append(
             yyp["TextureGroups"][0] | {"name": g, "%Name": g, "autocrop": False}
         )
-    if g.startswith(("Atlas", "Floor", "Loft", "Quay")):
+    if g.startswith(("Atlas", "Floor", "Loft", "Quay", "Bellwake")):
         for i in yyp["TextureGroups"]:
             if i["name"] == g:
                 i.update(loadType="dynamicgroup", directory="harbor")
@@ -88,7 +102,7 @@ update(
     option_mac_enable_retina=True,
 )
 obj = "obj_game_controller"
-events = [(0, 0), (3, 0), (8, 0), (8, 77), (7, 68), (12, 0)]
+events = [(0, 0), (3, 0), (8, 0), (8, 77), (7, 4), (7, 68), (12, 0)]
 register(
     "objects",
     gm(
@@ -112,7 +126,7 @@ register(
         managed=True,
         overriddenProperties=[],
         parentObjectId=None,
-        persistent=False,
+        persistent=True,
         physicsAngularDamping=0.1,
         physicsDensity=0.5,
         physicsFriction=0.2,
@@ -134,6 +148,7 @@ register(
 )
 room = Path("rooms/rm_neon_harbor/rm_neon_harbor.yy")
 rm = read(room)
+rm["parent"] = ref("Rooms", "folders/Rooms.yy")
 rm["roomSettings"].update(Width=480, Height=270)
 inst = "inst_A071DE20"
 if not any(i["name"] == inst for i in rm["instanceCreationOrder"]):
@@ -184,7 +199,9 @@ generated = [
     data_function("nh_districts", read("data/world.json")),
     data_function("nh_buildings", read("data/buildings.json")),
     data_function("nh_frontages", anchors),
-    tilesets.gml_layouts(),
+    data_function("nh_tile_layouts", tilesets.LAYOUTS),
+    data_function("nh_bellwake_cast", read("data/bellwake.json")),
+    world_rooms.gml_directory(),
 ]
 for p in sorted(Path("scripts").glob("*/*.gml")):
     cat = {
@@ -192,6 +209,9 @@ for p in sorted(Path("scripts").glob("*/*.gml")):
         "scr_discord_sign_in": "Networking",
         "scr_voice_chat": "Networking",
         "scr_contacts_and_messages": "Networking",
+        "scr_bellwake": "World",
+        "scr_sparring": "UI",
+        "scr_bellwake_probe": "Tools",
         "scr_world_tiles": "World",
         "scr_tile_collision": "World",
         "scr_world_rendering": "World",
@@ -325,6 +345,8 @@ for p in sorted(Path("art").glob("*.png")):
         grp = "Actors"
     elif p.stem.startswith(("quay", "floor", "loft")):
         grp = p.stem.capitalize()
+    elif p.stem in ("bellwake", "bellwake_cast"):
+        grp = "Bellwake"
     elif p.stem in ("sheetj", "sheetk"):
         grp = "Atlas9" if p.stem == "sheetj" else "Atlas10"
     register(
@@ -410,6 +432,9 @@ for p in sorted(Path("audio").glob("*.*")):
     dest = Path("sounds") / name / p.name
     if not dest.exists() or dest.read_bytes() != p.read_bytes():
         shutil.copyfile(p, dest)
+world_rooms.install(
+    yyp, rm, read, save, gm, ref, res, uid, group, register, args.reset_room
+)
 save(project, yyp)
 
 import voice_resources

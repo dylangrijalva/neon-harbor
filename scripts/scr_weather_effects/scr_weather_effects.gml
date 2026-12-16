@@ -30,7 +30,7 @@ function nh_weather_frame(_row, _frame, _x, _y, _opacity = 1) {
 
 // Underground City and the covered platform at Central keep out precipitation.
 function nh_sky_exposed(_district, _room) {
-    return _district != 4 && (_room < 0 || (_room == 6 && _district != 6));
+    return _district != 4 && (_room < 0 || _room == 13 || (_room == 6 && _district != 6));
 }
 
 // World-space seeds keep flakes on the same trajectory when the camera pans.
@@ -59,12 +59,12 @@ function nh_snowfall(_district, _cx, _cy, _near) {
 function nh_snow_banks(_district, _room, _cx, _cy) {
     if (snow_level <= 0 || !nh_sky_exposed(_district, _room)) return;
     var _cover = snow_level * snow_level;
-    if (_room == 6) {
+    if (_room == 6 || _room == 13) {
         for (var _i = 0; _i < 22; _i++) {
             var _x = 9 + _i * 22;
             if (abs(_x - 240) < 66) continue;
             var _shape = (_district + _i * 3) mod 8;
-            nh_weather_frame(8, _shape, _x, 154, _cover * .88);
+            nh_weather_frame(8, _shape, _x, _room == 13 ? 55 : 154, _cover * .88);
             nh_weather_frame(8, 7 - _shape, _x, 252 + (_i mod 3), _cover * .75);
         }
     } else {
@@ -99,7 +99,7 @@ function nh_festival(_cx, _cy, _tick) {
     }
 }
 function nh_atmosphere(_d, _inside, _cx, _cy, _t, _weather) {
-    var _out = _inside < 0 || _inside == 6;
+    var _out = _inside < 0 || _inside == 6 || _inside == 13;
     var _shelter = !nh_sky_exposed(_d, _inside);
     if (!_out)return;
     if (!_shelter && snow_level > 0) nh_snowfall(_d, _cx, _cy, true);

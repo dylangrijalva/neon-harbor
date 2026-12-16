@@ -1,6 +1,6 @@
 # Asset register
 
-The game uses **39 PNGs** in [art](art). The 38 artwork and type sheets contain the city, its residents and its interface. The remaining file, `ink.png`, is a color lookup table shared by every scene. The [visual inventory](documentation/visual-inventory.md) tracks the drawings and the [visual study](documentation/visual-reference.md) explains the measurements behind the palette, perspective and scale.
+The game uses **41 PNGs** in [art](art). The 40 artwork and type sheets contain the city, its residents and its interface. The remaining file, `ink.png`, is a color lookup table shared by every scene. The [visual inventory](documentation/visual-inventory.md) tracks the drawings and the [visual study](documentation/visual-reference.md) explains the measurements behind the palette, perspective and scale.
 
 The drawing programs below start from pixel coordinates, shapes, color ramps and animation poses. To regenerate the game images and their GameMaker imports, follow the [developer guide](DEVELOPING.md#edit-an-asset) and run `npm run art`. The build runs without the reference images.
 
@@ -17,12 +17,15 @@ The drawing programs below start from pixel coordinates, shapes, color ramps and
 | [Station lettering](tools/lettering.py), [importer](tools/resources.py) and [Tiny5](fonts/Tiny5.ttf) | `type.png`, a tintable glyph atlas | Original Latin lettering, numbers, punctuation and accents. Additional glyphs come from Tiny5, copyright 2022–2024 The Tiny5 Project Authors. [Google Fonts distribution](https://github.com/google/fonts/tree/main/ofl/tiny5). Retain the [SIL Open Font License 1.1 and notice](fonts/OFL.txt) when distributing. |
 | tools/music.py and audio/ | 15 original compositions, two adaptive parts, 12 ambience loops, 28 one-shots including the Citrus Shuffle | Project-authored synthesis with NumPy and SoundFile. No sampled recordings, soundfonts or existing music. |
 | shaders/sh_environment_lighting, scripts and objects | Drawing, lighting, surface effects, terrain, UI, motion and audio mixing | Original project code |
-| [Tilesets](tools/tilesets.py) | 26 GameMaker tilesets in `tilesets/` | Compiled from the street, interior and terrace art with one reserved row |
+| [Bellwake Bay](tools/bellwake.py) and [the festival cast](tools/bellwake_cast.py) | `bellwake.png` and `bellwake_cast.png` | Original deck and 51 character poses. The [room layout](tools/bellwake_layout.py) supplies the ferry bell and extracts the 17 idle poses for the editor. |
+| [Tilesets](tools/tilesets.py) | 27 GameMaker tilesets in `tilesets/` | Compiled from the street, interior, terrace and festival art with one reserved row |
+| [Playable rooms](rooms/) and [room sprite importer](tools/room_assets.py) | 113 tilemaps and 46 placeable object types with 683 editor frames | Original street, furniture, fixture, wardrobe and cast art, with generated signs and collision guides |
 | sprites/ and sounds/ | GameMaker import copies | Same terms as the corresponding files in art/ and audio/ |
 | [Mac launcher](tools/Harbor.swift) and [app assembly](tools/app.sh) | Central Station backdrop, marquee and railcar icon | The launcher uses `quay6.png` and `interface.png`. Original Swift drawing code generates the icon. |
 | marketing/public/assets | Original sunset illustrations generated with OpenAI image generation using Neon Harbor references, hand-coded SVG title and emblem, theme and gameplay media | Project artwork and recordings. The trailer uses game captures and synthesized audio. |
 | marketing/public/assets fonts | Tiny5 and DM Sans | SIL Open Font License 1.1. See the [Tiny5](marketing/public/assets/tiny5-license.txt) and [DM Sans](marketing/public/assets/dm-sans-license.txt) notices. |
-| documentation/screenshots, documentation/shuffle.gif and documentation/shuffle.mp4 | Native application-surface captures | Generated during test play, subject to the embedded assets' terms |
+| documentation/screenshots, documentation/visual, documentation/shuffle.gif and documentation/shuffle.mp4 | Native application-surface captures and the Citrus Shuffle duet | Generated during test play, subject to the embedded assets' terms |
+| [Lighting in motion](documentation/lighting-in-motion.png) | Lossless animated PNG of four scenes on High, 180 native frames at 480 × 270 | Captured by [the GameMaker gallery](tests/gallery.sh) at 15 fps |
 
 The original project assets have no separate third-party asset license. The project owner decides their distribution terms. The GameMaker runtime is installed separately. Its tools and runner are subject to GameMaker's own terms. The Rust server uses Axum, Tokio and rusqlite with bundled SQLite. [Dependency notices](documentation/THIRD-PARTY.txt) are generated from the [locked source packages](server-rs/Cargo.lock). The Node test harness uses MIT-licensed ws. The native launcher, railcar icon and microphone permission bridge are original project code. No third-party game artwork, maps, characters, source code, or recordings are included.
 

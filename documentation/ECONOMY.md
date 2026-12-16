@@ -39,6 +39,11 @@ Press **E** near a counter to browse both products. Use **Up / Down** and **Ente
 | Discover a floor keepsake | 4 |
 | Read a new street plaque or find a secret relay | 8 |
 | Discover Reed's storm song | 9 |
+| First win against each Tide Choir pirate | 8 |
+| First win against each Lantern Admiral | 14 |
+| First win against each Sea Emperor | 22 |
+
+The [Bellwake Bay](PLAY.md#bellwake-bay) deck has 17 challengers worth 210 coins in total. Each first win belongs to your profile on this host. A rematch is free. Losses never cost coins.
 
 ## Changing the rules
 

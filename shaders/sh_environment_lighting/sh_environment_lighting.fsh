@@ -2,6 +2,8 @@ varying vec2 v_uv;
 uniform vec4 u_time; // time, hours, wetness, quality
 uniform vec4 u_air; // clouds, reduced flashing, falling rain, backdrop id (0 = composite, 1 = street)
 uniform vec4 u_place; // world offset, district (-1 indoors), backdrop flip or composite fog
+uniform vec3 u_lamp_x;
+uniform vec3 u_lamp_y;
 const vec2 px=vec2(1.0/480.0,1.0/270.0);
 const vec3 warm=vec3(1.,.57,.23);
 vec3 readAt(vec2 uv){ return texture2D(gm_BaseTexture,clamp(uv,px*.5,1.-px*.5)).rgb; }
@@ -14,6 +16,7 @@ float opening(vec2 p,vec4 box){
 // transition stays just inside the frame. Keep lamps and signs on the wall
 // independent from the light that comes through the glass.
 float glazing(vec2 p,float id,float d){
+    if(id==52.)return 1.-smoothstep(28.,48.,p.y);
     if(id==1.){
         // Sky is visible on arrival between the upper edges of the roofs.
         // Restrict weather tinting to that sliver, above the shop signs.
@@ -87,158 +90,262 @@ vec3 skylight(vec3 col,vec2 p,float id,float d,float day,float gold,float cover)
     sky=mix(sky,vec3(.28,.37,.48)*(.52+day*.72)+sky*.13,cover*.73);
     return mix(col,sky,clouds*aperture);
 }
-void main(){
-    vec2 uv=v_uv;
-    vec2 p=floor(uv/px)+u_place.xy;
-    float t=u_time.x;
-    float hour=u_time.y;
-    float rain=u_time.z;
-    float d=u_place.z;
-    float daylight=smoothstep(-.36,.42,-cos(hour*.261799));
-    float dusk=pow(max(0.,1.-abs(hour-17.9)*.34),2.);
-    float sun=pow(max(0.,1.-abs(hour-6.5)*.38),2.);
-    float gold=sun+dusk;
-    float outside=step(0.,d);
-    if(d==4.)daylight=.04;
-    float clouds=clamp(u_air.x,0.,1.)*outside;
-    float wet=smoothstep(192.,210.,p.y)*outside;
-    vec3 col=readAt(uv);
-    if(u_air.w>.5) {
-        vec2 local=vec2(mix(p.x,479.-p.x,u_place.w),p.y);
-        float cover=clamp(clouds+u_air.z*.83,0.,1.);
-        col=skylight(col,local,u_air.w,d,daylight,gold,cover);
-        if(u_air.w>1.){
-            // Reflected skylight in the harbor, on the ropeway deck and on
-            // the conservatory tiles fades with the view above the horizon.
-            if(u_air.w==39.||u_air.w==43.||u_air.w==49.||u_air.w==41.){
-                float floorY=u_air.w==39.?81.:139.;
-                float sheen=smoothstep(floorY-15.,floorY+34.,p.y);
-                float lamp=smoothstep(.59,.86,dot(col,vec3(.32,.55,.13)));
-                if(u_air.w==41.)sheen=smoothstep(55.,160.,p.y);
-                if(u_air.w==39.)lamp*=smoothstep(15.,31.,abs(p.x-370.));
-                col=mix(col,col*vec3(.47,.64,.94)+vec3(.00,.019,.04),sheen*(1.-lamp*.87)*(1.-daylight)*(1.-gold));
-            }
-            gl_FragColor=vec4(col,1.);
-            return;
+
+// Every material is lit on the native pixel grid. A changing light may
+// choose another shade, but it never averages neighboring texels.
+float valueOf(vec3 rgb) {
+    return dot(rgb, vec3(.30, .56, .14));
+}
+float bands(float x, float count) {
+    return floor(clamp(x, 0., 1.) * count + .5) / count;
+}
+float pigment(vec3 rgb) {
+    // Reserve the deep plum inks for outlines, even in direct sunlight.
+    return smoothstep(.075, .34, valueOf(rgb));
+}
+
+// The sun comes through the roof trusses in pairs of unequal bands. The
+// light moves slowly, while the shape of each step stays locked to the map.
+vec3 sunshafts(vec3 col, vec2 p, float plate, float d, float sun, float gold, float t) {
+    if (u_time.w < .5 || sun < .01 || d == 4.) return col;
+    float street = plate == 1. ? 1. : 0.;
+    float terrace = (plate >= 36. && plate <= 43.) || plate == 52. ? 1. : 0.;
+    float outside = max(street, terrace);
+    float depth = smoothstep(20., 104., p.y) * (1. - smoothstep(203., 300., p.y));
+    float drift = floor(5. * sin(.21 * t + d));
+    float slant = p.x + floor(.46 * p.y) + drift;
+    float lane = mod(slant + d * 53., 281.);
+    if (outside < .5) {
+        // Trace indoor shafts only to glazed areas, never to blank brick.
+        float pane = glazing(vec2(slant - 30., 65.), plate, d);
+        depth *= pane;
+        lane = mod(slant + plate * 19., 114.);
+    }
+    float wide = 1. - smoothstep(9., 31., abs(lane - 56.));
+    float narrow = 1. - smoothstep(2., 6., abs(lane - 19.));
+    float beam = bands(max(wide, narrow * .78) * depth, 4.);
+    float lit = pigment(col);
+    vec3 sunInk = mix(vec3(1., .87, .54), vec3(1., .56, .21), gold);
+    col += sunInk * beam * sun * (.092 + .060 * gold) * lit;
+    if (beam > 0. && u_time.w > 1.) {
+        // A few flecks of dust drifting inside the shafts, behind the cast.
+        vec2 grain = vec2(p.x + floor(t * 2.), p.y + floor(t * 5.));
+        vec2 grid = vec2(23., 17.);
+        vec2 cell = floor(grain / grid);
+        vec2 center = floor(vec2(hash(cell), hash(cell + 7.)) * (grid - 2.)) + 1.;
+        vec2 delta = abs(mod(grain, grid) - center);
+        float fleck = step(delta.x + delta.y, .5);
+        col += sunInk * fleck * sun * beam * .48;
+    }
+    return col;
+}
+
+// A pair of highlight strips catches the bright edges of glass and
+// enamel. Long gaps between sweeps keep lettering still and readable.
+vec3 glassShine(vec3 col, vec2 p, float plate, float d, float t) {
+    if (u_time.w < 1.5) return col;
+    float surface = plate == 1. ? step(67., p.y) * step(p.y, 151.) : glazing(p, plate, d);
+    if (surface < .1) return col;
+    float reflection = smoothstep(.37, .69, valueOf(col));
+    float plane = p.x + floor(p.y * .58);
+    float sweep = mod(plane + 53. * d - floor(t * 36.), 349.);
+    float edge = step(sweep, 3.) + .36 * step(7., sweep) * step(sweep, 16.);
+    float blue = smoothstep(-.12, .085, col.b - col.r);
+    float shimmer = mix(.18, .11, u_air.y);
+    return col + mix(vec3(1., .82, .39), vec3(.44, .86, 1.), blue)
+        * surface * edge * reflection * shimmer;
+}
+
+// A broken column of light on the water. Horizontal runs of pixels belong
+// to a wave crest, so neighboring glints travel together.
+float waterGlints(vec2 p, float sourceX, float horizon, float t) {
+    float row = p.y - horizon;
+    if (row < 0.) return 0.;
+    float ripple = sin(row * .79 + t * 1.6) + sin(row * .29 - t * .9);
+    float dx = abs(p.x - sourceX + floor(ripple * 6.));
+    float reach = 12. + row * .41;
+    float shine = step(dx, reach) * step(.32, ripple) * (1. - smoothstep(16., 96., row));
+    float chop = hash(vec2(floor((p.x + floor(t * 4.)) / 7.), p.y));
+    return shine * step(.37, chop) * (.44 + .56 * step(dx, reach * .42));
+}
+
+vec3 roomLight(vec3 col, vec2 p, float plate, float day, float gold, float cover, float t) {
+    // Match the material below each window to the changing sky. Leave
+    // emissive pixels like cabin windows and warm lamps in their own range.
+    if (plate == 39. || plate == 43. || plate == 49. || plate == 41.) {
+        float floorY = plate == 39. ? 81. : 139.;
+        float sheen = smoothstep(floorY - 15., floorY + 34., p.y);
+        float lamp = smoothstep(.59, .86, valueOf(col));
+        if (plate == 41.) sheen = smoothstep(55., 160., p.y);
+        if (plate == 39.) lamp *= smoothstep(15., 31., abs(p.x - 370.));
+        col = mix(col, col * vec3(.47, .64, .94) + vec3(0., .019, .04),
+                  sheen * (1. - lamp * .87) * (1. - day) * (1. - gold));
+        if (u_time.w > .5 && plate == 39. && p.y < 143.) {
+            float glint = waterGlints(p, 370., 82., t);
+            col += mix(vec3(.39, .74, 1.), vec3(1., .74, .28), gold) *
+                   glint * (.32 - .21 * cover) * pigment(col);
         }
-        float tide=sin(p.y*1.65+t*2.3+sin(p.x*.065+t))+.6*sin(t*4.+p.y*.6);
-        float ripple=hash(vec2(floor(p.x/16.),p.y+floor(t*8.)));
-        float water=(d==3.||d==4.||d==5.)?smoothstep(296.,301.,p.y+2.*tide):0.;
-        float pool=smoothstep(.0,.45,cos(p.x*.028+p.y*.087)+sin(p.y*.31+p.x*.014)+rain-.75);
-        float stone=hash(floor(p/vec2(13.,9.)));
-        float strength=wet*pool*(.01+(.19+.14*stone)*rain)+water*.38;
-        if(water>0. && u_time.w>.5){
-            float foam=step(.88,hash(vec2(floor((p.x+tide*2.)/7.),p.y)));
-            col+=vec3(.12,.18,.21)*foam*water*(.6+.4*tide);
+    }
+    return col;
+}
+
+// Lamp reflections are painted below their actual room anchors. Broken
+// horizontal light strokes describe the wet stone without softening grout.
+vec3 streetLight(vec3 col, vec2 p, float d, float day, float cover, float wetness, float t) {
+    float night = 1. - day;
+    float bay = abs(mod(p.x, 240.) - 120.);
+    float street = smoothstep(171., 180., p.y);
+    float recess = 1. - smoothstep(1., 9., abs(p.y - 174.));
+    float bounce = pigment(col);
+    float lampPool = 0.;
+    float glint = 0.;
+    for (int i = 0; i < 3; ++i) {
+        vec2 lamp = p - vec2(u_lamp_x[i], u_lamp_y[i]);
+        float falloff = 1. - smoothstep(7., 80., length(lamp * vec2(1., 1.54)));
+        lampPool += bands(falloff, 5.);
+        if (wetness > .02 && u_time.w > .5 && abs(lamp.x) < 36.) {
+            glint += waterGlints(p, u_lamp_x[i], u_lamp_y[i] - 43., t);
         }
-        if(d==1. && p.y<65. && u_time.w>1.){
-            uv.x+=floor(sin(p.y*.37+t*4.)*.8+.5)*px.x;
-            col=readAt(uv);
-        }
-        if(u_time.w>.5 && strength>.01){
-            vec2 ref=vec2(uv.x+floor(tide*2.+ripple*rain*5.-1.)*px.x,(174.-(p.y-174.)*.76-u_place.y+floor(tide+ripple*rain*4.))*px.y);
-            // Keep splintered highlights in distinct bands, on whole texels.
-            ref=(floor(ref/px)+.5)*px;
-            vec3 mirror=skylight(readAt(ref),floor(ref/px)+u_place.xy,1.,d,daylight,gold,cover)*vec3(.78,.77,1.);
-            col=mix(col,mirror,strength);
-            col+=vec3(.07,.24,.27)*strength*step(.8,ripple);
-        }
-        if(u_air.z>.03 && wet>0. && u_time.w>1.) {
-            vec2 wetTile=vec2(38.,18.);
-            vec2 cell=floor(p/wetTile);
-            vec2 dr=(fract(p/wetTile)-.5)*vec2(38.,31.);
-            float age=fract(t*1.7+hash(cell));
-            float band=abs(length(dr)-age*9.);
-            float strike=step(hash(cell+floor(t*.9)),u_air.z)*step(band,1.);
-            col+=vec3(.21,.29,.34)*strike*(1.-age)*pool*wet;
-        }
-        // Light on the ground widens away from a doorway. Lamps are set
-        // back from the near parapet. Keep both anchored to world space.
-        float bay = abs(mod(p.x,240.)-120.);
-        float recess = 1.-smoothstep(0.,10.,abs(p.y-174.));
-        float street = smoothstep(171.,180.,p.y);
-        float nightfall = 1.-daylight;
-        float door = 1.-smoothstep(6.,76.,length(vec2(bay, (p.y-175.)*1.28)));
-        float poolLight = 0.;
-        for(int i=0;i<3;i++){
-            float slot=mod(d*2.+float(i)*3.,5.);
-            float lampX=float(i)*480.+54.+53.*slot+step(3.,slot)*115.;
-            vec2 lamp=vec2(p.x-lampX,(p.y-270.)*1.41);
-            poolLight+=1.-smoothstep(10.,86.,length(lamp));
-        }
-        // Keep the roof in cool ambient light. Compress the brightest fine
-        // brickwork behind the actors without filtering the source pixels.
-        float eaves=1.-smoothstep(96.,182.,p.y);
-        vec3 air=mix(vec3(.19,.18,.33),vec3(.42,.47,.48),daylight);
-        col=mix(col,air,(.05+.13*eaves)*(1.-street));
-        col *= 1.-.35*recess*smoothstep(15.,38.,bay);
-        // The walk between the storefronts and the near parapet catches
-        // pools of sun between the high-level trusses. Occlusion deepens
-        // toward the ground at the foot of each pillar.
-        float sidewall=smoothstep(77.,116.,bay);
-        float rafter=mod(p.x-.82*p.y+14.,237.);
-        float umbra=1.-smoothstep(4.,20.,abs(rafter-76.));
-        col*=1.-.24*sidewall*recess-.19*nightfall*street;
-        col*=1.-.17*umbra*street*daylight*(1.-cover);
-        float lane=(1.-smoothstep(18.,65.,abs(p.y-235.)))*street;
-        // Central's pale platform compensates for the darker covered bays.
-        float openSun=(d==6.?0.30:0.77)*daylight*(1.-cover);
-        col+=vec3(.064,.052,.024)*lane*openSun;
-        if(d==6.)col*=1.-.048*lane*daylight;
-        // Keep secondary mortar and road flecks in a tighter value range.
-        float luma=dot(col,vec3(.30,.56,.14));
-        float paper=1.-smoothstep(.54,.80,luma);
-        col=mix(col,air,paper*(.042+.045*street)*daylight);
-        vec2 lantern=vec2(bay-25.,(p.y-125.)*1.13);
-        col+=vec3(.20,.109,.026)*(1.-smoothstep(3.,34.,length(lantern)))*(.38+.62*nightfall);
-        col += vec3(1.,.71,.29)*door*street*(.065+.22*nightfall);
-        col += vec3(1.,.61,.21)*poolLight*(.035+.43*nightfall);
-        gl_FragColor=vec4(col,1.);
+    }
+    // Offset contact shadow and hard cast bands on the threshold.
+    col *= 1. - .34 * recess * smoothstep(15., 38., bay);
+    col *= 1. - .24 * smoothstep(77., 116., bay) * recess - .19 * night * street;
+    float rafter = mod(p.x - floor(.82 * p.y) + 14., 237.);
+    float shadow = 1. - smoothstep(5., 17., abs(rafter - 76.));
+    col *= 1. - .15 * bands(shadow, 3.) * street * day * (1. - cover);
+    float lane = (1. - smoothstep(18., 65., abs(p.y - 235.))) * street;
+    col += vec3(.049, .044, .022) * lane * day * (1. - cover) * bounce;
+    if (d == 6.) col *= 1. - .063 * lane * day;
+    vec2 lantern = vec2(bay - 25., (p.y - 125.) * 1.13);
+    float hook = bands(1. - smoothstep(3., 33., length(lantern)), 4.);
+    // Project a splayed doorway onto the paving. A dark rail down the
+    // middle and a clipped end keep the threshold legible on wet nights.
+    float depth = max(p.y - 174., 0.);
+    float reach = 44. + 12. * sin(floor(p.x / 240.) + d);
+    float frame = 1. - smoothstep(15., 18., bay - floor(depth * .40));
+    float spill = frame * (1. - smoothstep(3., reach, depth));
+    float door = spill * (.52 + .48 * step(1.5, bay));
+    vec3 sodium = vec3(1., .61, .21);
+    vec3 electric = vec3(.31, .75, 1.);
+    vec3 lampInk = (d == 2. || d == 4. || d == 7.) ? electric : sodium;
+    col += vec3(.175, .089, .023) * hook * (.38 + .62 * night) * bounce;
+    vec3 entrance = d == 2. ? vec3(1., .39, .78) : d == 4. ? electric : vec3(1., .71, .29);
+    col += entrance * bands(door, 4.) * street * (.069 + .31 * night) * bounce;
+    col += lampInk * lampPool * (.038 + .33 * night) * bounce;
+    col += mix(lampInk, vec3(1.), .29) * glint * wetness * (.28 + .24 * night) * bounce;
+    if (wetness > .02 && u_time.w > .5 && p.y > 184.) {
+        // Shop light stretches toward the camera in a second, narrower
+        // reflection. Stagger the ripples between neighboring shopfronts.
+        float shop = floor(p.x / 240.);
+        float center = shop * 240. + 120.;
+        float streak = waterGlints(p, center, 185., t + shop * 2.);
+        col += entrance * streak * (.12 + .31 * night) * wetness * bounce;
+    }
+    return col;
+}
+
+// Reflections are sampled once at a whole texel. Hold each crest across a
+// short run and leave the original paving visible between the runs.
+vec3 wetStreet(vec3 col, vec2 p, float d, float rain, float day, float gold, float cover, float t) {
+    if (u_time.w < .5 || p.y < 192.) return col;
+    float edge = smoothstep(192., 210., p.y);
+    float tide = sin(p.y * 1.65 + t * 2.3 + sin(p.x * .065 + t)) + .6 * sin(t * 4. + p.y * .6);
+    float water = (d == 3. || d == 4. || d == 5.) ? step(299., p.y + floor(tide)) : 0.;
+    if (rain < .01 && water == 0.) return col;
+    float pool = bands((cos(p.x * .028 + p.y * .087) + sin(p.y * .31 + p.x * .014) + rain - .67) * 1.9, 3.);
+    float stone = hash(floor(p / vec2(13., 9.)));
+    float ripple = hash(vec2(floor(p.x / 14.), p.y + floor(t * 3.)));
+    float strength = edge * pool * (.12 + .18 * stone) * rain + water * .39;
+    if (strength > .01) {
+        float run = floor(p.x / 3.) * 3. + 1.;
+        vec2 source = vec2(run + floor(tide * 2. + (ripple - .5) * 5.),
+                           174. - floor((p.y - 174.) * .76) + floor(tide + ripple * 3.));
+        vec3 reflected = readAt((source - u_place.xy + .5) * px);
+        vec3 mirror = skylight(reflected, source, 1., d, day, gold, cover) * vec3(.78, .77, 1.);
+        float enamel = smoothstep(.52, .80, valueOf(mirror));
+        col = mix(col, mirror, strength * (.28 + .72 * pigment(col)) * (.77 + .54 * enamel));
+        col += vec3(.07, .19, .23) * strength * step(.84, ripple);
+        col += vec3(.14, .24, .27) * step(.82, ripple) * water * step(.35, tide);
+    }
+    if (u_air.z > .03 && u_time.w > 1. && pool > .1) {
+        vec2 tile = vec2(38., 18.);
+        vec2 cell = floor(p / tile);
+        vec2 dr = (fract(p / tile) - .5) * vec2(38., 31.);
+        float seed = hash(cell);
+        float age = fract(t * 1.7 + seed);
+        float ring = abs(length(dr) - floor(age * 9.));
+        float strike = step(hash(cell + floor(t * 1.7 + seed)), u_air.z) * step(ring, .78);
+        col += vec3(.19, .29, .34) * strike * (1. - age) * pool * edge;
+    }
+    return col;
+}
+
+// Grade characters and scenery together. The brightest accents remain
+// local to their own pixels. The HUD is composed after this pass.
+vec3 finishScene(vec3 col, vec2 p, float day, float gold, float clouds, float rain, float t) {
+    float light = smoothstep(.54, .98, max(col.r, max(col.g, col.b)));
+    float ink = pigment(col);
+    if (u_place.z < 0.) {
+        float ambient = (1. - day) * (1. - light);
+        col *= mix(vec3(.97, .94, 1.), vec3(.73, .75, .94), ambient);
+        col += warm * light * (.048 + .086 * ambient);
+    } else {
+        vec3 tint = mix(vec3(.79, .82, .99), vec3(1.025, 1.05, 1.), day);
+        col *= tint + gold * vec3(.14, .045, -.04);
+        vec3 sky = mix(vec3(.030, .026, .065), vec3(.053, .074, .080), day);
+        col += sky * (1. - light) * (.18 + .82 * ink);
+        col *= 1. - .047 * light * day;
+        float pavement = smoothstep(192., 210., p.y);
+        col = mix(col, col * vec3(.79, .85, .98), .34 * pavement * (1. - rain));
+        vec3 overcast = col * vec3(.78, .84, .98) + vec3(.021, .036, .056) * ink;
+        col = mix(col, overcast, clouds * (1. - .61 * light));
+        float pulse = .94 + .06 * sin(3. * t + floor(p.x / 65.));
+        col += light * col * (1. - day + .27 * clouds) * mix(pulse, 1., u_air.y) * .21;
+
+        // Mist stays behind the curb and keeps the nearest contours intact.
+        float height = 1. - smoothstep(32., 262., p.y);
+        float bank = .5 + .5 * sin(p.x * .014 + t * .23 + sin(p.y * .021 - t * .09) * 1.9);
+        float fog = u_place.w * (.26 + .105 * bank) + (u_place.z == 4. ? .067 : 0.);
+        col = mix(col, vec3(.48, .62, .74), fog * height * (.46 + .54 * ink));
+    }
+    vec2 q = (floor(v_uv / px) + .5) * px - .5;
+    return col * (1. - .27 * dot(q, q));
+}
+
+void main() {
+    vec2 pixel = floor(v_uv / px);
+    vec2 p = pixel + u_place.xy;
+    vec3 col = readAt((pixel + .5) * px);
+    float t = u_time.x;
+    float hour = u_time.y;
+    float d = u_place.z;
+    float day = d == 4. ? .04 : smoothstep(-.36, .42, -cos(hour * .261799));
+    float dusk = pow(max(0., 1. - abs(hour - 17.9) * .34), 2.);
+    float dawn = pow(max(0., 1. - abs(hour - 6.5) * .38), 2.);
+    float gold = dawn + dusk;
+    float clouds = clamp(u_air.x, 0., 1.);
+    float plate = u_air.w;
+    if (plate < .5) {
+        gl_FragColor = vec4(finishScene(col, p, day, gold, clouds, u_time.z, t), 1.);
         return;
     }
-    float light=smoothstep(.54,.98,max(col.r,max(col.g,col.b)));
-    // Localized window and sign illumination follows the electrical grid.
-    // Keep bright reflected streaks from bleaching the street at noon.
-    float signWave=.94+.06*sin(3.*t+floor(p.x/65.))-.18*step(.977,sin(t*9.2+floor(p.x/48.)));
-    signWave=mix(signWave,1.,u_air.y);
-    vec3 night=vec3(.83,.84,.98);
-    vec3 tint=mix(night,vec3(1.03,1.07,1.01),daylight)+gold*vec3(.14,.045,-.04);
-    col*=mix(vec3(.97,.94,1.),tint,outside);
-    // Cool skylight fills occluded daylight shadows. Lamps retain amber
-    // cores at night without lifting every lit window to paper white.
-    col+=mix(vec3(.036,.033,.051),vec3(.084,.11,.115),daylight)*outside*(1.-light);
-    col=mix(col, vec3(dot(col,vec3(.30,.55,.15))), .14*daylight*outside);
-    col*=1.-.09*light*daylight*outside;
-    // Keep deep plum contours and open the midtones without a grey veil.
-    col+=outside*(col-vec3(.37))*.105;
-    // Skylight falls away in the evening. Preserve the warm local lights
-    // around counters and desks on both floors.
-    if (outside<.5) {
-        float ambient=(1.-daylight)*(1.-light);
-        col*=mix(vec3(1.),vec3(.74,.78,.94),ambient);
-        col+=warm*light*(.055+.10*ambient);
+    float cover = clamp(clouds + u_air.z * .83, 0., 1.);
+    vec2 local = vec2(mix(p.x, 479. - p.x, u_place.w), p.y);
+    // Weather and specular effects hold each pose for an eighth of a
+    // second. Keep the camera and the cast on the game's full clock.
+    float beat = floor(t * 8.) / 8.;
+    col = skylight(col, local, plate, d, day, gold, cover);
+    if (plate == 1.) {
+        if (d == 1. && p.y < 65. && u_time.w > 1.) {
+            float shift = floor(sin(p.y * .37 + beat * 4.) * .8 + .5);
+            col = readAt((pixel + vec2(shift, 0.) + .5) * px);
+        }
+        col = wetStreet(col, p, d, u_time.z, day, gold, cover, beat);
+        col = streetLight(col, p, d, day, cover, u_time.z, beat);
+    } else {
+        col = roomLight(col, local, plate, day, gold, cover, beat);
     }
-    col=mix(col,col*vec3(.79,.85,.98),.34*wet*(1.-rain));
-    // Cloud cover softens direct sun while the warm shop windows stay legible.
-    vec3 overcast=col*vec3(.78,.84,.98)+vec3(.028,.049,.061);
-    col=mix(col,overcast,clouds*(1.-.61*light));
-    col+=light*col*(1.-daylight+.27*clouds)*signWave*.24*outside;
-    if(u_time.w>1.){
-        vec3 bloom=readAt(uv+px*vec2(2.,0.))+readAt(uv-px*vec2(2.,0.))
-                  +readAt(uv+px*vec2(0.,2.))+readAt(uv-px*vec2(0.,2.));
-        col+=max(bloom*.25-.49,vec3(0.))*.20;
-
-    }
-    float shafts=pow(max(0.,cos((p.x+.34*p.y)*.055+sin(t*.3)*.4)),10.)*(1.-uv.y);
-    col+=warm*shafts*(.024+.08*gold)*outside*(1.-clouds);
-    float fog=(u_place.w*.31+(d==4.?.16:.018))*(1.-uv.y)*outside;
-    // Stagger two banks of fog in world coordinates. The track remains
-    // clear close to the viewer even in the densest weather.
-    float bank=.5+.5*sin(p.x*.014+t*.23+sin(p.y*.021-t*.09)*1.9);
-    float mist=.5+.5*cos(p.x*.033+p.y*.046+t*.31);
-    fog+=u_place.w*outside*(.06*bank+.04*mist)*(1.-uv.y*uv.y);
-    col=mix(col,vec3(.48,.62,.74),fog);
-    vec2 q=uv-.5;
-    col*=1.-.31*dot(q,q);
-    gl_FragColor=vec4(col,1.);
+    col = glassShine(col, local, plate, d, beat);
+    col = sunshafts(col, local, plate, d, day * (1. - cover), gold, beat);
+    gl_FragColor = vec4(col, 1.);
 }

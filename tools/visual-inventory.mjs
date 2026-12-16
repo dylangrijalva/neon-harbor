@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, globSync } from 'node:fs';
 import { checkCopies } from './registered-art.mjs';
+import { readResource } from './room-data.mjs';
 import { PNG } from 'pngjs';
 
 const read = (name) => readFileSync(name, 'utf8');
@@ -41,6 +42,8 @@ function row(...cells) {
   line('| ' + cells.join(' | ') + ' |');
 }
 const info = {
+  bellwake: ['bellwake.py', 'Bellwake Bay, sparring compass, harbor, rigging and gangplank'],
+  bellwake_cast: ['bellwake_cast.py', 'Seventeen original challengers in three poses each'],
   actors_legs: ['actors.py', 'Legs, soles, stepping, sitting and dance poses'],
   actors_body: ['actors.py', 'Torsos, sleeves, hands, equipment and gestures'],
   actors_head: ['actors.py', 'Faces, expressions, hair and accessories'],
@@ -99,6 +102,60 @@ line(
 );
 line();
 line('GameMaker VM SHA-256 `' + vm + '`');
+line();
+line('## Room Editor layouts');
+line();
+const project = readResource('Eastward-Multiplayer.yyp');
+const layouts = project.RoomOrderNodes.filter(({ roomId }) => roomId.name !== 'rm_neon_harbor').map(
+  ({ roomId }) => readResource(roomId.path),
+);
+const placements = (room) => room.layers.flatMap((layer) => layer.instances || []);
+const objects = new Set(layouts.flatMap(placements).map((i) => i.objectId.path));
+const frames = [...objects].reduce(
+  (total, path) => total + readResource(readResource(path).spriteId.path).frames.length,
+  0,
+);
+line(
+  'The [room directory](../rooms/) contains ' +
+    layouts.length +
+    ' playable rooms with ' +
+    layouts.flatMap(placements).length.toLocaleString('en-US') +
+    ' placed instances. ' +
+    objects.size +
+    ' object types use ' +
+    frames +
+    ' selectable sprite frames. The startup controller lives in a separate room. [Inspect and edit the layouts](../DEVELOPING.md#inspect-and-edit-a-room).',
+);
+line();
+table(['District', 'Street', 'Terrace', 'Ground floors', 'Upstairs', 'Instances', 'Collision guides']);
+for (const { name } of places) {
+  const group = layouts.filter((room) => room.parent.name === name);
+  const kind = (suffix) => group.filter((r) => r.name.endsWith(suffix));
+  const link = (suffix) => '[Open](../rooms/' + kind(suffix)[0].name + '/)';
+  const items = group.flatMap(placements);
+  row(
+    name,
+    link('_street'),
+    link('_terrace'),
+    group.filter((r) => r.name.includes('_1f_')).length,
+    group.filter((r) => r.name.includes('_2f_')).length,
+    items.length,
+    items.filter((i) => i.objectId.name === 'obj_collision_footprint').length,
+  );
+}
+line();
+line('## Bellwake Bay');
+line();
+line(
+  'The [festival deck](../rooms/rm_old_harbor_bellwake_bay/) is an extra destination in Old Harbor. See `bellwake-ferry`, `bellwake-clear`, `bellwake-rain` and `bellwake-snow` for the route and lighting.',
+);
+line();
+table(['Challenger', 'Group', 'Deck position', 'Native introduction']);
+for (const [index, fighter] of json('data/bellwake.json').entries()) {
+  const tag = 'bellwake-rival-' + String(index).padStart(2, '0');
+  assert.ok(audit[tag]);
+  row(fighter.name, fighter.group, [fighter.x, fighter.y].join(', '), tag);
+}
 line();
 line('## Current masters');
 line();

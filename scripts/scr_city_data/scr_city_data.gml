@@ -1080,40 +1080,292 @@ function nh_tile_layouts() { return {
                 "depth": 12
             }
         ]
+    },
+    "bellwake": {
+        "tileWidth": 16,
+        "tileHeight": 15,
+        "columns": 30,
+        "rows": 18,
+        "bounds": [
+            30,
+            450,
+            76,
+            243
+        ],
+        "solids": [
+            {
+                "name": "port capstan",
+                "col": 2,
+                "row": 15,
+                "span": 2,
+                "depth": 15
+            },
+            {
+                "name": "starboard capstan",
+                "col": 26,
+                "row": 15,
+                "span": 2,
+                "depth": 15
+            }
+        ]
     }
 }; }
-function nh_tileset_pages() {
-    return [[
-        tiles_lantern_market_street,
-        tiles_rustworks_street,
-        tiles_neon_heights_street,
-        tiles_old_harbor_street,
-        tiles_underground_city_street,
-        tiles_green_district_street,
-        tiles_central_station_street,
-        tiles_sky_district_street
-    ], [
-        tiles_lantern_market_ground_floors,
-        tiles_rustworks_ground_floors,
-        tiles_neon_heights_ground_floors,
-        tiles_old_harbor_ground_floors,
-        tiles_underground_city_ground_floors,
-        tiles_green_district_ground_floors,
-        tiles_central_station_ground_floors,
-        tiles_sky_district_ground_floors
-    ], [
-        tiles_lantern_market_upper_floors,
-        tiles_rustworks_upper_floors,
-        tiles_neon_heights_upper_floors,
-        tiles_old_harbor_upper_floors,
-        tiles_underground_city_upper_floors,
-        tiles_green_district_upper_floors,
-        tiles_central_station_upper_floors,
-        tiles_sky_district_upper_floors
-    ], [
-        tiles_west_terraces,
-        tiles_east_terraces
-    ]];
+
+function nh_bellwake_cast() { return [
+    {
+        "name": "Captain Vesper",
+        "group": "Tide Choir",
+        "x": 64,
+        "y": 202,
+        "line": "My crew sails by ear. Can you catch the beat?"
+    },
+    {
+        "name": "Oona",
+        "group": "Tide Choir",
+        "x": 152,
+        "y": 202,
+        "line": "One bright note can turn a whole tide."
+    },
+    {
+        "name": "Kiln",
+        "group": "Tide Choir",
+        "x": 240,
+        "y": 202,
+        "line": "Even a boiler needs a moment to breathe."
+    },
+    {
+        "name": "Purl",
+        "group": "Tide Choir",
+        "x": 328,
+        "y": 202,
+        "line": "I stitch a square for each visitor. Pick a color."
+    },
+    {
+        "name": "Crick",
+        "group": "Tide Choir",
+        "x": 416,
+        "y": 202,
+        "line": "Rain on the deck is my favorite metronome."
+    },
+    {
+        "name": "Flax",
+        "group": "Tide Choir",
+        "x": 64,
+        "y": 145,
+        "line": "I learned my footwork on a swaying loom."
+    },
+    {
+        "name": "Morrow",
+        "group": "Tide Choir",
+        "x": 152,
+        "y": 145,
+        "line": "I plot the stars. Tonight I want a surprise."
+    },
+    {
+        "name": "Dot",
+        "group": "Tide Choir",
+        "x": 240,
+        "y": 145,
+        "line": "The drums fell in the bay. We use our boots now."
+    },
+    {
+        "name": "Glaze",
+        "group": "Tide Choir",
+        "x": 328,
+        "y": 145,
+        "line": "Hear that chime? I made it from beach glass."
+    },
+    {
+        "name": "Rook",
+        "group": "Tide Choir",
+        "x": 416,
+        "y": 145,
+        "line": "My kite beat the west wind here by a whisker."
+    },
+    {
+        "name": "Solace",
+        "group": "Lantern Admiral",
+        "x": 48,
+        "y": 83,
+        "line": "The sun keeps time for my whole fleet."
+    },
+    {
+        "name": "Nacre",
+        "group": "Lantern Admiral",
+        "x": 112,
+        "y": 83,
+        "line": "A pearl takes years. You get a few beats."
+    },
+    {
+        "name": "Bramble",
+        "group": "Lantern Admiral",
+        "x": 176,
+        "y": 83,
+        "line": "We grew a garden on the flagship. Mind the roses."
+    },
+    {
+        "name": "Fig",
+        "group": "Sea Emperor",
+        "x": 240,
+        "y": 83,
+        "line": "The islands sent me fruit. You brought courage."
+    },
+    {
+        "name": "Auric",
+        "group": "Sea Emperor",
+        "x": 304,
+        "y": 83,
+        "line": "My brass heart skips a beat before every bout."
+    },
+    {
+        "name": "Thaw",
+        "group": "Sea Emperor",
+        "x": 368,
+        "y": 83,
+        "line": "Half the winter sea came to see this match."
+    },
+    {
+        "name": "Cinder",
+        "group": "Sea Emperor",
+        "x": 432,
+        "y": 83,
+        "line": "There is still one coal glowing in the bell."
+    }
+]; }
+
+// Index by district, then server inside + 1. Slot 0 is the street.
+function nh_room_directory() {
+    return [
+        [
+            rm_lantern_market_street,
+            rm_lantern_market_01_1f_dragon_passage,
+            rm_lantern_market_02_1f_mikan_grocer,
+            rm_lantern_market_03_1f_goldfin_noodles,
+            rm_lantern_market_04_1f_teacup_terrace,
+            rm_lantern_market_05_1f_gatehouse_halt,
+            rm_lantern_market_06_1f_lantern_flats,
+            rm_lantern_market_terrace,
+            rm_lantern_market_01_2f_lantern_stitchery,
+            rm_lantern_market_02_2f_roof_nursery,
+            rm_lantern_market_03_2f_goldfin_family_flat,
+            rm_lantern_market_04_2f_tea_tin_studio,
+            rm_lantern_market_05_2f_kite_line_signals,
+            rm_lantern_market_06_2f_reed_s_workroom
+        ],
+        [
+            rm_rustworks_street,
+            rm_rustworks_01_1f_foundry_nine,
+            rm_rustworks_02_1f_stack_house,
+            rm_rustworks_03_1f_kiln_repair,
+            rm_rustworks_04_1f_boiler_platform,
+            rm_rustworks_05_1f_rivet_supply,
+            rm_rustworks_06_1f_lift_twelve,
+            rm_rustworks_terrace,
+            rm_rustworks_01_2f_coil_bench,
+            rm_rustworks_02_2f_orla_s_spare_room,
+            rm_rustworks_03_2f_mould_archive,
+            rm_rustworks_04_2f_pressure_control,
+            rm_rustworks_05_2f_parts_loft,
+            rm_rustworks_06_2f_lift_survey
+        ],
+        [
+            rm_neon_heights_street,
+            rm_neon_heights_01_1f_orchid_tower,
+            rm_neon_heights_02_1f_rose_monorail,
+            rm_neon_heights_03_1f_starlight_arcade,
+            rm_neon_heights_04_1f_sunset_canteen,
+            rm_neon_heights_05_1f_cloud_wash,
+            rm_neon_heights_06_1f_lotus_hotel,
+            rm_neon_heights_terrace,
+            rm_neon_heights_01_2f_balcony_garden,
+            rm_neon_heights_02_2f_monorail_control,
+            rm_neon_heights_03_2f_chiptune_room,
+            rm_neon_heights_04_2f_staff_bunks,
+            rm_neon_heights_05_2f_ribbon_workshop,
+            rm_neon_heights_06_2f_moon_suite
+        ],
+        [
+            rm_old_harbor_street,
+            rm_old_harbor_01_1f_minnow_bait,
+            rm_old_harbor_02_1f_skiff_yard,
+            rm_old_harbor_03_1f_mackerel_bar,
+            rm_old_harbor_04_1f_quay_station,
+            rm_old_harbor_05_1f_beacon_hotel,
+            rm_old_harbor_06_1f_crane_vault,
+            rm_old_harbor_terrace,
+            rm_old_harbor_01_2f_tide_charts,
+            rm_old_harbor_02_2f_marine_radio,
+            rm_old_harbor_03_2f_galley_bunks,
+            rm_old_harbor_04_2f_harbor_dispatch,
+            rm_old_harbor_05_2f_pilot_s_suite,
+            rm_old_harbor_06_2f_customs_attic,
+            rm_old_harbor_bellwake_bay
+        ],
+        [
+            rm_underground_city_street,
+            rm_underground_city_01_1f_blue_culvert,
+            rm_underground_city_02_1f_spore_wash,
+            rm_underground_city_03_1f_tunnel_exchange,
+            rm_underground_city_04_1f_below_market,
+            rm_underground_city_05_1f_dynamo_service,
+            rm_underground_city_06_1f_dripstone_flats,
+            rm_underground_city_terrace,
+            rm_underground_city_01_2f_river_survey,
+            rm_underground_city_02_2f_lost_property,
+            rm_underground_city_03_2f_night_dispatch,
+            rm_underground_city_04_2f_moss_lab,
+            rm_underground_city_05_2f_valve_clinic,
+            rm_underground_city_06_2f_poolside_flat
+        ],
+        [
+            rm_green_district_street,
+            rm_green_district_01_1f_branch_library,
+            rm_green_district_02_1f_canopy_house,
+            rm_green_district_03_1f_glasshouse,
+            rm_green_district_04_1f_wisteria_cafe,
+            rm_green_district_05_1f_pavilion_halt,
+            rm_green_district_06_1f_root_shrine,
+            rm_green_district_terrace,
+            rm_green_district_01_2f_roof_herbarium,
+            rm_green_district_02_2f_dyer_s_attic,
+            rm_green_district_03_2f_seed_vault,
+            rm_green_district_04_2f_listening_room,
+            rm_green_district_05_2f_garden_signals,
+            rm_green_district_06_2f_canopy_lookout
+        ],
+        [
+            rm_central_station_street,
+            rm_central_station_01_1f_clockside_rooms,
+            rm_central_station_02_1f_star_palace,
+            rm_central_station_03_1f_central_station,
+            rm_central_station_04_1f_last_train_ramen,
+            rm_central_station_05_1f_night_basket,
+            rm_central_station_06_1f_bubble_wash,
+            rm_central_station_terrace,
+            rm_central_station_01_2f_porter_s_flat,
+            rm_central_station_02_2f_whale_studio,
+            rm_central_station_03_2f_signal_office,
+            rm_central_station_04_2f_family_apartment,
+            rm_central_station_05_2f_stock_room,
+            rm_central_station_06_2f_mending_loft
+        ],
+        [
+            rm_sky_district_street,
+            rm_sky_district_01_1f_sunline_hotel,
+            rm_sky_district_02_1f_cloud_deck_cafe,
+            rm_sky_district_03_1f_high_line,
+            rm_sky_district_04_1f_aerial_house,
+            rm_sky_district_05_1f_relay_workshop,
+            rm_sky_district_06_1f_wind_door,
+            rm_sky_district_terrace,
+            rm_sky_district_01_2f_dawn_suite,
+            rm_sky_district_02_2f_wind_garden,
+            rm_sky_district_03_2f_sky_dispatch,
+            rm_sky_district_04_2f_weather_studio,
+            rm_sky_district_05_2f_antenna_bench,
+            rm_sky_district_06_2f_survey_loft
+        ]
+    ];
 }
 
 function nh_codes() { return [

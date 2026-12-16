@@ -6,6 +6,8 @@ import { pen, mix } from './mosaic.mjs';
 const sites = JSON.parse(readFileSync('data/buildings.json'));
 const ink = 19,
   mid = 30,
+  plum = 7,
+  recess = 3,
   glint = 253;
 const tile = {
   slate: [19, 30, 38, 63, 72, 100],
@@ -54,15 +56,28 @@ function district(d, near = false) {
     { dot, box, panel, print, pick, rand, wire, oval, line, get, fillPath: poly } = p;
   const accent = paint[d],
     leaf = foliage[d];
+  // A short break in a bright lip reads as chipped paint even at 1:1.
+  // Keep the bright side on the upper left, as on the handheld props.
+  function rim(x, y, width, color, catchlight) {
+    if (width < 3) return;
+    const start = Math.max(2, Math.floor(width * 0.36));
+    box(x, y, start, 1, color);
+    box(x, y, Math.min(3, start), 1, catchlight);
+    if (width >= 10) box(x + start + 2, y, Math.floor(width * 0.24), 1, color);
+    if (width >= 17) box(x + width - 5, y, 3, 1, color);
+  }
   function stain(x, y, w, h, n, pa) {
     for (let i = 0; i < n; i++) {
       const a = x + rand(w),
         b = y + rand(h),
         r = 1 + rand(5),
         z = pick(pa);
+      const cap = rand(3) < 2 ? 1 + rand(3) : 0;
+      const nick = !rand(3);
+      if (r < 3 || !cap) continue;
       box(a, b, r, 1, z);
-      if (rand(3) < 2) box(a + 1, b - 1, 1 + rand(3), 1, z);
-      if (!rand(3)) dot(a + r + 2, b - 2, z);
+      box(a + 1, b - 1, Math.min(r - 1, cap + 1), 1, z);
+      if (nick) box(a + 1, b + 1, 2, 1, pa[0]);
     }
   }
   function shade(x, y, w, h, c = 19, f = 0.27) {
@@ -88,29 +103,42 @@ function district(d, near = false) {
     dot(x, y, 246);
   }
   function lockup(x, y, w, h, b, lit = true) {
-    panel(x, y, w, h, ink, b[2], b[4], b[1]);
-    panel(x + 3, y + 3, w - 6, h - 6, b[0], b[1], b[0], b[3]);
+    panel(x, y, w, h, plum, b[2], b[4], b[1]);
+    panel(x + 3, y + 3, w - 6, h - 6, recess, b[1], plum, b[3]);
     if (lit) {
-      for (let j = 0; j < h - 9; j++) {
-        const c = j < h / 3 ? b[2] : j < h * 0.55 ? b[3] : j < h * 0.75 ? b[4] : b[5];
-        box(x + 5, y + 4 + j, w - 10, 1, c);
+      // Tint the glass, then cut a pair of slanting sky reflections across
+      // the whole window. The glazing bars interrupt both reflections.
+      const [shadow, glass, pool, sky, spark] =
+        b === brass ? [40, 92, 153, 206, 246] : [38, 44, 100, 163, 239];
+      const panes = h - 10;
+      for (let j = 0; j < panes; j++) {
+        const band = j < 3 ? shadow : j < panes * 0.56 ? glass : pool;
+        box(x + 5, y + 5 + j, w - 10, 1, band);
+        const lead = Math.floor(w * 0.64) - Math.floor(j * 1.4);
+        for (const offset of [0, 8]) {
+          const start = Math.max(5, lead + offset);
+          const end = Math.min(w - 5, lead + offset + (offset ? 2 : 5));
+          if (end > start) box(x + start, y + 5 + j, end - start, 1, j < 3 ? glass : sky);
+        }
       }
-      for (let j = 0; j < 5; j++) line(x + 5 + j, y + h - 8, x + w * 0.5 + j, y + h * 0.5, b[3]);
+      rim(x + 5, y + h - 7, w - 10, sky, spark);
     }
     for (let i = 0; i < Math.floor(w / 11); i++) {
       let t = x + 5 + rand(w - 12);
       box(t, y + h - 7 - rand(6), 2 + rand(3), 3 + rand(4), b[1]);
     }
     for (let i = 10; i < w - 6; i += 9) {
-      box(x + i, y + 3, 2, h - 7, b[0]);
-      box(x + i + 1, y + 4, 1, h - 8, b[2]);
+      box(x + i, y + 3, 2, h - 7, plum);
+      box(x + i + 1, y + 4, 1, h - 8, b[1]);
+      box(x + i + 1, y + 6, 1, 3, b[3]);
     }
     for (let j = 9; j < h - 4; j += 11) {
-      box(x + 3, y + j, w - 6, 1, b[0]);
+      box(x + 3, y + j, w - 6, 1, plum);
       box(x + 4, y + j + 1, w - 8, 1, b[2]);
     }
-    box(x - 2, y + h - 2, w + 4, 3, ink);
-    box(x - 1, y + h - 2, w + 2, 1, b[4]);
+    box(x - 2, y + h - 2, w + 4, 4, plum);
+    box(x - 1, y + h - 2, w + 2, 2, b[2]);
+    rim(x - 1, y + h - 2, w + 2, b[4], b[5]);
   }
   function conduit(x, y, h, b = ice, w = 6) {
     box(x - 1, y, w + 2, h, ink);
@@ -134,26 +162,50 @@ function district(d, near = false) {
       const rw = Math.max(3, Math.round(rx * (0.25 + rand(20) * 0.01))),
         rh = Math.max(3, Math.round(ry * (0.22 + rand(20) * 0.01)));
       lobes.push([u, v, rw, rh]);
-      oval(u, v + 2, rw + 1, rh + 1, pa[0]);
+      oval(u, v + 2, rw + 1, rh + 1, near ? pa[0] : plum);
     }
     for (const [u, v, rw, rh] of lobes.sort((a, b) => b[1] - a[1])) {
       const light = Math.min(4, Math.max(1, Math.round(2.4 - (v - y) / ry - ((u - x) / rx) * 0.9)));
+      if (!near) oval(u, v + 1, rw + 1, rh, pa[Math.max(0, light - 2)]);
       oval(u, v, rw, rh, pa[light]);
       oval(u - 1, v - 2, rw - 1, rh - 1, pa[light + 1]);
+      if (!near && rw > 4) {
+        const tip = pa[light + 2];
+        box(u - 3, v - rh - 1, 4, 1, tip);
+        box(u - 5, v - rh, 4, 1, tip);
+        box(u + 2, v - rh + 1, 2, 1, tip);
+      }
       for (let j = 0; j < rw * rh * 0.34; j++) {
         let a = rand(rw * 2 + 1) - rw,
           t = rand(rh * 2 + 1) - rh;
         if ((a * a) / (rw * rw) + (t * t) / (rh * rh) > 1.1) continue;
         const b = pa[Math.min(6, Math.max(0, light + (t < 0 ? 1 : 0) + rand(4) - 2))],
           s = rand(2) ? 1 : -1;
-        box(u + a, v + t, 2 + rand(2), 1, b);
-        box(u + a + s, v + t - 1, 2, 1, b);
-        if (rand(3) == 0) dot(u + a + s * 2, v + t - 2, pa[light + 2]);
+        const span = 2 + rand(2),
+          tip = !rand(3);
+        if (near) {
+          box(u + a, v + t, span, 1, b);
+          box(u + a + s, v + t - 1, 2, 1, b);
+          if (tip) dot(u + a + s * 2, v + t - 2, pa[light + 2]);
+        } else if (j % 4 === 0) {
+          // Paired stepped leaves tuck their shadows into the next bough.
+          const lx = u + a - 1,
+            ly = v + t;
+          const face = t <= 0 ? pa[light + 1] : b;
+          box(lx, ly + 1, span + 2, 1, pa[Math.max(0, light - 1)]);
+          box(lx, ly, span + 1, 1, face);
+          box(lx + s, ly - 1, span, 1, face);
+          if (tip || (t < 0 && a < 0)) {
+            box(lx + s, ly - 2, 3, 1, pa[light + 2]);
+            box(lx - 2, ly - 1, 2, 1, pa[light + 2]);
+          }
+        }
       }
     }
   }
   function tree(x, y, r) {
     oval(x + 4, y, r * 0.7, 5, 30);
+    oval(x + 2, y - 1, r * 0.44, 4, plum);
     for (let j = 0; j < 7; j++) {
       const a = x - 6 + j * 2;
       line(x, y - r * 0.9, a, y, 25);
@@ -161,14 +213,21 @@ function district(d, near = false) {
       line(a, y - 2, a + (j - 3) * 3, y + rand(3), 25);
     }
     for (let j = -1; j < 2; j++) line(x, y - 17, x + j * r * 0.72, y - r * 1.17, 25);
+    box(x - 6, y - 26, 3, 23, 69);
+    box(x - 6, y - 18, 1, 11, 126);
+    box(x + 3, y - 22, 3, 21, plum);
+    line(x - 5, y - 5, x - 10, y, 92);
     crown(x + 7, y - r * 1.34, r, r * 0.8);
     crown(x - 9, y - r * 1.61, r * 0.77, r * 0.68);
     if (d == 0 || d == 5) crown(x - 12, y - r * 1.38, r * 0.6, r * 0.42, [40, 73, 85, 129, 156, 211, 228]);
   }
   function planter(x, y, b = cedar) {
-    oval(x + 2, y + 1, 11, 3, ink);
-    panel(x - 7, y - 12, 15, 13, 25, b[2], b[4], b[1]);
-    panel(x - 9, y - 12, 19, 5, 25, b[2], b[4], b[1]);
+    oval(x + 2, y + 1, 11, 3, plum);
+    panel(x - 7, y - 12, 15, 13, plum, b[2], b[4], b[1]);
+    box(x - 5, y - 7, 8, 5, b[3]);
+    box(x - 4, y - 6, 2, 3, b[4]);
+    panel(x - 9, y - 12, 19, 5, plum, b[2], b[4], b[1]);
+    rim(x - 8, y - 10, 17, b[4], b[5]);
     crown(x, y - 16, 10, 6);
     for (let j = 0; j < 6; j++) {
       let u = x + rand(15) - 7,
@@ -185,6 +244,8 @@ function district(d, near = false) {
       oval(x - 1, y + 4, 4, 7, 181);
       for (let i = -1; i <= 2; i++) box(x - 5, y + 4 * i + 1, 11, 1, 115);
       box(x - 1, y, 2, 10, 225);
+      box(x - 2, y + 2, 2, 5, 246);
+      box(x + 4, y + 3, 1, 5, 155);
     } else {
       panel(x - 5, y - 1, 11, 14, ink, 183, 206, 92);
       box(x - 3, y + 1, 5, 9, 246);
@@ -192,8 +253,10 @@ function district(d, near = false) {
       box(x - 7, y - 2, 15, 2, ink);
       box(x - 4, y - 4, 9, 2, 92);
     }
-    box(x - 4, y + 12, 9, 3, 25);
-    box(x - 3, y - 4, 7, 2, 25);
+    box(x - 4, y + 12, 9, 3, plum);
+    box(x - 3, y + 12, 5, 1, 153);
+    box(x - 3, y - 4, 7, 2, plum);
+    box(x - 2, y - 4, 3, 1, 189);
     dot(x - 2, y + 1, glint);
     line(x, y + 15, x, y + 18, 126);
   }
@@ -216,9 +279,13 @@ function district(d, near = false) {
       }
   }
   function pump(x, y, w, h, b = slate) {
-    panel(x, y, w, h, ink, b[2], b[4], b[0]);
-    box(x + 4, y + 4, w - 8, h - 8, b[1]);
-    for (let i = 0; i < w - 9; i += 3) box(x + i + 4, y + 4, 1, h - 8, b[3]);
+    panel(x, y, w, h, plum, b[2], b[4], b[0]);
+    rim(x + 1, y + 1, w - 2, b[4], b[5]);
+    box(x + 4, y + 4, w - 8, h - 8, plum);
+    for (let i = 0; i < w - 9; i += 4) {
+      box(x + i + 4, y + 5, 2, h - 9, b[3]);
+      box(x + i + 4, y + 5, 1, 3, b[4]);
+    }
     box(x + 2, y + h - 3, w - 4, 1, b[3]);
     dot(x + 2, y + 2, 210);
     dot(x + w - 3, y + h - 3, b[4]);
@@ -233,6 +300,8 @@ function district(d, near = false) {
       oval(x, y + 25, j, Math.max(1, Math.round((6 * j) / r)), c);
     }
     box(x - r + 6, y, 3, 25, b[4]);
+    box(x - r + 5, y + 10, 2, 8, b[5]);
+    box(x - r + 5, y + 20, 2, 2, b[5]);
     for (let a of [y + 6, y + 23]) {
       wire(x - r, a, x + r, a, 5, ink);
       wire(x - r, a - 1, x + r, a - 1, 5, b[4]);
@@ -240,6 +309,8 @@ function district(d, near = false) {
     oval(x, y, r + 1, 7, ink);
     oval(x, y, r, 6, b[4]);
     oval(x, y, r - 3, 5, b[2]);
+    box(x - r + 3, y - 3, 4, 1, b[5]);
+    box(x - r + 6, y - 4, 4, 1, b[5]);
     oval(x, y, 6, 3, ink);
     oval(x, y - 1, 5, 2, b[4]);
   }
@@ -250,9 +321,12 @@ function district(d, near = false) {
       while (k < w - 19) {
         let a = 9 + rand(7);
         if (!rand(4)) {
-          box(x + k, y + j, a, 5, pick([b[2], b[4], b[2]]));
-          box(x + k, y + j + 5, a, 1, b[1]);
-          box(x + k + 1, y + j + 6, a - 3, 1, b[4]);
+          const face = pick([b[2], b[4], b[2]]);
+          box(x + k, y + j, a, 6, b[1]);
+          box(x + k, y + j, a - 1, 5, face);
+          box(x + k + 1, y + j + 5, a - 4, 1, b[0]);
+          rim(x + k, y + j, a - 2, b[4], b[5]);
+          box(x + k + a - 3, y + j + 3, 2, 2, b[2]);
         }
         k += a + 1;
       }
@@ -282,9 +356,22 @@ function district(d, near = false) {
           box(x, y, w, 90, c);
           box(x + 2, y - 3, w * 0.47, 5, c);
           box(x + 5, y - 12, 2, 14, c);
+          // Distant silhouettes use the same stepped cuts with shorter
+          // value jumps, keeping the roofline behind the shop signs.
+          const side = mix(c, 38, 0.26),
+            sun = mix(c, 231, 0.36);
+          box(x + w - 5, y, 5, 84, side);
+          box(x + 2, y - 3, w * 0.34, 1, sun);
+          box(x, y, 2, 15, sun);
+          box(x + 5, y - 12, 2, 2, j ? 209 : sun);
           for (let s = 7; s < w - 4; s += 7)
-            for (let t = 6; t < 65; t += 8)
-              box(x + s, y + t, 3, 5, rand(5) ? mix(c, sky, 0.35) : mix(c, 206, 0.46));
+            for (let t = 6; t < 65; t += 8) {
+              const lit = !rand(5);
+              if (lit || t % 24 !== 6) {
+                box(x + s, y + t, 3, 5, side);
+                box(x + s, y + t + 1, 3, 3, lit ? mix(c, 206, 0.58) : mix(c, sky, 0.42));
+              }
+            }
         }
     }
     for (let j = 0; j < 6; j++) {
@@ -424,14 +511,36 @@ function district(d, near = false) {
         if (d === 0 && j % 4 == 0) c = pick([118, 136, 154]);
         if (d === 2 && Math.floor((x + 10) / 13) % 2 === j % 2) c = 90;
         box(x, y, w, 9, c);
-        box(x, y, w, 1, mix(c, b[0], 0.34));
-        box(x, y, 1, 9, mix(c, b[0], 0.34));
-        box(x + 2, y + 1, rand(w * 0.57) + 1, 1, mix(c, b[4], 0.42));
+        // Recess only two sides of each paver. The uninterrupted centers
+        // leave calm space around feet, pickups and the local player shadow.
+        const joint = mix(c, b[0], wood ? 0.73 : 0.55),
+          shine = rand(w * 0.57) + 1;
+        box(x, y, w, 1, joint);
+        box(x, y, 1, 9, joint);
+        if (shine > 2) {
+          box(x + 2, y + 1, shine, 1, mix(c, b[4], 0.7));
+          box(x + 1, y + 2, 1, 2, b[3]);
+        }
+        if (m < 3 || m === 16) {
+          box(x, y, 3, 2, b[0]);
+          box(x + 2, y + 2, 3, 1, b[4]);
+          dot(x + 1, y + 2, joint);
+        }
         if (wood) {
-          for (let i = 0; i < 6; i++)
-            box(x + 1 + rand(w - 23), y + rand(6) + 2, rand(19) + 2, 1, pick([112, 91]));
-          dot(x + 2, y + 4, 42);
-          dot(x + w - 3, y + 4, 42);
+          for (let i = 0; i < 6; i++) {
+            const a = x + 1 + rand(w - 23),
+              v = y + rand(6) + 2;
+            const span = rand(19) + 2,
+              grain = pick([112, 91]);
+            if (span > 7) {
+              box(a, v, span - 4, 1, grain);
+              box(a + span - 4, v - 1, 4, 1, grain);
+            }
+          }
+          for (const nail of [x + 2, x + w - 4]) {
+            box(nail, y + 4, 2, 2, 42);
+            dot(nail, y + 4, 160);
+          }
         }
         if (iron)
           for (let a of [x + 3, x + w - 3]) {
@@ -439,13 +548,16 @@ function district(d, near = false) {
             dot(a, y + 3, b[4]);
           }
         if (!rand(14)) {
-          line(x + 4, y, x + 9, y + 4, b[1]);
-          line(x + 9, y + 4, x + 7, y + 8, b[1]);
+          line(x + 4, y, x + 9, y + 4, b[0]);
+          line(x + 9, y + 4, x + 7, y + 8, b[0]);
+          box(x + 6, y + 4, 2, 1, b[3]);
+          box(x + 9, y + 6, 2, 1, b[3]);
         }
         x += w;
       }
     }
-    // Bands of repairs and worn gravel interrupt regular courses.
+    // Small islands of exposed aggregate. Keep chips together and give
+    // their lit edges a common direction, even where two repairs overlap.
     for (let i = 0; i < 175; i++) {
       let x = rand(1440),
         y = 175 + rand(123),
@@ -453,34 +565,58 @@ function district(d, near = false) {
         c = pick([b[1], b[3], b[2], b[2]]);
       for (let j = 0; j < 27; j++) {
         const a = x + rand(r),
-          v = y + rand(11);
-        box(a, v, rand(5) + 1, 1 + rand(2), c);
-        if (!rand(5)) dot(a + 4, v + 1, b[4]);
+          v = y + rand(11),
+          width = rand(5) + 1,
+          depth = 1 + rand(2),
+          raised = !rand(5);
+        if (width < 4 || depth < 2 || (wood && !raised)) continue;
+        box(a, v, width, 2, c);
+        box(a + 1, v - 1, width - 2, 1, c);
+        if (raised) {
+          box(a, v + 2, width - 1, 1, b[1]);
+          box(a + 1, v - 1, 2, 1, b[4]);
+        }
       }
     }
     for (let j = 0; j < 6; j++) {
       let x = 240 * j;
-      let m = d === 3 ? 69 : d === 5 ? 68 : 49;
-      box(x, 188, 240, 8, m);
+      box(x, 187, 240, 9, ink);
       for (let k = 0; k < 240; k += 20) {
-        box(x + k + 1, 188, 19, 4, b[3]);
-        box(x + k + 1, 188, 19, 1, b[4]);
-        box(x + k + 2, 193, 18, 1, b[1]);
+        const a = x + k + 1,
+          worn = ((x + k) / 20 + d) % 5;
+        box(a, 188, 19, 7, b[0]);
+        box(a, 188, 19, 4, b[3]);
+        box(a + 1, 192, 17, 1, b[1]);
+        box(a + 1, 193, 11, 1, b[2]);
+        rim(a, 188, 19, b[4], wood ? 206 : 209);
+        if (worn === 1 || worn === 3) {
+          box(a + 13, 188, 5, 1, b[1]);
+          box(a + 15, 189, 3, 1, b[1]);
+          box(a + 14, 190, 2, 1, b[4]);
+        }
         if (iron && k % 40 === 0)
           for (let l = 1; l < 18; l += 5) line(x + k + l, 188, x + k + l - 3, 192, 189);
       }
       let u = x + 10 + rand(49);
       if (j % 2 === 0 || d === 1) {
-        panel(u, 196, 28, 9, 49, 30, 104, 72);
-        for (let i = 0; i < 7; i++) box(u + 3 + i * 3, 198, 1, 5, 90);
+        panel(u, 196, 28, 9, 19, 38, 143, 49);
+        for (let i = 0; i < 8; i++) {
+          box(u + 2 + i * 3, 198, 2, 5, plum);
+          box(u + 4 + i * 3, 198, 1, 4, 104);
+        }
+        rim(u + 1, 197, 26, 175, 209);
       }
       if (j % 3 === 1 || d === 4) {
         const a = x + 72 + rand(86),
           v = 246 + rand(36);
-        oval(a, v, 13, 8, 49);
+        oval(a, v, 14, 8, 19);
         oval(a, v - 1, 12, 7, 104);
-        oval(a, v, 10, 6, 72);
-        for (let k = -6; k <= 6; k += 3) line(a + k - 2, v + 3, a + k + 2, v - 3, 49);
+        oval(a, v, 11, 6, 38);
+        oval(a, v, 9, 5, 72);
+        for (let k = -6; k <= 6; k += 3) line(a + k - 2, v + 3, a + k + 2, v - 3, 19);
+        box(a - 5, v - 7, 5, 1, 175);
+        box(a - 8, v - 6, 3, 1, 143);
+        for (const side of [-1, 1]) box(a + 11 * side - 1, v - 1, 2, 2, 143);
       }
       if (j === 0 || j === 5 || d === 1) {
         const a = x + 65;
@@ -491,10 +627,14 @@ function district(d, near = false) {
           const a = x + rand(240),
             v = (i < 40 ? 191 : 283) + rand(32);
           if (d === 5) {
-            const b = pick([81, 97, 119, 136, 159]);
-            box(a, v, 3, 2, b);
-            dot(a + 1, v - 2, b);
-            dot(a + 3, v - 1, 187);
+            const sprout = pick([81, 97, 119, 136, 159]);
+            if (i % 3 === 0) {
+              box(a - 1, v + 1, 5, 1, 68);
+              box(a, v, 3, 1, sprout);
+              box(a - 1, v - 1, 2, 1, sprout);
+              box(a + 2, v - 2, 2, 2, 152);
+              box(a + 3, v - 3, 2, 1, 187);
+            }
           }
           if (i % 6 == 0) {
             box(a, v, 2, 1, pick([156, 169, 183]));
@@ -510,8 +650,21 @@ function district(d, near = false) {
     }
     if (d == 3 || d == 4 || d == 5) {
       box(0, 298, 1440, 22, 38);
-      for (let i = 0; i < 740; i++)
-        box(rand(1440), 298 + rand(22), 4 + rand(14), 1, pick([63, 76, 89, 44, 22, 100]));
+      for (let i = 0; i < 740; i++) {
+        const x = rand(1440),
+          y = 298 + rand(22),
+          width = 4 + rand(14);
+        const water = pick([63, 76, 89, 44, 22, 100]);
+        if (i % 2) continue;
+        box(x, y, width, 1, water);
+        box(x + 3, y + 1, width - 3, 1, water);
+        if (i % 14 === 0) {
+          box(x, y, 4, 1, 163);
+          box(x + 6, y, 2, 1, 116);
+        }
+      }
+      box(0, 298, 1440, 2, plum);
+      for (let x = 0; x < 1440; x += 23) rim(x, 297, 22, b[3], b[4]);
     }
   }
   function roof(x, e, w, b, type) {
@@ -520,11 +673,11 @@ function district(d, near = false) {
         type === 'shrine' || type === 'books' || type === 'bowl' || type === 'bay' || type === 'market';
     const t = e - (pitched ? 52 : 40),
       depth = pitched ? 8 : 4;
-    box(x + 1, e - 3, w + 8, 10, ink);
+    box(x + 1, e - 3, w + 8, 10, plum);
     box(x + 3, e, w + 3, 3, b[1]);
     for (let y = t; y <= e; y++) {
       const k = Math.floor(((e - y) * depth) / (e - t));
-      box(x + k - 3, y, w - 2 * k + 6, 1, b[0]);
+      box(x + k - 3, y, w - 2 * k + 6, 1, plum);
       box(x + k - 2, y, w - 2 * k + 4, 1, b[2]);
     }
     if (pitched) {
@@ -533,18 +686,21 @@ function district(d, near = false) {
         for (let i = x + u; i <= x + w - u - 9; i += 10) {
           const z = rand(8) ? b[3] : b[4];
           box(i, j + 1, 9, 5, z);
-          box(i + 1, j, 6, 1, b[4]);
-          box(i + 1, j + 4, 8, 2, b[2]);
-          box(i + 2, j + 5, 5, 2, b[1]);
-          box(i, j + 1, 2, 4, b[4]);
-          dot(i + 1, j + 1, b[5]);
-          dot(i + 7, j + 3, b[1]);
-          if (!rand(10)) box(i + 4, j + 2, 2, 1, b[2]);
+          box(i + 1, j, 7, 1, b[4]);
+          box(i, j + 4, 9, 2, b[1]);
+          box(i + 1, j + 5, 7, 2, b[0]);
+          box(i, j + 1, 2, 3, b[4]);
+          box(i + 8, j + 1, 1, 4, b[1]);
+          if ((i + j) % 4 < 2) box(i + 1, j, 3, 1, b[5]);
+          if (!rand(10)) {
+            box(i + 4, j + 2, 3, 2, b[2]);
+            box(i + 5, j + 4, 2, 1, b[4]);
+          }
         }
       }
     } else {
       for (let i = 8; i < w - 11; i += glass ? 17 : 22) {
-        line(x + i, t + 3, x + i - 4, e - 7, b[0]);
+        line(x + i, t + 3, x + i - 4, e - 7, plum);
         line(x + i + 1, t + 3, x + i - 3, e - 7, b[4]);
         if (glass) {
           line(x + i + 5, t + 5, x + i + 14, t + 20, 198);
@@ -559,11 +715,13 @@ function district(d, near = false) {
     }
     for (let j of [t - 2, e - 5]) {
       const h = j == e - 5 ? 0 : depth;
-      panel(x + h - 4, j, w + 8 - 2 * h, 7, b[0], b[3], b[4], b[1]);
+      panel(x + h - 4, j, w + 8 - 2 * h, 7, plum, b[3], b[4], b[1]);
+      rim(x + h - 3, j + 1, w + 6 - 2 * h, b[4], b[5]);
       box(x + h - 1, j + 2, w - 2 * h, 1, b[2]);
       for (let k = 7; k < w - 2 * h; k += 18) {
-        box(x + h + k, j + 1, 3, 5, b[1]);
-        dot(x + h + k, j + 1, b[5]);
+        box(x + h + k, j + 1, 4, 5, b[0]);
+        box(x + h + k + 1, j + 1, 2, 4, b[2]);
+        box(x + h + k, j + 1, 3, 1, b[5]);
       }
     }
     for (let a of [x, x + w - 6]) {
@@ -575,20 +733,32 @@ function district(d, near = false) {
   function trim(x, y, w, h, b) {
     const sill = y + h;
     for (let x1 of [x, x + w - 9]) {
-      panel(x1, y, 9, h, b[0], b[2], b[4], b[1]);
+      panel(x1, y, 9, h, plum, b[2], b[4], b[1]);
+      box(x1 + 2, y + 4, 2, h - 23, b[3]);
+      box(x1 + 1, y + 7, 1, 8, b[5]);
       for (let j = 0; j < 3; j++) panel(x1 - 2, sill - 7 - 5 * j, 13, 6, ink, b[2], b[4], b[1]);
     }
   }
   function sign(x, y, text, b, sz = 1) {
-    let w = text.length * 6 * sz + 18,
-      h = 7 * sz + 10;
-    panel(x - Math.floor(w / 2) - 2, y - 2, w + 4, h + 6, ink, b[1], b[4], b[0]);
-    panel(x - Math.floor(w / 2), y, w, h, b[0], b[1], b[3], b[2]);
-    for (let u of [x - w / 2 + 4, x + w / 2 - 5]) {
-      dot(u, y + 4, b[5]);
-      dot(u, y + h - 5, b[4]);
+    const w = text.length * 6 * sz + 18,
+      h = 7 * sz + 10,
+      left = x - w / 2;
+    // Projecting enamel letters and a stepped brass mounting flange.
+    box(left - 1, y, w + 5, h + 5, recess);
+    panel(left - 3, y - 3, w + 6, h + 6, plum, b[2], b[4], b[0]);
+    panel(left, y, w, h, plum, b[0], b[3], b[1]);
+    box(left + 3, y + 3, w - 6, h - 6, b[1]);
+    rim(left - 2, y - 2, w + 4, b[4], glint);
+    rim(left + 2, y + 1, w - 4, b[4], b[5]);
+    for (const u of [left + 4, left + w - 6]) {
+      for (const v of [y + 4, y + h - 7]) {
+        box(u - 1, v, 4, 3, plum);
+        box(u, v, 2, 2, b[4]);
+        dot(u, v, glint);
+      }
     }
-    print(x, y + 6, text, b[0], sz);
+    print(x + 1, y + 5, text, plum, sz);
+    print(x, y + 6, text, plum, sz);
     print(x, y + 4, text, b[5], sz);
   }
   function awning(x, y, w, b, striped = false) {
@@ -602,12 +772,13 @@ function district(d, near = false) {
         dot(x + k - 1, y + j, b[4]);
       }
     }
-    box(x - 1, y + 16, w + 2, 5, ink);
+    box(x - 1, y + 16, w + 2, 6, plum);
     for (let i = 0; i < w - 8; i += 12) {
       box(x + i, y + 16, 11, 4, b[2]);
       box(x + i + 1, y + 19, 9, 2, b[1]);
       box(x + i, y + 16, 11, 1, b[4]);
       if (striped) box(x + i + 1, y + 16, 5, 4, 189);
+      rim(x + i, y + 16, 10, b[4], striped ? 231 : b[5]);
     }
   }
   // Shop windows are shallow rooms. Shelves and merchandise sit behind the
@@ -914,7 +1085,7 @@ function district(d, near = false) {
       plants = [0, 5, 7].includes(d);
     // Back corner, foundation, pilasters and recessed bays.
     shade(x - 4, 167, w + 17, 12, 19, 0.46);
-    box(x + 1, e - 7, w + 5, h + 7, ink);
+    box(x + 1, e - 7, w + 5, h + 7, plum);
     masonry(x + 3, e, w - 6, h - 2, m);
     for (let j = 0; j < 9; j++)
       box(x + w - 1 + j, e - 23 + j * 2, 1, h + 23 - j * 2, j % 4 === 1 ? m[2] : m[1]);
@@ -922,8 +1093,16 @@ function district(d, near = false) {
     shade(x, e, w, 15, 19, 0.42);
     box(x + 9, e + 7, w - 19, 6, m[1]);
     box(x + 9, e + 7, w - 19, 2, m[4]);
+    box(x + 8, 165, w - 17, 9, plum);
     box(x + 9, 165, w - 19, 6, m[1]);
     box(x + 10, 165, w - 21, 1, m[4]);
+    for (let u = x + 11; u < x + w - 29; u += 19) {
+      box(u, 166, 17, 3, m[2]);
+      box(u, 166, 3, 3, m[3]);
+      box(u + 16, 165, 2, 6, m[0]);
+      rim(u, 165, 15, m[4], m[5]);
+      if ((u + i) % 3 === 0) box(u + 9, 165, 4, 2, m[2]);
+    }
     for (let s = 0; s < 2; s++) {
       const width = (s ? r : l) - gap - 16,
         u = s ? a + gap : x + 16;
@@ -1320,7 +1499,10 @@ function district(d, near = false) {
         const a = x + [-50, 44, 11, -70, 27, -19][i],
           t = 230 + ((d * 23 + i * 17) % 38),
           c = [160, 104, 118, 112, 76, 119, 143, 154][d];
-        let base = get(a, t);
+        const base = get(a, t),
+          face = mix(base, c, 0.64),
+          seam = mix(base, 19, 0.42),
+          polish = mix(base, 206, 0.52);
         for (let j = 0; j < 8; j++) {
           let rad = (j * Math.PI) / 4,
             z = a + Math.round(21 * Math.cos(rad)),
@@ -1328,16 +1510,19 @@ function district(d, near = false) {
           for (let k = -6; k <= 6; k++) {
             let v = Math.round((6 - Math.abs(k)) * 1.33);
             for (let f = -v; f <= v; f++) {
-              if (!rand(11)) continue;
-              let val = get(z + f, y + k);
-              dot(z + f, y + k, mix(val, Math.abs(f) === v ? 49 : c, 0.42));
+              const chipped = !rand(11);
+              const edge = Math.abs(f) === v;
+              if (chipped && edge) continue;
+              if (edge) dot(z + f, y + k, k < 0 && f < 0 ? polish : seam);
+              else dot(z + f, y + k, k > 1 && f > 0 ? base : face);
             }
           }
         }
         for (let z = -12; z <= 12; z++)
           for (let y = -8; y <= 8; y++) {
             let l = Math.abs(z) * 2 + 3 * Math.abs(y);
-            if (l >= 21 && l <= 24) dot(a + z, t + y, mix(base, 189, 0.47));
+            if (l >= 21 && l <= 24) dot(a + z, t + y, polish);
+            if (l >= 25 && l <= 27) dot(a + z, t + y, seam);
           }
       }
       if (d === 5 || (d === 0 && i % 2 === 0)) {
@@ -1348,18 +1533,26 @@ function district(d, near = false) {
           for (let k = 0; k < 4; k++) {
             let u = a + rand(12) - 4,
               v = t + rand(5);
-            box(u, v, 3, 2, c);
-            line(u + 1, v, u - 1, v - rand(5), 119);
-            dot(u, v, 172);
+            const blade = rand(5);
+            if (blade < 3) continue;
+            box(u - 1, v, 6, 2, 68);
+            box(u, v - 1, 4, 2, c);
+            box(u + 2, v - blade, 2, blade, 119);
+            box(u + 3, v - blade, 2, 1, 172);
+            box(u - 1, v - 2, 2, 1, 159);
           }
         }
       }
       if (d === 1 || d === 6 || d === 2) {
         // Flush rails and hatch seams. Do not register these as collision edges.
         for (let v of [277, 294]) {
-          box(x - 120, v, 240, 3, 49);
+          box(x - 120, v, 240, 3, 38);
           box(x - 120, v, 240, 1, d === 1 ? 90 : 104);
           for (let t = x - 120; t < x + 117; t += 9) box(t, v, rand(8) + 1, 1, 143);
+          for (let t = x - 112; t < x + 117; t += 32) {
+            box(t, v + 1, 5, 2, 49);
+            box(t + 1, v + 1, 2, 1, 104);
+          }
         }
       }
       if (d === 7 || d === 3) {

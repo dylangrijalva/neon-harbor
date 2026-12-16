@@ -610,3 +610,5 @@ fn wallet_all_shops_offer_priced_products_with_working_item_effects() {
     }
     assert_eq!(kinds.len(), 7);
 }
+
+mod bellwake;

@@ -6,6 +6,9 @@ static BUILDINGS: LazyLock<Value> =
     LazyLock::new(|| serde_json::from_str(include_str!("../../../data/buildings.json")).unwrap());
 
 pub(super) fn site(p: Pos) -> (&'static str, &'static str) {
+    if p.inside == spar::BAY {
+        return ("Bellwake Bay", "Meet a challenger or return by ferry.");
+    }
     if !p.indoor() {
         return (district(p.d), "");
     }
@@ -132,6 +135,10 @@ impl World {
 
     pub(super) fn locals(&self, p: Pos) -> Vec<Value> {
         let mut list = Vec::new();
+        // Bellwake's fixed challengers are already placed in the GameMaker room.
+        if p.inside == spar::BAY {
+            return list;
+        }
         let d = p.d;
         let station_x = CENTERS[station(d)] as f64;
         let wet = self.wet(d);

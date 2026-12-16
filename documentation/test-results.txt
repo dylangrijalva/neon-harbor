@@ -1,7 +1,125 @@
 NEON HARBOR    2026-12-16    macOS arm64
 Selected verification results. Account details and host addresses omitted.
 
-Final VM SHA-256
+Bellwake Bay build VM SHA-256
+c01daff360ba4d332bf0b6634f4ccbe984878871ead733c01d1dbb5470682d26
+
+113 playable rooms with Scenery tiles and 1664 instances
+370 unique resources, persistent controller, nine events, voice, 27 dynamic texture groups and macOS options verified
+Checked 43 handwritten GML files
+test world::tests::bellwake::concurrent_spars_are_private_and_dont_queue_movement_or_travel ... ok
+test world::tests::bellwake::harbor_ferry_both_directions_and_no_building_or_terrace_alias ... ok
+test world::tests::bellwake::wrong_district_invalid_record_and_idle_intro_recover_safely ... ok
+test world::tests::bellwake::roster_first_win_receipts_rematches_and_sqlite_restore ... ok
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+✔ every Bellwake opponent has three distinct poses and a matching editor sprite (3.736417ms)
+✔ Bellwake encounter slots, ferry and placed challengers match the host data (1.216291ms)
+ℹ tests 60
+ℹ pass 60
+ℹ fail 0
+PLACE 6 -1 720 218
+PLACE 3 -1 840 211
+PLACE 3 13 240 237
+BOUT intro 0 3 3
+BOUT cue 1 3 3
+BOUT hit 1 3 2
+BOUT cue 2 3 2
+BOUT hit 2 3 1
+BOUT cue 3 3 1
+BOUT won 3 3 0
+BOUT cue 1 3 3
+BOUT miss 1 2 3
+BOUT cue 2 2 3
+BOUT miss 2 1 3
+BOUT cue 3 1 3
+BOUT lost 3 0 3
+PLACE 3 -1 840 261
+BELLWAKE PASS return=1 wins=1 coins=23
+All 256 swatches occur in the twelve reference samples.
+Verified exact 2x world pixels in 24 close-ups.
+3456 exterior combinations, 756 outdoor noon/night pairs.
+288 indoor noon/night pairs across 96 floors and three quality levels.
+Entrance luminance p90 on Low, Medium and High [[65, 87, 87], [185, 185, 185], [185, 185, 185]]
+Verified all 5250 frame hashes and dimensions.
+1440 965 394 native frames decoded, no overflow
+390 844 394 native frames decoded, no overflow
+WSS login succeeded with certificate verification.
+Mac launcher host, join, shared objective and shutdown passed
+Extracted native app passed
+
+Scenery and lighting build VM SHA-256
+0b9b0406053cce4c10efbff127f5f3afa5791300452b29909bc83618b00ff3e6
+
+359 unique resources, persistent controller, nine events, voice, 26 dynamic texture groups and macOS options verified
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+✔ backgrounds keep contiguous pixel clusters across every environment sheet (311.425625ms)
+ℹ tests 58
+ℹ pass 58
+ℹ fail 0
+All 256 swatches occur in the twelve reference samples.
+Verified exact 2x world pixels in 24 close-ups.
+3456 exterior combinations, 756 outdoor noon/night pairs.
+288 indoor noon/night pairs across 96 floors and three quality levels.
+Entrance luminance p90 on Low, Medium and High [[65, 87, 87], [185, 185, 185], [185, 185, 185]]
+Verified all 5222 frame hashes and dimensions.
+180 animated PNG frames matched their native RGB hashes.
+1440 965 366 native frames decoded, no overflow
+390 844 366 native frames decoded, no overflow
+RESULT phase=9 fps=58.47 audio=1 shader=1
+RESULT phase=9 fps=60.26 audio=1 shader=1
+PROFILE street 10.00s fps=58.39 rxKiBps=114.63 txKiBps=1.69 window=960x540 players=16 npcs=15 weather=rain minutes=1143
+PROFILE interior 10.01s fps=59.16 rxKiBps=33.08 txKiBps=1.70 window=960x540 players=1 npcs=1 weather=rain minutes=1175
+SCALE resized 1240x768 fullscreen=0 surface=480x270 smooth=0 scale=2 origin=140,114
+SCALE fullscreen 1512x949 fullscreen=1 surface=480x270 smooth=0 scale=3 origin=36,69
+SCALE restored 1240x768 fullscreen=0 surface=480x270 smooth=0 scale=2 origin=140,114
+interior samples=38 peakGameRSS=135.36MiB peakServerRSS=8.20MiB
+street samples=38 peakGameRSS=199.38MiB peakServerRSS=8.06MiB
+resized 2 x 960 540 exact RGB blocks
+fullscreen 3 x 1440 810 exact RGB blocks
+Mac launcher host, join, shared objective and shutdown passed
+Extracted native app passed
+
+Room Editor build VM SHA-256
+4ba359ba877688c9a35a810575bd4492ddfd7bc1c3e58cdbaa893041be6697a0
+
+112 playable rooms with Scenery tiles and 1643 instances
+359 unique resources, persistent controller, nine events, voice, 26 dynamic texture groups and macOS options verified
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+✔ placeable objects have editable, palette-safe frames for their Room Editor poses (156.673375ms)
+✔ travel selects one native room and one matching texture group per address (17.753708ms)
+✔ only startup creates the persistent controller and each destination owns its instances (91.544625ms)
+✔ the generated collision layouts and room directory match the gameplay addresses (9.824791ms)
+✔ repainted room data keeps literal cells, runs and mirrored tiles (0.077291ms)
+ℹ tests 57
+ℹ pass 57
+ℹ fail 0
+PROFILE street 10.00s fps=60.00 rxKiBps=114.54 txKiBps=1.69 window=960x540 players=16 npcs=15 weather=rain minutes=1142
+PROFILE interior 10.00s fps=59.99 rxKiBps=33.09 txKiBps=1.70 window=960x540 players=1 npcs=1 weather=rain minutes=1174
+SCALE resized 1240x768 fullscreen=0 surface=480x270 smooth=0 scale=2 origin=140,114
+SCALE fullscreen 1240x768 fullscreen=1 surface=480x270 smooth=0 scale=2 origin=140,114
+SCALE restored 1240x768 fullscreen=0 surface=480x270 smooth=0 scale=2 origin=140,114
+interior samples=38 peakGameRSS=199.81MiB peakServerRSS=9.08MiB
+street samples=38 peakGameRSS=203.11MiB peakServerRSS=8.97MiB
+resized 2 x 960 540 exact RGB blocks
+fullscreen 2 x 960 540 exact RGB blocks
+Mac and Rust verification passed
+Checked 5222 native surfaces. Open .build/rooms-all/index.html for artwork inspection.
+All frames are 480 × 270 and use only master swatches.
+3456 exterior combinations, 756 outdoor noon/night pairs.
+288 indoor noon/night pairs across 96 floors and three quality levels.
+Entrance luminance p90 on Low, Medium and High [[89, 108, 108], [184, 202, 202], [184, 202, 202]]
+Verified all 5222 frame hashes and dimensions.
+MIXER_SHUFFLE_PASS
+MIXER_EXPOSURE street=0.19 ground=0.03 upstairs=0.06
+MIXER_PASS — native music, crossfades, floor-specific rain, thunder, shop bell and UI
+VOICE_PROBE_PASS
+TEST_BOUNDARY inside=2 attenuated=1 clear=1 isolated=1
+TEST_PAIR_PASS
+Mac launcher host, join, shared objective and shutdown passed
+Extracted native app passed
+
+Earlier build before the room migration
+VM SHA-256
 5ed236cbb434235f463bbbdb3eabee722a9bd136a8475e0767d2e66bd0baf3ff
 
 npm test

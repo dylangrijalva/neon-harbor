@@ -1,47 +1,50 @@
 function nh_kind(_d, _inside) {
     if (_inside < 0) return "";
+    if (_inside == 13) return "bellwake";
     if (_inside == 6) return "terrace";
     return districts[_d].doors[_inside mod 7];
 }
 function nh_junctions(_cx, _cy) {
-    for (var _i = 1;_i <= 2;_i++) {
-        var _x = _i * 480 - _cx, _y = 278 - _cy;
+    var _crossings = nh_room_instances(obj_terrace_crossing);
+    for (var _i = 0; _i < array_length(_crossings); _i++) {
+        var _crossing = _crossings[_i];
+        var _x = _crossing.x - _cx, _y = _crossing.y - _cy;
         if (_x < -42 || _x > 522) continue;
-        var _near = abs(px - _i * 480) <= 66;
-        for (var _j = -3;_j <= 3;_j++) {
-            draw_set_alpha(.5);
-            draw_set_color(#d2d2b8);
-            draw_rectangle(_x + _j * 10 - 3, _y - 4, _x + _j * 10 + 2, _y + 11, false);
+        // Blend the paint directly into the lit pavement at half opacity.
+        draw_set_alpha(.5);
+        draw_set_color(#d2d2b8);
+        for (var _stripe = -3; _stripe <= 3; _stripe++) {
+            draw_rectangle(_x + _stripe * 10 - 3, _y - 4, _x + _stripe * 10 + 2, _y + 11, false);
         }
         draw_set_alpha(1);
-        if (_near) {
+        if (abs(px - _crossing.x) <= 66) {
             var _pos = min(217, _y - 13);
             // Keep the crossing label off the approaching traveler.
-            _x += px < _i * 480 ? 65 : -65;
+            _x += px < _crossing.x ? 65 : -65;
             nh_box(_x - 42, _pos, 84, 15, ink, yellow);
             nh_center(_x, _pos + 3, "v   TO TERRACE   v", yellow);
         }
     }
 }
-function nh_relay(_d, _t) {
+function nh_relay(_d, _t, _base_x, _base_y) {
     var _lit = snap.lights[_d], _charge = snap.charge > 0;
     var _c = _lit?sea:(_charge?yellow:#a2c1d5);
     draw_set_color(#1a113e);
-    draw_ellipse(222, 200, 258, 210, false);
+    draw_ellipse(_base_x - 18, _base_y - 4, _base_x + 18, _base_y + 6, false);
     draw_set_color(#866240);
-    draw_ellipse(223, 198, 257, 207, false);
+    draw_ellipse(_base_x - 17, _base_y - 6, _base_x + 17, _base_y + 3, false);
     draw_set_color(#e0b566);
-    draw_ellipse(224, 197, 256, 205, false);
+    draw_ellipse(_base_x - 16, _base_y - 7, _base_x + 16, _base_y + 1, false);
     draw_set_color(#3f2f53);
-    draw_ellipse(226, 198, 254, 204, false);
+    draw_ellipse(_base_x - 14, _base_y - 6, _base_x + 14, _base_y, false);
     for (var _i = 0;_i < 8;_i++) {
-        var _x = round(240 + lengthdir_x(14, 45 * _i));
-        var _y = round(201 + lengthdir_y(4, 45 * _i));
+        var _x = round(_base_x + lengthdir_x(14, 45 * _i));
+        var _y = round(_base_y - 3 + lengthdir_y(4, 45 * _i));
         draw_set_color(snap.lights[_i]?sea:#573452);
         draw_rectangle(_x - 1, _y - 1, _x + 1, _y + 1, false);
         // A live contact on each of the eight inlaid sockets on the floor.
-        var _socket_x = 240 + round(lengthdir_x(35, 45 * _i));
-        var _socket_y = 203 + round(lengthdir_y(12, 45 * _i));
+        var _socket_x = _base_x + round(lengthdir_x(35, 45 * _i));
+        var _socket_y = _base_y - 1 + round(lengthdir_y(12, 45 * _i));
         draw_set_color(snap.lights[_i] ? #86e3b6 : #3f2f53);
         draw_line(_socket_x - 2, _socket_y, _socket_x + 2, _socket_y);
         if (snap.lights[_i]) {
@@ -50,42 +53,42 @@ function nh_relay(_d, _t) {
         }
     }
     draw_set_color(#17254c);
-    draw_rectangle(234, 185, 246, 200, false);
+    draw_rectangle(_base_x - 6, _base_y - 19, _base_x + 6, _base_y - 4, false);
     draw_set_color(#774a45);
-    draw_rectangle(235, 185, 244, 199, false);
+    draw_rectangle(_base_x - 5, _base_y - 19, _base_x + 4, _base_y - 5, false);
     draw_set_color(yellow);
-    draw_rectangle(237, 185, 239, 198, false);
-    nh_box(230, 181, 21, 7, #c28952, ink);
+    draw_rectangle(_base_x - 3, _base_y - 19, _base_x - 1, _base_y - 6, false);
+    nh_box(_base_x - 10, _base_y - 23, 21, 7, #c28952, ink);
     draw_set_color(#e0b566);
-    draw_line(232, 182, 248, 182);
-    draw_line(235, 196, 244, 196);
+    draw_line(_base_x - 8, _base_y - 22, _base_x + 8, _base_y - 22);
+    draw_line(_base_x - 5, _base_y - 8, _base_x + 4, _base_y - 8);
     draw_set_color(#573452);
-    draw_line(232, 185, 248, 185);
-    draw_line(235, 193, 244, 193);
+    draw_line(_base_x - 8, _base_y - 19, _base_x + 8, _base_y - 19);
+    draw_line(_base_x - 5, _base_y - 11, _base_x + 4, _base_y - 11);
     draw_set_color(_c);
-    draw_point(233, 184);
-    draw_point(247, 184);
-    draw_line(240, 188, 240, 192);
-    var _v = 173 + round(2 * sin(_t * 3));
+    draw_point(_base_x - 7, _base_y - 20);
+    draw_point(_base_x + 7, _base_y - 20);
+    draw_line(_base_x, _base_y - 16, _base_x, _base_y - 12);
+    var _v = _base_y - 31 + round(2 * sin(_t * 3));
     draw_set_color(ink);
-    draw_triangle(231, _v, 240, _v - 11, 249, _v, false);
-    draw_triangle(231, _v, 240, _v + 11, 249, _v, false);
+    draw_triangle(_base_x - 9, _v, _base_x, _v - 11, _base_x + 9, _v, false);
+    draw_triangle(_base_x - 9, _v, _base_x, _v + 11, _base_x + 9, _v, false);
     draw_set_color(_c);
-    draw_triangle(233, _v, 240, _v - 9, 247, _v, false);
-    draw_triangle(233, _v, 240, _v + 9, 247, _v, false);
+    draw_triangle(_base_x - 7, _v, _base_x, _v - 9, _base_x + 7, _v, false);
+    draw_triangle(_base_x - 7, _v, _base_x, _v + 9, _base_x + 7, _v, false);
     draw_set_color(cream);
-    draw_triangle(235, _v, 240, _v - 8, 240, _v, false);
+    draw_triangle(_base_x - 5, _v, _base_x, _v - 8, _base_x, _v, false);
     draw_set_color(_lit ? #44a091 : (_charge ? #c28952 : #517b8b));
-    draw_triangle(240, _v, 247, _v, 240, _v + 8, false);
+    draw_triangle(_base_x, _v, _base_x + 7, _v, _base_x, _v + 8, false);
     draw_set_color(#fff6cb);
-    draw_line(235, _v, 241, _v);
-    nh_glow(240, _v, 33 + round(4 * sin(_t * 2)), _c, _lit?.48:.17);
+    draw_line(_base_x - 5, _v, _base_x + 1, _v);
+    nh_glow(_base_x, _v, 33 + round(4 * sin(_t * 2)), _c, _lit?.48:.17);
     if (_lit || _charge) {
         gpu_set_blendmode(bm_add);
         draw_set_color(_c);
         for (var _i = 0;_i < 20;_i++) {
             var _p = frac(_i * .371 + _t * .4);
-            var _x = round(240 + sin(_p * 5 + _i) * (_p * 23 + 4));
+            var _x = round(_base_x + sin(_p * 5 + _i) * (_p * 23 + 4));
             draw_set_alpha(1 - _p);
             var _lift = round(70 * _p);
             draw_line(_x, _v - 6 - _lift, _x, _v - 9 - _lift);
@@ -138,10 +141,18 @@ function nh_terrace(_d, _t) {
     nh_backdrop(36 + _d, 0, 0);
     nh_snow_banks(_d, 6, 0, 0);
     nh_deck_lights(_d, _t);
-    nh_contact(240, 204, 23, 7);
-    nh_relay(_d, _t);
-    nh_box(200, 95, 80, 14, ink, sea);
-    nh_center(240, 98, "^   STREET   ^", sea);
+    var _relays = nh_room_instances(obj_relay_pedestal);
+    for (var _i = 0; _i < array_length(_relays); _i++) {
+        var _relay = _relays[_i];
+        nh_contact(_relay.x, _relay.y, 23, 7);
+        nh_relay(_d, _t, _relay.x, _relay.y);
+    }
+    var _exits = nh_room_instances(obj_terrace_exit);
+    for (var _i = 0; _i < array_length(_exits); _i++) {
+        var _sign = _exits[_i];
+        nh_box(_sign.x - 40, _sign.y, 80, 14, ink, sea);
+        nh_center(_sign.x, _sign.y + 3, "^   STREET   ^", sea);
+    }
     var _label = "RELAYS   " + string(snap.restored) + " / 8";
     if (snap.charge > 0)_label = "PULSE   " + string(snap.charge) + "s";
     nh_box(193, 46, 94, 16, ink, yellow);

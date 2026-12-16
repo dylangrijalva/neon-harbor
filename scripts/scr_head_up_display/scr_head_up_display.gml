@@ -44,7 +44,8 @@ function nh_coin_hud() {
 }
 function nh_hud() {
     var _name = districts[hero.d].name;
-    if (hero.inside == 6) _name += "   /   Terrace";
+    if (hero.inside == 13) _name = "Bellwake Bay";
+    else if (hero.inside == 6) _name += "   /   Terrace";
     else if (hero.inside >= 0) _name = (hero.inside >= 7 ? "2F   " : "1F   ") + snap.place;
     var _hour = nh_two(floor(snap.minutes / 60)) + ":" + nh_two(floor(snap.minutes) mod 60);
     var _time = _hour + "    " + string_upper(snap.weather);
@@ -72,9 +73,11 @@ function nh_hud() {
         nh_inlay(_u - 1, 26, 3, 3, _station ? #822c45 : ink);
     }
     var _mx = hero.inside == 6 ? 416 : 368 + round((hero.inside >= 0 ? 120 + 240 * (hero.inside mod 7) : px) * 96 / 1440);
+    if (hero.inside == 13) _mx = 424;
     draw_set_color(sea);
     for (var _j = 0; _j < 3; _j++) draw_rectangle(_mx - 2 + _j, 20 + _j, _mx + 2 - _j, 20 + _j, false);
-    if (snap.train > 0 || snap.event != "") {
+    if (hero.inside == 13) nh_bellwake_record();
+    else if (snap.train > 0 || snap.event != "") {
         var _event = snap.train > 0 ? "DEPARTING   " + string(snap.train) + "s" : string_upper(snap.event) + "    /    " + nh_key(keys[11]);
         var _l = 240 - round(nh_len(_event) / 2) - 15;
         // The station's in-room departure board starts on scanline 24.

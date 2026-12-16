@@ -43,6 +43,9 @@ pub(super) struct Dialogue {
 
 enum Intent {
     Enter(usize),
+    Ferry,
+    ReturnFerry,
+    Challenge(usize),
     Alley(i64),
     Exit,
     Stairs,
@@ -81,7 +84,17 @@ pub(super) fn arcade(c: &Player, now: u64) -> Value {
 
 impl World {
     fn intent(&self, id: Id, npcs: &[Value], action: bool) -> Intent {
-        let p = self.players[&id].pos();
+        let c = &self.players[&id];
+        let p = c.pos();
+        if p.inside == spar::BAY {
+            if action || c.spar.is_some() || c.trip.is_some() {
+                return Nothing;
+            }
+            if p.dist(240., 237.) <= 22. {
+                return ReturnFerry;
+            }
+            return spar::opponent_near(p).map_or(Nothing, Challenge);
+        }
         if p.inside == 6 {
             if action || p.dist(240., 204.) <= 62. {
                 return Relay;
@@ -120,6 +133,9 @@ impl World {
                 && let Some(i) = CENTERS.iter().position(|&x| (p.x - x as f64).abs() <= 35.)
             {
                 return Enter(i);
+            }
+            if p.d == spar::HARBOR && p.dist(840., 272.) <= 32. && c.trip.is_none() {
+                return Ferry;
             }
             if self.market() {
                 if p.dist(240., 185.) <= 32. {
@@ -181,6 +197,9 @@ impl World {
         let label = |intent: Intent| -> String {
             match intent {
                 Enter(i) => format!("Enter {}", kind(p.d, i)),
+                Ferry => "Bellwake Bay".into(),
+                ReturnFerry => "Old Harbor".into(),
+                Challenge(foe) => format!("Spar {}", spar::opponent_name(foe)),
                 Alley(_) => "Market shortcut".into(),
                 Exit => "Exit".into(),
                 Stairs => if p.inside >= 7 {
@@ -222,6 +241,12 @@ impl World {
         let p = self.players[&id].pos();
         let npcs = self.locals(p);
         match self.intent(id, &npcs, action) {
+            Ferry => self.person(id).relocate(spar::BAY, 240, 237),
+            ReturnFerry => self.person(id).relocate(-1, 840, 261),
+            Challenge(foe) => {
+                let now = self.tick;
+                self.person(id).meet_opponent(foe, now);
+            }
             Enter(i) => {
                 self.doors[p.d][i] = self.tick + 45;
                 self.person(id).relocate(i as i64, 240, 202);
@@ -349,7 +374,9 @@ impl World {
             Wave => self.gesture(id, "wave"),
             Nothing => self.notice(
                 id,
-                if p.indoor() {
+                if p.inside == spar::BAY {
+                    "Use E near a rival or the ferry."
+                } else if p.indoor() {
                     "Walk up to the counter."
                 } else {
                     "Stand near a door or resident."
