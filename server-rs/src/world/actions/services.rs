@@ -1,14 +1,48 @@
 //! Commerce, shared meals, cosmetics and the station pulse cabinet.
 use super::*;
-const STOCK: [(&str, &str, i64, &str); 7] = [
-    ("ramen", "Miso bowl", 4, "eat"),
-    ("shop", "Copper cap", 20, "wear"),
-    ("cafe", "Mint tea", 3, "drink"),
-    ("greenhouse", "Star apple", 2, "eat"),
-    ("workshop", "Brass bell", 6, "wave"),
-    ("laundry", "Indigo flower", 10, "wear"),
-    ("library", "Sky atlas", 5, "phone"),
-];
+use economy::{FIND_PRICE, ItemUse, Product, product, stock};
+
+/// A displayed label is never parsed as a command. E and F use the same
+/// ordered list, with the quick action first for existing clients.
+#[derive(Clone, Copy)]
+pub(super) enum ServiceAction {
+    Offer(Product),
+    Sell,
+    Share,
+    Next,
+    Previous,
+    Play,
+    Log,
+    Story,
+    Sleep,
+    Sit,
+}
+
+impl ServiceAction {
+    pub(super) fn label(self, player: &Player) -> String {
+        match self {
+            Self::Offer(item) if item.owned(player) => {
+                let verb = if matches!(item.action, ItemUse::Wear(_)) {
+                    "Equip"
+                } else {
+                    "Use"
+                };
+                format!("{verb} {} / owned", item.name)
+            }
+            Self::Offer(item) => format!("Buy {} / {}", item.name, item.price),
+            Self::Sell => format!("Sell all finds / {FIND_PRICE} each"),
+            Self::Share => "Share a meal".into(),
+            Self::Next => "Next district".into(),
+            Self::Previous => "Previous district".into(),
+            Self::Play => "Play pulse".into(),
+            Self::Log => "Read the log".into(),
+            Self::Story => "Read the story".into(),
+            Self::Sleep => "Sleep".into(),
+            Self::Sit => "Sit together".into(),
+        }
+    }
+}
+
 pub(super) fn labels(values: &[&str]) -> Vec<String> {
     values.iter().map(|v| v.to_string()).collect()
 }
@@ -25,31 +59,28 @@ pub(super) fn greeting(k: &str) -> &'static str {
         "library" => "The roof paths are hard to see from down here. Take an atlas.",
         "hotel" => "The last room overlooks the harbor. Stay for a little while.",
         "hidden" => "There is an old shift log tucked inside the control cabinet.",
-        _ => "Catch the moving line in the gold band with F. Five coins if you can!",
+        _ => "Catch the moving line in the gold band with F to earn coins!",
     }
 }
-pub(super) fn options(p: Pos) -> Vec<String> {
+pub(super) fn options(p: Pos) -> Vec<ServiceAction> {
+    use ServiceAction::*;
     if p.inside >= 7 {
-        return labels(&["Read the story", "Share a meal", "Sit together"]);
+        return vec![Story, Share, Sit];
     }
     let k = kind(p.d, p.door());
-    if let Some(&(_, item, price, _)) = STOCK.iter().find(|s| s.0 == k) {
-        return labels(&[
-            &format!("Buy {item} / {price}"),
-            "Sell finds",
-            "Share a meal",
-        ]);
+    if let Some([main, extra]) = stock(k) {
+        // Keep sell/share at their original indices for protocol v1.
+        return vec![Offer(main), Sell, Share, Offer(extra)];
     }
-    labels(match k {
-        "arcade" => &["Play pulse", "Sell finds"][..],
-        "station" => &["Next district", "Previous district", "Sell finds"],
-        "hidden" => &["Read the log", "Sell finds"],
-        "apartment" => &["Sit together", "Share a meal", "Sleep"],
-        "hotel" => &["Sleep", "Share a meal"],
-        _ => &["Sit together", "Share a meal"],
-    })
+    match k {
+        "arcade" => vec![Play, Sell],
+        "station" => vec![Next, Previous, Sell],
+        "hidden" => vec![Log, Sell],
+        "apartment" => vec![Sit, Share, Sleep],
+        "hotel" => vec![Sleep, Share],
+        _ => vec![Sit, Share],
+    }
 }
-
 impl World {
     pub(in crate::world) fn use_item(&mut self, id: Id, item: &str) {
         let c = self.person(id);
@@ -72,24 +103,24 @@ impl World {
             }
             return;
         }
-        let Some(&(_, _, _, action)) = STOCK.iter().find(|s| s.1 == item) else {
+        let Some(Product { action, .. }) = product(item) else {
             return self.notice(id, "Sell this at a counter.");
         };
-        if action == "wear" {
-            c.data["look"][if item == "Copper cap" { 8 } else { 9 }] = json!(5);
-        }
-        if matches!(action, "eat" | "drink") {
-            c.data["items"].as_array_mut().unwrap().remove(i);
-        }
-        c.dirty = true;
-        self.gesture(id, if action == "wear" { "wave" } else { action });
-        self.notice(
-            id,
-            format!(
-                "{item}{}",
-                if action == "wear" { " equipped!" } else { "!" }
-            ),
-        );
+        let message = match action {
+            ItemUse::Wear(slot) => {
+                c.data["look"][slot] = json!(5);
+                c.dirty = true;
+                format!("{item} equipped!")
+            }
+            ItemUse::Meal(_) => {
+                c.data["items"].as_array_mut().unwrap().remove(i);
+                c.dirty = true;
+                format!("{item}!")
+            }
+            ItemUse::Gesture(_) => format!("{item}!"),
+        };
+        self.gesture(id, action.gesture());
+        self.notice(id, message);
     }
     pub(super) fn share(&mut self, id: Id) {
         let peers = self.nearby(id, 112.);
@@ -99,66 +130,47 @@ impl World {
             .unwrap()
             .iter()
             .filter_map(Value::as_str)
-            .find(|i| matches!(*i, "Miso bowl" | "Mint tea" | "Star apple"))
-            .map(String::from);
+            .filter_map(product)
+            .find(|offer| matches!(offer.action, ItemUse::Meal(_)));
         let Some(meal) = meal.filter(|_| !peers.is_empty()) else {
             return self.notice(id, "Bring food and a friend nearby.");
         };
         let name = c.data["name"].as_str().unwrap().to_string();
-        self.use_item(id, &meal);
+        self.use_item(id, meal.name);
         for peer in peers {
-            self.gesture(peer, if meal == "Mint tea" { "drink" } else { "eat" });
-            self.notice(peer, format!("{name} shared {meal}!"));
+            self.gesture(peer, meal.action.gesture());
+            self.notice(peer, format!("{name} shared {}!", meal.name));
         }
-        self.notice(id, format!("Shared {meal}!"));
+        self.notice(id, format!("Shared {}!", meal.name));
     }
-    pub(super) fn counter(&mut self, id: Id, label: &str) {
+    pub(super) fn counter(&mut self, id: Id, choice: ServiceAction) {
+        use ServiceAction::*;
         let p = self.players[&id].pos();
-        match label {
-            "Sell finds" => {
-                let c = self.person(id);
-                let items = c.data["items"].as_array_mut().unwrap();
-                let before = items.len();
-                items.retain(|i| !TREASURES.contains(&i.as_str().unwrap_or("")));
-                let total = (before - items.len()) as i64 * 5;
-                if total == 0 {
-                    return self.notice(id, "Find glints in the street first.");
+        match choice {
+            Sell => match self.person(id).sell_finds() {
+                Ok(total) => self.notice(id, format!("Sold finds! +{total} coins")),
+                Err(message) => return self.notice(id, message),
+            },
+            Share => return self.share(id),
+            Next => return self.board(id, (p.d + 1) % 8),
+            Previous => return self.board(id, (p.d + 7) % 8),
+            Play => return self.play(id),
+            Log => return self.notice(id, "Core log: the harbor runs on tides."),
+            Story => return self.inspect(id, p),
+            Sleep => return self.gesture(id, "sleep"),
+            Sit => return self.gesture(id, "sit"),
+            Offer(item) => {
+                let player = self.person(id);
+                if item.owned(player) {
+                    return self.use_item(id, item.name);
                 }
-                c.give(total);
-                self.notice(id, format!("Sold finds for {total}"));
-            }
-            "Share a meal" => return self.share(id),
-            "Next district" => return self.board(id, (p.d + 1) % 8),
-            "Previous district" => return self.board(id, (p.d + 7) % 8),
-            "Play pulse" => return self.play(id),
-            "Read the log" => return self.notice(id, "Core log: the harbor runs on tides."),
-            "Read the story" => return self.inspect(id, p),
-            "Sleep" => return self.gesture(id, "sleep"),
-            "Sit together" => return self.gesture(id, "sit"),
-            _ => {
-                let Some(&(_, item, cost, action)) =
-                    STOCK.iter().find(|s| s.0 == kind(p.d, p.door()))
-                else {
-                    return;
-                };
-                let c = self.person(id);
-                if action == "wear" && c.has("unlocked", item) {
-                    return self.use_item(id, item);
+                if let Err(message) = player.buy(item) {
+                    return self.notice(id, message);
                 }
-                let coins = whole(&c.data["coins"]).unwrap_or(0);
-                if coins < cost {
-                    return self.notice(id, format!("Need {} more coins.", cost - coins));
+                if matches!(item.action, ItemUse::Wear(_)) {
+                    return self.use_item(id, item.name);
                 }
-                if c.data["items"].as_array().unwrap().len() >= 24 {
-                    return self.notice(id, "Bag full. Sell your finds.");
-                }
-                c.data["items"].as_array_mut().unwrap().push(json!(item));
-                c.give(-cost);
-                if action == "wear" {
-                    c.data["unlocked"].as_array_mut().unwrap().push(json!(item));
-                    return self.use_item(id, item);
-                }
-                self.notice(id, format!("{item} added!"));
+                self.notice(id, format!("{} added! -{} coins", item.name, item.price));
             }
         }
         self.gesture(id, "interact");
@@ -179,10 +191,10 @@ impl World {
         }
         let score = ((1. - error) * 100.).round() as i64;
         c.data["best"] = json!(whole(&c.data["best"]).unwrap_or(0).max(score));
-        c.give(5);
+        let payout = c.earn(Reward::ARCADE);
         let name = c.data["name"].as_str().unwrap().to_string();
         self.gesture(id, "dance");
-        self.notice(id, format!("Pulse {score}! +5 coins"));
+        self.notice(id, format!("Pulse {score}! +{payout} coins"));
         for peer in self.nearby(id, 480.) {
             self.notice(peer, format!("{name} scored {score}!"));
         }

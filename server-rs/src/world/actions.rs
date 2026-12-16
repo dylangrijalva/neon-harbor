@@ -3,6 +3,7 @@
 use super::*;
 mod relay;
 mod services;
+use economy::{BAG_CAPACITY, Reward};
 use services::*;
 
 pub(super) const TREASURES: [&str; 8] = [
@@ -193,7 +194,7 @@ impl World {
                     if c.game.is_some() {
                         "Stop pulse".into()
                     } else {
-                        options(p)[0].clone()
+                        options(p)[0].label(c)
                     }
                 }
                 Talk(s) => format!(
@@ -225,7 +226,12 @@ impl World {
                 self.doors[p.d][i] = self.tick + 45;
                 self.person(id).relocate(i as i64, 240, 202);
                 if kind(p.d, i) == "hidden" {
-                    self.discover(id, &format!("{} relay", district(p.d)), "Secret relay!", 8);
+                    self.discover(
+                        id,
+                        &format!("{} relay", district(p.d)),
+                        "Secret relay!",
+                        Reward::SECRET,
+                    );
                 }
             }
             Exit => {
@@ -252,9 +258,13 @@ impl World {
                 } else {
                     greeting(kind(p.d, p.door()))
                 };
-                self.dialog(id, n, text, options(p));
+                let choices = options(p)
+                    .into_iter()
+                    .map(|option| option.label(&self.players[&id]))
+                    .collect();
+                self.dialog(id, n, text, choices);
             }
-            Service => self.counter(id, &options(p)[0]),
+            Service => self.counter(id, options(p)[0]),
             Talk(s) => {
                 let n = npcs.iter().find(|n| n["id"] == s).unwrap();
                 if p.inside == 6 {
@@ -270,7 +280,7 @@ impl World {
                             id,
                             &format!("{} storm song", district(p.d)),
                             "Reed plays the lost station theme.",
-                            9,
+                            Reward::SONG,
                         );
                     } else {
                         self.notice(id, "Reed moves inside the station in a downpour.");
@@ -303,7 +313,7 @@ impl World {
             }
             Plaque => {
                 let (_, title, text) = PLAQUES[p.d];
-                self.discover(id, title, text, 8);
+                self.discover(id, title, text, Reward::PLAQUE);
             }
             Bench(x) => {
                 let free = [x - 10, x + 10].into_iter().find(|&seat| {
@@ -322,16 +332,16 @@ impl World {
                 }
             }
             Pickup(i) => {
-                if self.players[&id].data["items"].as_array().unwrap().len() >= 24 {
+                if self.players[&id].data["items"].as_array().unwrap().len() >= BAG_CAPACITY {
                     return self.notice(id, "Bag full. Sell your finds.");
                 }
                 self.cooldown[p.d][i] = self.tick + 40 * HZ;
                 let item = TREASURES[p.d];
                 let c = self.person(id);
                 c.data["items"].as_array_mut().unwrap().push(json!(item));
-                c.give(2);
+                let payout = c.earn(Reward::FIND);
                 self.gesture(id, "pickup");
-                self.notice(id, format!("{item} found! +2"));
+                self.notice(id, format!("{item} found! +{payout}"));
             }
             Delivery(s) => self.deliver(id, s),
             Relay => self.pulse(id),
@@ -374,7 +384,9 @@ impl World {
         }
         if p.indoor() {
             if inside_counter(p) {
-                self.counter(id, &dialog.choices[choice]);
+                if let Some(&service) = options(p).get(choice) {
+                    self.counter(id, service);
+                }
             } else {
                 self.notice(id, "Move closer to the counter.");
             }
@@ -434,29 +446,28 @@ impl World {
                 .iter()
                 .any(|other| dancing(&self.players[other].emote));
             self.person(id).next_dance = self.tick + 20 * HZ;
-            self.person(id).give(if duet { 5 } else { 3 });
-            self.notice(
-                id,
-                if duet {
-                    "Festival duet! +5"
-                } else {
-                    "Lantern dance! +3"
-                },
-            );
+            let reward = if duet { Reward::DUET } else { Reward::DANCE };
+            let payout = self.person(id).earn(reward);
+            let event = if duet {
+                "Festival duet"
+            } else {
+                "Lantern dance"
+            };
+            self.notice(id, format!("{event}! +{payout}"));
         }
     }
-    fn discover(&mut self, id: Id, key: &str, text: &str, reward: i64) {
+    fn discover(&mut self, id: Id, key: &str, text: &str, reward: Reward) {
         let c = self.person(id);
         if c.has("secrets", key) {
             return self.notice(id, text);
         }
         c.data["secrets"].as_array_mut().unwrap().push(json!(key));
-        c.give(reward);
-        self.notice(id, format!("{text} +{reward}"));
+        let payout = c.earn(reward);
+        self.notice(id, format!("{text} +{payout}"));
     }
     fn inspect(&mut self, id: Id, p: Pos) {
         let (name, text) = site(p);
-        self.discover(id, name, text, 4);
+        self.discover(id, name, text, Reward::STORY);
     }
     fn deliver(&mut self, id: Id, npc: Id) {
         let data = &self.players[&id].data;
@@ -490,16 +501,18 @@ impl World {
             }
             c.data["delivery"] = Value::Null;
             c.data["completed"] = json!(whole(&c.data["completed"]).unwrap_or(0) + 1);
-            c.give(if teamed { 18 } else { 12 });
+            let payout = c.earn(if teamed {
+                Reward::TEAM_DELIVERY
+            } else {
+                Reward::DELIVERY
+            });
             self.gesture(who, "wave");
-            self.notice(
-                who,
-                if teamed {
-                    "Team delivery! +18 each"
-                } else {
-                    "Delivered! +12"
-                },
-            );
+            let message = if teamed {
+                format!("Team delivery! +{payout} each")
+            } else {
+                format!("Delivered! +{payout}")
+            };
+            self.notice(who, message);
         }
     }
 }

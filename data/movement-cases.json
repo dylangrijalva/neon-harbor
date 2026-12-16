@@ -1,0 +1,14 @@
+[
+  {"name":"bench back", "inside":-1, "from":[720,254], "direction":[0,1], "sprint":true, "to":[720,254]},
+  {"name":"slide past bench", "inside":-1, "from":[720,254], "direction":[1,1], "sprint":true, "to":[722.828427125,254]},
+  {"name":"leave seat", "inside":-1, "from":[710,269], "direction":[0,1], "sprint":false, "to":[710,271]},
+  {"name":"crossing signal", "inside":-1, "from":[291,259], "direction":[-1,0], "sprint":true, "to":[291,259]},
+  {"name":"open crossing", "inside":-1, "from":[480,254], "direction":[0,1], "sprint":true, "to":[480,258]},
+  {"name":"front door", "inside":-1, "from":[360,177], "direction":[0,-1], "sprint":false, "to":[360,176]},
+  {"name":"stair riser", "inside":1, "from":[392,148], "direction":[0,-1], "sprint":true, "to":[392,148]},
+  {"name":"upstairs display", "inside":12, "from":[96,148], "direction":[0,-1], "sprint":false, "to":[96,148]},
+  {"name":"terrace relay", "inside":6, "from":[240,193], "direction":[0,1], "sprint":true, "to":[240,193]},
+  {"name":"terrace rail", "inside":6, "from":[78,150], "direction":[0,-1], "sprint":true, "to":[78,150]},
+  {"name":"terrace stairs", "inside":6, "from":[240,150], "direction":[0,-1], "sprint":true, "to":[240,146]},
+  {"name":"analog movement", "inside":-1, "from":[710,210], "direction":[0.25,0], "sprint":false, "to":[712,210]}
+]

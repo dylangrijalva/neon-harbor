@@ -8,6 +8,9 @@ services:
     environment:
       ALLOWED_ORIGIN: https://${HARBOR_DOMAIN:?A DNS hostname is required}
       CHAT_BLOCKED_WORDS: ${CHAT_BLOCKED_WORDS:-}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:-}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:-}
+      DISCORD_REDIRECT_URI: ${DISCORD_REDIRECT_URI:-}
   proxy:
     image: caddy:2-alpine
     restart: unless-stopped

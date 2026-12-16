@@ -36,7 +36,7 @@ function splitStatements(source) {
 }
 
 const write = process.argv.includes('--write');
-const files = globSync('{objects,scripts}/*/*.gml').filter((f) => !f.startsWith('scripts/nh_data/'));
+const files = globSync('{objects,scripts}/*/*.gml').filter((f) => !f.startsWith('scripts/scr_city_data/'));
 for (const file of files) {
   try {
     const original = readFileSync(file, 'utf8');

@@ -1,0 +1,31 @@
+{
+  "street": {
+    "tileWidth": 16, "tileHeight": 16, "columns": 90, "rows": 20,
+    "bounds": [10, 1430, 176, 286],
+    "solids": [
+      {"name":"west bench",   "col":13, "row":16, "span":4, "depth":12},
+      {"name":"west signal",  "col":17, "row":16, "span":1, "depth":10},
+      {"name":"middle bench", "col":43, "row":16, "span":4, "depth":12},
+      {"name":"middle signal","col":47, "row":16, "span":1, "depth":10},
+      {"name":"east bench",   "col":73, "row":16, "span":4, "depth":12},
+      {"name":"east signal",  "col":77, "row":16, "span":1, "depth":10}
+    ]
+  },
+  "indoor": {
+    "tileWidth": 16, "tileHeight": 15, "columns": 30, "rows": 18,
+    "bounds": [50, 430, 138, 238],
+    "solids": [
+      {"name":"display stand", "col":5, "row":9, "span":2, "depth":12},
+      {"name":"stair riser", "col":23, "row":9, "span":3, "depth":12}
+    ]
+  },
+  "terrace": {
+    "tileWidth": 16, "tileHeight": 15, "columns": 30, "rows": 18,
+    "bounds": [30, 450, 130, 243],
+    "solids": [
+      {"name":"west parapet", "col":0, "row":8, "span":12, "depth":30},
+      {"name":"east parapet", "col":18, "row":8, "span":12, "depth":30},
+      {"name":"relay base", "col":14, "row":13, "span":2, "depth":12}
+    ]
+  }
+}

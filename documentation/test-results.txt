@@ -1,155 +1,120 @@
 NEON HARBOR    2026-12-16    macOS arm64
+Selected verification results. Account details and host addresses omitted.
 
-Selected lines from local test runs. File paths and session identifiers omitted.
+Final VM SHA-256
+5ed236cbb434235f463bbbdb3eabee722a9bd136a8475e0767d2e66bd0baf3ff
 
-7586723f175ae4cdf3937b90b0b61e33e45a7ee42823007a6acc6ba2a2397cf2  dist/NeonHarbor-Mac-Development.zip
-04608f9609c374b4c37e6e98ecc72c33696b58fe1578331de954e116197d5182  dist/NeonHarbor.vm.zip
-
-Core Resources : Info - +++ GMSC serialisation:  SUCCESSFUL LOAD AND LINK TIME: 283.854ms
-Stats : GMA : sp=25,au=57,bk=0,pt=0,sc=322,sh=2,fo=0,tl=0,ob=1,ro=1,da=1,ex=0,ma=6,fm=0xD04012BD5C866EB5
-Igor complete.
-
-Checked 30 handwritten GML files
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-✔ case-insensitive wishlist, independent browser ownership, private status, restart and deletion (74.911542ms)
-✔ validation, request limits, origin checks, and secure cookie behind an HTTPS proxy (10.860166ms)
-✔ write throttling leaves status available (13.349ms)
-✔ only static public files are available, including fonts, imagery and audio (13.268916ms)
-✔ trailer streaming accepts bounded, open and suffix ranges and rejects invalid ranges (11.449167ms)
-✔ native grid and frame copies match the registered GameMaker layers (466.507958ms)
-✔ every master color round-trips through the native lookup table (4.845084ms)
-✔ handwritten GML uses approved swatches and nearest sampling (4.830917ms)
-✔ old fractional zoom profiles migrate onto the integer grid (1.558167ms)
-✔ centered integer presentation and cursor inversion agree after a resize (1.003417ms)
-✔ small clients request the minimum native size and never downsample (1.664208ms)
-✔ rail arrival waits for scenery, eases down and hands back to follow (8.400875ms)
-✔ scripted camera holds and returns to the live target (1.404125ms)
-✔ directional anticipation, reversal and release agree at 30, 60 and 120 Hz (5.623958ms)
-✔ street corners, block joins and network corrections keep the hero and label together (29.278834ms)
-✔ diagonal sprints interrupt arrivals and clear both lead axes at rest (4.246ms)
-✔ interiors and terraces cancel reveals and keep fractional movement aligned (2.801583ms)
-✔ Harbor Chat requires consent, routes only to the pair and never leaks into bubbles or saves (679.262542ms)
-✔ Harbor Chat validates targets, permits declining, blocks messages and respects saved mutes (698.694708ms)
-✔ Harbor Chat shares moderation and chat rate limits, rejects forged peers and withdrawn requests (178.089541ms)
-✔ Harbor Chat keeps same-name travelers distinct, handles offline acceptance and throttles repeated requests (384.765333ms)
-✔ GameMaker binary JSON, text frames, movement, chat, emotes, private rooms and presence (373.418833ms)
-✔ SQLite restart, private code, saved look/items/position, takeover and stale input rejection (148.155167ms)
-✔ invalid room, moderation, chat limit and malformed frame containment (37.72275ms)
-✔ two sockets meet via opposite junctions and keep a restored relay across a SQLite restart (3278.7955ms)
-✔ protocol v1 rejects incompatible, missing, malformed and oversized packets (150.633709ms)
-✔ Unicode channels, timestamp, range, late joins, mute, mutual block, partner high-five and voice gates (2021.0475ms)
-✔ Rust loads an original SQLite profile, private room and grid without a conversion step (42.875958ms)
-ℹ tests 28
-ℹ pass 28
+npm test
+test world::collision::tests::all_columns_can_escape_and_saved_positions_are_repaired ... ok
+test world::collision::tests::movement_matches_the_clients_prediction_cases ... ok
+test discord::tests::callback_accepts_only_supported_secure_or_loopback_urls ... ok
+test discord::tests::closed_or_timed_out_sockets_release_challenge_slots ... ok
+test world::tests::wallet_legacy_saves_and_receipt_retention ... ok
+test world::tests::wallet_finds_second_offer_and_receipts_are_private_and_replay_safe ... ok
+test world::tests::wallet_refuses_overdraft_full_bags_and_duplicate_durables ... ok
+test world::tests::wallet_all_shops_offer_priced_products_with_working_item_effects ... ok
+test discord::tests::disabled_host_invalid_state_denial_and_token_failure ... ok
+test discord::tests::discord_websocket_to_browser_to_saved_traveler ... ok
+test discord::tests::signout_only_revokes_the_current_discord_token ... ok
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+✔ case-insensitive wishlist, independent browser ownership, private status, restart and deletion (74.087584ms)
+✔ validation, request limits, origin checks, and secure cookie behind an HTTPS proxy (10.400125ms)
+✔ write throttling leaves status available (19.363792ms)
+✔ only static public files are available, including fonts, imagery and audio (26.934167ms)
+✔ trailer streaming accepts bounded, open and suffix ranges and rejects invalid ranges (12.259875ms)
+✔ native grid and frame copies match the registered GameMaker layers (1386.780208ms)
+✔ every master color round-trips through the native lookup table (4.671125ms)
+✔ handwritten GML uses approved swatches and nearest sampling (2.424041ms)
+✔ the Mac station sign and railcar icon use the same master swatches (0.153625ms)
+✔ each address has a unique street, ground floor and upper room on the native grid (390.555458ms)
+✔ the runtime references every registered sheet and no retired sprite (4.22875ms)
+✔ all visible sheets have replaced the original masters, except the color cube (7.083833ms)
+✔ old fractional zoom profiles migrate onto the integer grid (1.096667ms)
+✔ nameplates clear the tallest frame of a gesture at both zoom levels (1.388167ms)
+✔ phone light follows the visible hand, including NPC use and mirrored views (1.774417ms)
+✔ missing or malformed NPC motion falls back to the shared actor rig and a single light (0.816166ms)
+✔ centered integer presentation and cursor inversion agree after a resize (0.974667ms)
+✔ small clients request the minimum native size and never downsample (0.648417ms)
+✔ rail arrival waits for scenery, eases down and hands back to follow (4.968084ms)
+✔ scripted camera holds and returns to the live target (0.676125ms)
+✔ directional anticipation, reversal and release agree at 30, 60 and 120 Hz (10.164625ms)
+✔ street corners, block joins and network corrections keep the hero and label together (59.403041ms)
+✔ diagonal sprints interrupt arrivals and clear both lead axes at rest (5.621792ms)
+✔ interiors and terraces cancel reveals and keep fractional movement aligned (4.337834ms)
+✔ packed labels and speech bubbles reserve space without changing actor depth order (1.362375ms)
+✔ all 112 areas stream one tileset and place every tile, including mirrored lofts (18.678292ms)
+✔ predicted foot collisions match shared sprint, slide and threshold fixtures (1.738084ms)
+✔ vertical framing eases from the eaves to the foreground without a floor jump (0.351458ms)
+✔ snow follows server blends and stays outside the covered areas (0.628625ms)
+✔ snow stays on whole pixels and ledges stay fixed during camera motion (1.162667ms)
+✔ the lobby derives a minimal Discord authorization URL from a trusted transport (2.850042ms)
+✔ malformed, unsolicited or out-of-order replies never open a URL or authorize a traveler (4.739333ms)
+✔ PIN entry keeps leading zeros, waits for eight digits and submits only once (0.713209ms)
+✔ invalid session, saved name and sprite indices are rejected before any save (6.489625ms)
+✔ cancel, timeout, denial and a late success leave the guest untouched (7.217958ms)
+✔ Discord profiles never overwrite the guest INI, even after a welcome or settings change (0.483084ms)
+✔ a first-time account retains the chosen look and rejects expired or mismatched sessions (1.850833ms)
+✔ sign-out revokes only the current token and always returns to the guest (2.452167ms)
+✔ resource IDs, source paths, IDE names and room references agree (39.143ms)
+✔ the generated collision layouts and page assignments match the editable data (3.724333ms)
+✔ Harbor Chat requires consent, routes only to the pair and never leaks into bubbles or saves (732.818667ms)
+✔ Harbor Chat validates targets, permits declining, blocks messages and respects saved mutes (699.5845ms)
+✔ Harbor Chat shares moderation and chat rate limits, rejects forged peers and withdrawn requests (181.077166ms)
+✔ Harbor Chat keeps same-name travelers distinct, handles offline acceptance and throttles repeated requests (387.388917ms)
+✔ GameMaker binary JSON, text frames, movement, chat, emotes, private rooms and presence (455.842625ms)
+✔ SQLite restart, private code, saved look/items/position, takeover and stale input rejection (146.20825ms)
+✔ invalid room, moderation, chat limit and malformed frame containment (39.447583ms)
+✔ two sockets meet via opposite junctions and keep a restored relay across a SQLite restart (3281.952583ms)
+✔ protocol v1 rejects incompatible, missing, malformed and oversized packets (243.609666ms)
+✔ Unicode channels, timestamp, range, late joins, mute, mutual block, partner high-five and voice gates (2021.081417ms)
+✔ Rust loads an original SQLite profile, private room and grid without a conversion step (41.980416ms)
+✔ wallet purchases are private and survive a SQLite restart (248.730458ms)
+✔ coin HUD shows confirmed changes once and expires without restarting on fresh snapshots (0.963125ms)
+✔ wallet refreshes only on changes while open and drops receipts when closed (0.783833ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
 ℹ fail 0
-✔ desktop and mobile marketing flows (3566.344917ms)
-ℹ tests 1
-ℹ pass 1
-ℹ fail 0
-Clean checkout OK
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4007.972958
 
-Checked 4653 native surfaces. Open .build/our-gallery/index.html for artwork inspection.
-All frames are 480 × 270 and use only master swatches.
-
-MIXER_SHUFFLE_PASS
-MIXER_EXPOSURE street=0.19 ground=0.03 upstairs=0.06
-MIXER_PASS — native music, crossfades, floor-specific rain, thunder, shop bell and UI
-
-WSS login succeeded with certificate verification.
-
-GameMaker and Rust negotiated v1.
-
+Native multiplayer, load, impairment and display tests
 {
   "clients": 16,
   "seconds": 8,
-  "inputsPerClient": 240,
-  "minSnapshotHz": 15.12,
-  "totalKiBPerSecond": 1774,
-  "p95LocalPingMs": 2.58,
-  "p99LoopDelayMs": 6.14,
+  "inputsPerClient": 239,
+  "minSnapshotHz": 15,
+  "totalKiBPerSecond": 1763,
+  "p95LocalPingMs": 5.91,
+  "p99LoopDelayMs": 6.86,
   "rejectedSeventeenth": true
 }
-
-Mac launcher host, join, shared objective and shutdown passed
-Extracted native app passed
-
-tests/friends.sh
-PARTNER 468
-SPLIT 3 1 2
-UPSTAIRS 10 2
-REUNITED 1
-MARKET 2
-HARBOR 2
-PARTNER 468
-SPLIT 2 1 2
-UPSTAIRS 10 2
-REUNITED 2
-MARKET 2
-HARBOR 2
-
-tests/mac.sh
-RESULT phase=9 fps=57.89 audio=1 shader=1
-RESULT phase=9 fps=59.57 audio=1 shader=1
-
-tests/doors.sh
-VISIT ramen 6 3
-VISIT shop 6 4
-VISIT laundry 6 5
-VISIT station 2 1
-VISIT apartment 2 0
-VISIT arcade 2 2
-VISIT cafe 2 3
-VISIT hotel 3 4
-VISIT hidden 3 5
-VISIT workshop 1 2
-VISIT greenhouse 5 2
-VISIT library 5 0
-DOORS DONE
-
-tests/tour.sh
-PLACE 6 -1 720 218
-PLACE 0 -1 1080 211
-PLACE 1 -1 840 211
-PLACE 2 -1 360 211
-PLACE 3 -1 840 211
-PLACE 4 -1 600 211
-PLACE 5 -1 1080 211
-PLACE 6 -1 600 211
-PLACE 7 -1 600 211
-TOUR DONE
-
-tests/weather.sh
-SKY storm 1 2 28
-SKY fog 4 2 60
-SKY overcast 7 2 60
-SKY drizzle 10 2 60
-SKY clear 13 2 60
-SKY wind 16 2 60
-SKY rain 19 2 60
-SKY heavy 21 2 60
-SKY fog 5 1 60
-SKY overcast 7 1 60
-SKY drizzle 10 0 60
-SKY clear 13 0 60
-SKY DONE
-
-tests/relay.sh
-DUET 27 1
-BACK IN STREET
-DUET 27 1
-BACK IN STREET
-
-tests/shuffle.sh
-SHUFFLE DUET skew_ticks=1
-SHUFFLE PHRASE seconds=4.052 frames=64
-SHUFFLE SOLO local
-SHUFFLE PASS ShuffleA cancel=1
-SHUFFLE DUET skew_ticks=1
-SHUFFLE PHRASE seconds=4.049 frames=0
-SHUFFLE SOLO remote
-SHUFFLE PASS ShuffleB cancel=1
-
-tests/contacts.sh
+{
+  "connections": 3,
+  "input": 170,
+  "state": 159,
+  "lostInput": 16,
+  "lostState": 15,
+  "upBytes": 9275,
+  "downBytes": 492426,
+  "elapsedSeconds": 5.57,
+  "delayPerDirectionMs": 65,
+  "discardEvery": 10,
+  "peers": 2,
+  "pings": 34,
+  "medianRttMs": 133.31,
+  "p95RttMs": 135.64,
+  "maxStateGapTicks": 4,
+  "acceptedInputsPerPeer": 77,
+  "terminalAck": 85,
+  "restored": 1,
+  "coinsAfterResume": 27
+}
+GameMaker and Rust negotiated v1.
+RESULT phase=9 fps=58.42 audio=1 shader=1
+RESULT phase=9 fps=60.06 audio=1 shader=1
 PHONE CHOOSE new
 PHONE FRIEND unread=0
 PHONE PRIVATE 4
@@ -158,27 +123,98 @@ PHONE CHOOSE incoming
 PHONE FRIEND unread=1
 PHONE PRIVATE 4
 PHONE DONE
-
-tests/impaired-mac.sh
-{"connections":3,"input":1003,"state":506,"lostInput":100,"lostState":49,"upBytes":53202,"downBytes":1754810}
-RESULT phase=9 fps=58.00 audio=1 shader=1
+SHUFFLE DUET skew_ticks=1
+SHUFFLE PHRASE seconds=4.048 frames=64
+SHUFFLE SOLO local
+SHUFFLE PASS ShuffleA cancel=1
+SHUFFLE DUET skew_ticks=1
+SHUFFLE PHRASE seconds=4.051 frames=0
+SHUFFLE SOLO remote
+SHUFFLE PASS ShuffleB cancel=1
+ARRIVAL 128 1
+PARTNER 468
+SPLIT 3 1 2
+UPSTAIRS 10 2
+REUNITED 1
+MARKET 2
+HARBOR 2
+ARRIVAL 178 2
+PARTNER 468
+SPLIT 2 1 2
+UPSTAIRS 10 2
+REUNITED 2
+MARKET 2
+HARBOR 2
+DUET 27 1
+BACK IN STREET
+DUET 27 1
+BACK IN STREET
+VISIT ramen 6 3
+COUNTER ramen
+VISIT shop 6 4
+COUNTER shop
+VISIT laundry 6 5
+COUNTER laundry
+VISIT station 2 1
+COUNTER station
+VISIT apartment 2 0
+COUNTER apartment
+VISIT arcade 2 2
+COUNTER arcade
+VISIT cafe 2 3
+COUNTER cafe
+VISIT hotel 3 4
+COUNTER hotel
+VISIT hidden 3 5
+COUNTER hidden
+VISIT workshop 1 2
+COUNTER workshop
+VISIT greenhouse 5 2
+COUNTER greenhouse
+VISIT library 5 0
+COUNTER library
+DOORS DONE
+TOUR DONE
+SKY storm 1 2 32
+SKY fog 4 2 60
+SKY overcast 7 2 60
+SKY drizzle 10 2 60
+SKY clear 13 2 60
+SKY wind 16 2 60
+SKY snow 19 2 60
+SKY rain 22 2 60
+SKY heavy 0 2 60
+SKY fog 9 1 60
+SKY overcast 10 1 60
+SKY drizzle 14 0 60
+SKY clear 16 0 60
+SKY DONE
+RESULT phase=9 fps=57.95 audio=1 shader=1
 RESULT phase=9 fps=60.06 audio=1 shader=1
-
-tests/profile.sh
-PROFILE street 10.00s fps=60.00 rxKiBps=114.32 txKiBps=1.69 window=960x540 players=16 npcs=15 weather=rain minutes=1142
-PROFILE interior 10.00s fps=60.01 rxKiBps=32.90 txKiBps=1.70 window=960x540 players=1 npcs=1 weather=rain minutes=1174
+PROFILE street 10.00s fps=60.01 rxKiBps=114.57 txKiBps=1.69 window=960x540 players=16 npcs=15 weather=rain minutes=1142
+PROFILE interior 10.00s fps=59.99 rxKiBps=33.09 txKiBps=1.70 window=960x540 players=1 npcs=1 weather=rain minutes=1174
 SCALE resized 1240x768 fullscreen=0 surface=480x270 smooth=0 scale=2 origin=140,114
 SCALE fullscreen 1240x768 fullscreen=1 surface=480x270 smooth=0 scale=2 origin=140,114
 SCALE restored 1240x768 fullscreen=0 surface=480x270 smooth=0 scale=2 origin=140,114
-interior samples=38 peakGameRSS=197.58MiB peakServerRSS=8.41MiB
-street samples=38 peakGameRSS=214.39MiB peakServerRSS=8.31MiB
-
+interior samples=38 peakGameRSS=197.17MiB peakServerRSS=9.06MiB
+street samples=38 peakGameRSS=200.11MiB peakServerRSS=8.97MiB
 resized 2 x 960 540 exact RGB blocks
 fullscreen 2 x 960 540 exact RGB blocks
+Mac and Rust verification passed
 
-Additional build with a 1440 × 810 benchmark resize target
-SCALE resized 1440x810 fullscreen=0 surface=480x270 smooth=0 scale=3 origin=0,0
-SCALE fullscreen 1512x949 fullscreen=1 surface=480x270 smooth=0 scale=3 origin=36,69
-SCALE restored 1440x810 fullscreen=0 surface=480x270 smooth=0 scale=3 origin=0,0
-resized 3 x 1440 810 exact RGB blocks
-fullscreen 3 x 1440 810 exact RGB blocks
+Native gallery, lighting and offline review
+Checked 39 handwritten GML files
+Checked 5222 native surfaces
+All frames are 480 × 270 and use only master swatches.
+All 256 swatches occur in the twelve reference samples.
+3456 exterior combinations, 756 outdoor noon/night pairs.
+288 indoor noon/night pairs across 96 floors and three quality levels.
+Verified all 5222 frame hashes and dimensions.
+366 native captures embedded
+1440 965 366 native frames decoded, no overflow
+390 844 366 native frames decoded, no overflow
+
+Transport and extracted app
+WSS login succeeded with certificate verification.
+Mac launcher host, join, shared objective and shutdown passed
+Extracted native app passed

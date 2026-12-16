@@ -17,6 +17,10 @@ The default endpoints are `ws://127.0.0.1:8787/ws` for gameplay and `http://127.
 
 The service maintains one authoritative simulation per process. Keep one instance with its own persistent storage. A private room code grants access to that room. It does not authenticate an individual. A profile token resumes a character and replaces that character's previous connection. Do not share or log tokens. The server stores a SHA-256 digest instead of the token itself. The profile survives server restarts. Chat, weather, room occupancy and active arcade attempts are ephemeral.
 
+## Optional Discord sign-in
+
+The game supports guest play with no credentials configured. Follow the [Discord setup guide](../documentation/DISCORD.md) to let players recover a separate character on this host with a verified Discord account. Keep the application secret on the Rust host. Send `/auth/discord/callback` to the same instance as WebSocket traffic and exclude query strings from access logs. Use loopback for local development or HTTPS and WSS on port 443 for a public host.
+
 ## Remote host with TLS
 
 Use a host with Docker and the Compose plugin, a DNS hostname pointing to that host and inbound TCP ports 80 and 443. Run these commands from the project root, replacing the example hostname.
@@ -27,7 +31,7 @@ docker compose -p neon-harbor -f server/compose.yml up -d --build --wait
 curl --fail "https://$HARBOR_DOMAIN/health"
 ```
 
-The proxy terminates TLS and routes WebSocket upgrades to the game process. See [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https) and [reverse proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy). Wait for the certificate to issue before connecting. Use the host name with a WSS-capable client on port 443. The endpoint accepts both / and /ws. In the Mac launcher choose **Join a friend** and enter `play.example.org:443` with your real DNS name. The client selects WSS on port 443. No special URL handler is required. On a home network, forward inbound TCP 80 and 443 to the proxy and point DNS to a reachable public IP. If your ISP uses carrier-grade NAT, use a reachable VPS or a mutually trusted private network. Keep port 8787 behind the proxy. One server owns the SQLite file at a time. Do not expose that file or your player tokens. This is a small friends-and-family server without public account verification, staff moderation tools or a service availability guarantee.
+The proxy terminates TLS and routes WebSocket upgrades to the game process. See [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https) and [reverse proxy documentation](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy). Wait for the certificate to issue before connecting. Use the host name with a WSS-capable client on port 443. The endpoint accepts both / and /ws. In the Mac launcher choose **Join a friend** and enter `play.example.org:443` with your real DNS name. The client selects WSS on port 443. No special URL handler is required. On a home network, forward inbound TCP 80 and 443 to the proxy and point DNS to a reachable public IP. If your ISP uses carrier-grade NAT, use a reachable VPS or a mutually trusted private network. Keep port 8787 behind the proxy. One server owns the SQLite file at a time. Do not expose that file or your player tokens. This friends-and-family server still accepts guests when Discord is enabled. Room codes control access to individual rooms. The service includes no staff moderation tools or uptime guarantee.
 
 Keep the named volumes. The profiles volume stores game data and the TLS volume holds certificates. To take a consistent backup, stop the game process, copy the entire /saves directory to an unused destination and restart the service.
 

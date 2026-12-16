@@ -313,7 +313,7 @@ fn calendar_blends_schedules_musician_and_festival() {
     assert_eq!(coins(&w, 1), 27);
     w.set_rate(1);
     for (i, &weather) in WEATHER.iter().enumerate() {
-        w.tick = i as u64 * 90 * HZ;
+        w.tick = i as u64 * WEATHER_DURATION_SECONDS as u64 * HZ;
         assert_eq!(w.weather(), weather);
     }
     for (minute, role) in [
@@ -329,13 +329,35 @@ fn calendar_blends_schedules_musician_and_festival() {
 }
 
 #[test]
+fn snow_crossfades_for_every_player_and_wraps_to_rain() {
+    let mut w = world();
+    let period = WEATHER_DURATION_SECONDS as u64 * HZ;
+    let halfway = WEATHER_BLEND_SECONDS as u64 * HZ / 2;
+    let snow = WEATHER.iter().position(|&sky| sky == "snow").unwrap() as u64 * period;
+    for (tick, current, next, blend) in [
+        (snow - halfway, "wind", "snow", 0.5),
+        (snow, "snow", "rain", 0.0),
+        (snow + period - halfway, "snow", "rain", 0.5),
+        (snow + period, "rain", "heavy", 0.0),
+    ] {
+        w.tick = tick;
+        for id in [1, 2] {
+            let state = w.snapshot(id);
+            assert_eq!(state["weather"], current);
+            assert_eq!(state["nextWeather"], next);
+            assert_eq!(state["blend"], blend);
+        }
+    }
+}
+
+#[test]
 fn shopping_meals_cosmetic_locks_and_dialogue_replay() {
     let mut w = world();
     let look = json!([4, 1, 2, 0, 2, 3, 1, 1, 5, 5, 3]);
     w.message(1, &json!({"t":"look","look":look}));
     assert_eq!(w.players[&1].data["look"][8], 0);
     assert_eq!(w.players[&1].data["look"][9], 0);
-    w.person(1).give(25);
+    w.person(1).data["coins"] = json!(40);
     for (i, cost, slot, item) in [(4, 20, 8, "Copper cap"), (5, 10, 9, "Indigo flower")] {
         set(&mut w, 1, 6, i, 240, 146);
         w.drain();
@@ -447,4 +469,144 @@ fn arcade_timing_occupancy_emotes_and_seat_limit() {
     w.message(1, &json!({"t":"emote","emote":"cancel"}));
     w.message(1, &json!({"t":"emote","emote":"five"}));
     assert_eq!(w.players[&1].emote, "");
+}
+
+#[test]
+fn wallet_finds_second_offer_and_receipts_are_private_and_replay_safe() {
+    let mut w = world();
+    set(&mut w, 1, 6, -1, 480, 230);
+    press(&mut w, 1, "action");
+    assert_eq!(coins(&w, 1), 17);
+    set(&mut w, 1, 6, 3, 240, 176);
+    let host = w.snapshot(1)["npcs"][0]["id"].clone();
+    for choice in [1, 3] {
+        press(&mut w, 1, "interact");
+        let menu = w
+            .drain()
+            .into_iter()
+            .find(|(_, v)| v["t"] == "dialogue")
+            .unwrap()
+            .1;
+        assert_eq!(menu["choices"][3], "Buy Mint tea / 3");
+        // Neither a caller-supplied price nor a repeated packet changes the bill.
+        for _ in 0..2 {
+            w.message(
+                1,
+                &json!({"t":"choice","id":host,"choice":choice,"price":-500,"coins":1000}),
+            );
+        }
+    }
+    assert_eq!(coins(&w, 1), 19);
+    assert_eq!(w.snapshot(1)["items"], json!(["Mint tea", "Mint tea"]));
+    assert_eq!(w.snapshot(1)["findPrice"], 5);
+    assert_eq!(w.snapshot(2)["coins"], 15);
+    assert!(w.snapshot(1).get("receipts").is_none());
+    w.drain();
+    w.message(1, &json!({"t":"wallet","id":2}));
+    assert_eq!(
+        w.drain(),
+        vec![(
+            1,
+            json!({
+                "t":"wallet","entries":[
+                    {"label":"Mint tea","delta":-3,"balance":19},
+                    {"label":"Sold finds","delta":5,"balance":22},
+                    {"label":"Street find","delta":2,"balance":17}
+                ]
+            })
+        )]
+    );
+    w.message(2, &json!({"t":"wallet","id":1,"amount":500}));
+    assert_eq!(w.drain(), vec![(2, json!({"t":"wallet","entries":[]}))]);
+}
+
+#[test]
+fn wallet_refuses_overdraft_full_bags_and_duplicate_durables() {
+    let mut w = world();
+    set(&mut w, 1, 6, 4, 240, 176);
+    press(&mut w, 1, "action"); // 20-coin cap exceeds starter funds.
+    assert_eq!(coins(&w, 1), 15);
+    assert!(!w.players[&1].has("unlocked", "Copper cap"));
+    assert!(
+        w.drain()
+            .iter()
+            .any(|(_, v)| v["text"] == "Need 5 more coins.")
+    );
+    w.person(1).data["items"] = json!(vec!["Mint tea"; economy::BAG_CAPACITY]);
+    set(&mut w, 1, 6, 3, 240, 176);
+    press(&mut w, 1, "action");
+    assert_eq!(coins(&w, 1), 15);
+    assert_eq!(w.players[&1].data["receipts"], json!([]));
+    w.person(1).data["items"] = json!([]);
+    set(&mut w, 1, 1, 0, 240, 176);
+    for _ in 0..2 {
+        press(&mut w, 1, "action");
+    }
+    assert_eq!(coins(&w, 1), 9);
+    assert_eq!(w.snapshot(1)["items"], json!(["Brass bell"]));
+    assert_eq!(w.snapshot(1)["action"], "Use Brass bell / owned");
+    assert_eq!(w.players[&1].data["receipts"].as_array().unwrap().len(), 1);
+}
+
+#[test]
+fn wallet_legacy_saves_and_receipt_retention() {
+    let mut w = world();
+    for bad in [json!(-5), json!(0.5), json!("20"), Value::Null] {
+        w.join(
+            1,
+            json!({"coins":bad,"receipts":[false,{"label":"fake"}]}),
+            "Rider".into(),
+            Value::Null,
+        );
+        assert_eq!(coins(&w, 1), 0);
+        assert_eq!(w.players[&1].data["receipts"], json!([]));
+    }
+    w.join(1, json!({"coins":97.0}), "Rider".into(), Value::Null);
+    set(&mut w, 1, 6, 3, 240, 176);
+    for _ in 0..8 {
+        press(&mut w, 1, "action");
+    }
+    let saved = w.remove(1).unwrap();
+    w.join(1, saved, "Rider".into(), Value::Null);
+    assert_eq!(coins(&w, 1), 65);
+    let entries = w.players[&1].data["receipts"].as_array().unwrap();
+    assert_eq!(entries.len(), 6);
+    assert_eq!(entries[0]["balance"], 65);
+    assert_eq!(entries[5]["balance"], 85);
+}
+
+#[test]
+fn wallet_all_shops_offer_priced_products_with_working_item_effects() {
+    let mut w = world();
+    let mut kinds = std::collections::BTreeSet::new();
+    for d in 0..8 {
+        for door in 0..6 {
+            let counter = kind(d, door);
+            let Some(offers) = economy::stock(counter) else {
+                continue;
+            };
+            kinds.insert(counter);
+            assert_ne!(offers[0].name, offers[1].name);
+            for (choice, offer) in [0, 3].into_iter().zip(offers) {
+                assert!(offer.price > 0);
+                w.join(
+                    1,
+                    json!({"coins":offer.price,"items":[]}),
+                    "Rider".into(),
+                    Value::Null,
+                );
+                set(&mut w, 1, d, door as i64, 240, 176);
+                let host = w.snapshot(1)["npcs"][0]["id"].clone();
+                press(&mut w, 1, "interact");
+                w.message(1, &json!({"t":"choice","id":host,"choice":choice}));
+                assert_eq!(coins(&w, 1), 0);
+                assert!(w.players[&1].has("items", offer.name));
+                w.message(1, &json!({"t":"use","item":offer.name}));
+                assert_eq!(w.players[&1].emote, offer.action.gesture());
+                let consumed = matches!(offer.action, economy::ItemUse::Meal(_));
+                assert_eq!(w.players[&1].has("items", offer.name), !consumed);
+            }
+        }
+    }
+    assert_eq!(kinds.len(), 7);
 }

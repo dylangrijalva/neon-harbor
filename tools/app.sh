@@ -22,8 +22,8 @@ cleanup() {
 trap cleanup EXIT
 mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources" "$stage/Harbor.iconset"
 resources="$bundle/Contents/Resources"
-cp "$game" "$server" art/block61.png "$resources/"
-mv "$resources/block61.png" "$resources/station.png"
+cp "$game" "$server" art/quay6.png art/interface.png "$resources/"
+mv "$resources/quay6.png" "$resources/station.png"
 swiftc -swift-version 5 -O -target "$(uname -m)-apple-macosx13.0" tools/Harbor.swift \
   -o "$bundle/Contents/MacOS/NeonHarbor"
 
@@ -51,10 +51,10 @@ for base in [16,32,128,256,512] {
             set(hex)
             g.fill(CGRect(x:x,y:y,width:w,height:h))
         }
+        g.setShouldAntialias(false)
         set(0x1a113e)
         g.addPath(CGPath(roundedRect:CGRect(x:2,y:2,width:28,height:28),cornerWidth:6,cornerHeight:6,transform:nil))
         g.fillPath()
-        g.setShouldAntialias(false)
         let ink=0x1a113e, teal=0x308089, glow=0x86e3b6, amber=0xfdb427, cream=0xfff6cb
         box(5,10,22,14,teal);box(7,7,18,18,teal);box(10,5,12,3,teal)
         box(8,9,16,17,ink);box(10,7,12,2,ink)
@@ -68,6 +68,13 @@ for base in [16,32,128,256,512] {
         for i in 0...2 {
             box(11-i,24+i,2,1,0xfca055)
             box(19+i,24+i,2,1,0xfca055)
+        }
+        // Brass clock above the driver's window and twin route markers.
+        box(10,4,12,4,ink);box(12,3,8,5,ink)
+        box(13,4,6,3,amber);box(14,3,4,5,amber)
+        box(14,4,4,3,cream);box(15,4,1,2,ink);box(16,5,1,1,ink)
+        for x in [6,24] {
+            box(x,12,2,8,0x235755);box(x,12,2,3,amber);box(x,16,1,2,glow)
         }
         let suffix = scale==2 ? "@2x" : ""
         let url=directory.appendingPathComponent("icon_\(base)x\(base)\(suffix).png")

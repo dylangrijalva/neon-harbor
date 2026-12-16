@@ -1,12 +1,13 @@
 // Native GameMaker sends unframed UTF-8 JSON via network_send_raw on a WebSocket.
 mod contacts;
+mod discord;
 mod hub;
 mod protocol;
 mod social;
 mod storage;
 mod world;
 use axum::{
-    Json, Router,
+    Extension, Json, Router,
     extract::{
         State,
         ws::{CloseFrame, Message, WebSocket, WebSocketUpgrade},
@@ -38,6 +39,7 @@ async fn upgrade(
     ws: WebSocketUpgrade,
     headers: HeaderMap,
     State(state): State<Shared>,
+    Extension(discord): Extension<discord::Service>,
 ) -> Response {
     if let Some(origin) = headers.get("origin") {
         let allowed = std::env::var("ALLOWED_ORIGIN").ok();
@@ -47,9 +49,9 @@ async fn upgrade(
     }
     ws.max_frame_size(4096)
         .max_message_size(4096)
-        .on_upgrade(move |socket| session(socket, state))
+        .on_upgrade(move |socket| session(socket, state, discord))
 }
-async fn session(socket: WebSocket, state: Shared) {
+async fn session(socket: WebSocket, state: Shared, discord: discord::Service) {
     let (tx, mut rx) = mpsc::channel::<Message>(64);
     let (mut out, mut incoming) = socket.split();
     let mut id = None;
@@ -57,42 +59,92 @@ async fn session(socket: WebSocket, state: Shared) {
     let mut last = Instant::now();
     let mut deadline = last + Duration::from_secs(10);
     loop {
-        tokio::select! {
-            _=tokio::time::sleep_until(deadline)=>break,
-            Some(m)=rx.recv()=>{
-                let end=matches!(m,Message::Close(_));
-                if !matches!(timeout(Duration::from_secs(2),out.send(m)).await,Ok(Ok(())))||end {break;}
+        let frame = tokio::select! {
+            _ = tokio::time::sleep_until(deadline) => break,
+            Some(message) = rx.recv() => {
+                let closing = matches!(message, Message::Close(_));
+                let sent = timeout(Duration::from_secs(2), out.send(message)).await;
+                if closing || !matches!(sent, Ok(Ok(()))) {
+                    break;
+                }
+                continue;
             }
-            msg=incoming.next()=>{
-                let bytes=match msg{
-                    Some(Ok(Message::Text(t)))=>t.as_bytes().to_vec(),
-                    Some(Ok(Message::Binary(b)))=>b.to_vec(),
-                    Some(Ok(Message::Ping(_)|Message::Pong(_)))=>continue,
-                    _=>break
-                };
-                let now=Instant::now();
-                budget=(budget+(now-last).as_secs_f64()*105.).min(130.)-1.;
-                last=now;
-                if budget<0.{let _=out.send(Message::Close(Some(CloseFrame{code:1008,reason:"Message rate".into()}))).await;break;}
-                let m=match protocol::decode(&bytes){
-                    Ok(m)=>m,Err(text)=>{
-                        let _=out.send(Message::Text(json!({"t":"error","text":text,"v":protocol::VERSION}).to_string().into())).await;
-                        let _=out.send(Message::Close(Some(CloseFrame{code:1007,reason:"Bad packet".into()}))).await;
-                        break;
-                    }
-                };
-                let mut hub=lock(&state);
-                match id{
-                    Some(i) if hub.owns(i,&tx)=>{deadline=now+Duration::from_secs(20);hub.message(i,&m);}
-                    Some(_)=>(), // superseded connection drains its queued close
-                    None if m["t"]=="hello"=>{
-                        match hub.login(&m,tx.clone()){
-                            Ok(i)=>{id=i;if i.is_some(){deadline=now+Duration::from_secs(20);}}
-                            Err(e)=>{eprintln!("Login failed: {e}");let _=tx.try_send(Message::Text(json!({"t":"error","text":"Could not load your save."}).to_string().into()));}
+            frame = incoming.next() => frame,
+        };
+        let bytes = match frame {
+            Some(Ok(Message::Text(text))) => text.as_bytes().to_vec(),
+            Some(Ok(Message::Binary(bytes))) => bytes.to_vec(),
+            Some(Ok(Message::Ping(_) | Message::Pong(_))) => continue,
+            _ => break,
+        };
+        let now = Instant::now();
+        budget = (budget + (now - last).as_secs_f64() * 105.).min(130.) - 1.;
+        last = now;
+        if budget < 0. {
+            let _ = out
+                .send(Message::Close(Some(CloseFrame {
+                    code: 1008,
+                    reason: "Message rate".into(),
+                })))
+                .await;
+            break;
+        }
+        let packet = match protocol::decode(&bytes) {
+            Ok(packet) => packet,
+            Err(text) => {
+                let reply = json!({"t":"error", "text": text, "v": protocol::VERSION});
+                let _ = out.send(Message::Text(reply.to_string().into())).await;
+                let _ = out
+                    .send(Message::Close(Some(CloseFrame {
+                        code: 1007,
+                        reason: "Bad packet".into(),
+                    })))
+                    .await;
+                break;
+            }
+        };
+        // The sign-in socket never enters the simulation. No game lock is
+        // held while the browser or Discord answers.
+        if id.is_none()
+            && matches!(
+                packet["t"].as_str(),
+                Some("discord_start" | "discord_signout")
+            )
+        {
+            let response = if packet["t"] == "discord_signout" {
+                discord::sign_out(&state, &packet)
+            } else {
+                discord::sign_in(&discord, &state, &packet, &mut out, &mut incoming).await
+            };
+            let reply = response.unwrap_or_else(|text| json!({"t":"error", "text":text}));
+            let _ = out.send(Message::Text(reply.to_string().into())).await;
+            break;
+        }
+        let mut hub = lock(&state);
+        match id {
+            Some(player) if hub.owns(player, &tx) => {
+                deadline = now + Duration::from_secs(20);
+                hub.message(player, &packet);
+            }
+            Some(_) => (), // A replaced connection drains its queued close.
+            None if packet["t"] == "hello" => {
+                match hub.login(&packet, tx.clone(), discord.is_some()) {
+                    Ok(player) => {
+                        id = player;
+                        if id.is_some() {
+                            deadline = now + Duration::from_secs(20);
                         }
                     }
-                    None=>{let _=tx.try_send(Message::Text(json!({"t":"error","text":"Send a v1 hello first."}).to_string().into()));}
+                    Err(error) => {
+                        eprintln!("Login failed: {error}");
+                        let reply = json!({"t":"error","text":"Could not load your save."});
+                        let _ = tx.try_send(Message::Text(reply.to_string().into()));
+                    }
                 }
+            }
+            None => {
+                let reply = json!({"t":"error","text":"Send a v1 hello first."});
+                let _ = tx.try_send(Message::Text(reply.to_string().into()));
             }
         }
     }
@@ -122,11 +174,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         tick: 0,
         rate: env("CALENDAR_RATE", "1").parse::<u64>()?.clamp(1, 120),
     }));
-    let app = Router::new()
-        .route("/health", get(health))
-        .route("/", get(upgrade))
-        .route("/ws", get(upgrade))
-        .with_state(state.clone());
+    let app = routes(state.clone(), discord::Discord::from_env()?);
     let simulation = state.clone();
     let timer = tokio::spawn(async move {
         let mut every = interval(Duration::from_secs_f64(1. / 30.));
@@ -147,4 +195,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         hub.remove(id);
     }
     Ok(())
+}
+
+fn routes(state: Shared, discord: discord::Service) -> Router {
+    Router::new()
+        .route("/health", get(health))
+        .route("/", get(upgrade))
+        .route("/ws", get(upgrade))
+        .route(discord::CALLBACK, get(discord::callback))
+        .layer(Extension(discord))
+        .with_state(state)
 }

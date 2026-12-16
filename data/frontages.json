@@ -1,0 +1,66 @@
+[
+  [
+    [77, 74, 98, "rose", "cedar", "DRAGON", "shrine"],
+    [90, 106, 83, "jade", "ivory", "MIKAN", "market"],
+    [95, 70, 90, "slate", "rose", "GOLDFIN", "bowl"],
+    [81, 101, 103, "pine", "ivory", "TEACUP", "terrace"],
+    [90, 94, 81, "brass", "cedar", "GATEHOUSE", "arch"],
+    [76, 94, 92, "clay", "ivory", "LANTERN", "bay"]
+  ],
+  [
+    [112, 94, 76, "zinc", "clay", "FOUNDRY 09", "stack"],
+    [67, 88, 110, "rose", "zinc", "STACK", "bay"],
+    [84, 110, 92, "cedar", "clay", "KILN", "forge"],
+    [70, 89, 98, "slate", "brass", "BOILER", "arch"],
+    [89, 78, 82, "clay", "ivory", "RIVET", "market"],
+    [76, 94, 88, "zinc", "cedar", "LIFT 12", "lift"]
+  ],
+  [
+    [76, 114, 81, "jade", "ice", "ORCHID", "bay"],
+    [83, 76, 102, "lilac", "indigo", "ROSE", "arch"],
+    [112, 99, 79, "indigo", "lilac", "STARLIGHT", "arcade"],
+    [77, 100, 99, "rose", "ivory", "SUNSET", "terrace"],
+    [69, 99, 104, "ice", "zinc", "CLOUD", "wash"],
+    [87, 113, 76, "lilac", "clay", "LOTUS", "hotel"]
+  ],
+  [
+    [83, 72, 92, "rose", "ivory", "MINNOW", "market"],
+    [112, 89, 80, "jade", "cedar", "SKIFF YARD", "forge"],
+    [68, 89, 100, "slate", "ivory", "MACKEREL", "bowl"],
+    [96, 75, 95, "ice", "clay", "QUAY", "arch"],
+    [81, 112, 76, "rose", "ivory", "BEACON", "hotel"],
+    [77, 73, 103, "zinc", "indigo", "VAULT", "lift"]
+  ],
+  [
+    [70, 93, 100, "jade", "slate", "CULVERT", "arch"],
+    [99, 83, 85, "lilac", "ice", "SPORE", "wash"],
+    [113, 86, 75, "indigo", "zinc", "EXCHANGE", "arch"],
+    [74, 102, 101, "brass", "cedar", "BELOW", "market"],
+    [96, 87, 86, "zinc", "pine", "DYNAMO", "stack"],
+    [72, 86, 93, "ice", "slate", "DRIPSTONE", "bay"]
+  ],
+  [
+    [85, 92, 79, "pine", "ivory", "BRANCH", "books"],
+    [67, 75, 102, "clay", "pine", "CANOPY", "bay"],
+    [106, 97, 95, "jade", "ivory", "GLASSHOUSE", "glass"],
+    [86, 74, 89, "lilac", "cedar", "WISTERIA", "terrace"],
+    [78, 91, 98, "pine", "brass", "PAVILION", "arch"],
+    [64, 75, 104, "cedar", "jade", "ROOT", "shrine"]
+  ],
+  [
+    [78, 97, 82, "slate", "ivory", "CLOCKSIDE", "bay"],
+    [74, 99, 91, "rose", "ice", "STAR PALACE", "arcade"],
+    [114, 101, 86, "jade", "ivory", "CENTRAL", "clock"],
+    [85, 102, 101, "clay", "cedar", "LAST TRAIN", "bowl"],
+    [107, 67, 88, "ice", "ivory", "BASKET", "market"],
+    [84, 104, 99, "zinc", "clay", "BUBBLE", "wash"]
+  ],
+  [
+    [100, 87, 74, "lilac", "ivory", "SUNLINE", "hotel"],
+    [79, 103, 102, "jade", "cedar", "CLOUD DECK", "terrace"],
+    [93, 90, 91, "ice", "ivory", "HIGH LINE", "arch"],
+    [79, 99, 85, "clay", "ice", "AERIAL", "bay"],
+    [98, 69, 106, "zinc", "cedar", "RELAY", "stack"],
+    [68, 85, 93, "indigo", "ivory", "WIND", "shrine"]
+  ]
+]

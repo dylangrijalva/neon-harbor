@@ -104,11 +104,11 @@ def prepare(work):
         }
     ]
     project["resources"] = [
-        r for r in project["resources"] if r["id"]["name"] == "Room1"
+        r for r in project["resources"] if r["id"]["name"] == "rm_neon_harbor"
     ]
     (work / yyp).write_text(json.dumps(project))
     shutil.copytree(ROOT / "options", work / "options", dirs_exist_ok=True)
-    room = "rooms/Room1/Room1.yy"
+    room = "rooms/rm_neon_harbor/rm_neon_harbor.yy"
     probe = read_yy(room)
     probe["roomSettings"].update({"Width": 320, "Height": 180})
     probe["instanceCreationOrder"] = []

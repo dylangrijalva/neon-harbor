@@ -1,6 +1,7 @@
 """Decode original audio assets and check native-mixer references and loop seams."""
 
 import hashlib
+import json
 from pathlib import Path
 import re
 import sys
@@ -15,8 +16,10 @@ from tools.music import TUNES, RATE
 
 def verify():
     audio = ROOT / "audio"
-    script = (ROOT / "scripts/nh_score/nh_score.gml").read_text()
-    expected = set(re.findall(r"\bsnd_(\w+)\b", script))
+    script = (ROOT / "scripts/scr_audio_mixer/scr_audio_mixer.gml").read_text()
+    names = json.loads((ROOT / "data/resource-names.json").read_text())["sounds"]
+    assert set(re.findall(r"\bsnd_\w+\b", script)) == set(names.values())
+    expected = set(names)
     files = {
         path.stem: path for path in audio.iterdir() if path.suffix in {".ogg", ".wav"}
     }

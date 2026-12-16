@@ -8,7 +8,7 @@ At Central Station, look for Jojo spinning a yo-yo, Ren taking photos or Reed pl
 
 - `server-rs/src/world/cast.json` supplies a name, eleven wardrobe selections and a motion tuple for every person. The tuple selects a prop row, a gait from 0 to 7 and a tempo in percent. Each pedestrian also has a job and a short line.
 - `server-rs/src/world/town.rs` assigns stable IDs, eases each walk to a stop and computes poses from room time. IDs −1 through −48 stay tied to the existing delivery route. The new walkers use −600 through −671. Their positions and motion tuples travel with ordinary NPC snapshots.
-- `scripts/nh_cast/nh_cast.gml` uses interpolated travel distance for foot placement and the shared tick for blinks, breathing, weight shifts, head turns and hand movements. It combines eight gaits, individual tempos and twenty-four prop cycles. Eight canopy variations keep the legs moving in rain. Counter clipping uses the same edge as the sleeves.
+- `scripts/scr_resident_animation/scr_resident_animation.gml` uses interpolated travel distance for foot placement and the shared tick for blinks, breathing, weight shifts, head turns and hand movements. It combines eight gaits, individual tempos and twenty-four prop cycles. Eight canopy variations keep the legs moving in rain. Counter clipping uses the same edge as the sleeves.
 - `tools/cast.py` draws the original 576 × 1536 pixel atlas. Run `.venv/bin/python tools/cast.py` from the project root before the normal resource import. There are twelve 48 × 48 cells in every row, anchored at (24, 46). Rebuild the Rust server after changing the compiled profile data.
 
 ## Checks

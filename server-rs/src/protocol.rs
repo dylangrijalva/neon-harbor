@@ -26,7 +26,11 @@ pub fn decode(bytes: &[u8]) -> Result<Value, &'static str> {
     if !m["t"].is_string() {
         return Err("Missing message type.");
     }
-    if (m["t"] == "hello" || m.get("v").is_some()) && m["v"].as_u64() != Some(VERSION) {
+    let handshake = matches!(
+        m["t"].as_str(),
+        Some("hello" | "discord_start" | "discord_signout")
+    );
+    if (handshake || m.get("v").is_some()) && m["v"].as_u64() != Some(VERSION) {
         return Err("Rust server needs protocol v1. Update Neon Harbor.");
     }
     Ok(m)
@@ -70,6 +74,8 @@ mod tests {
             b"null",
             b"{\"t\":1}",
             b"{\"t\":\"hello\"}",
+            b"{\"t\":\"discord_start\"}",
+            b"{\"t\":\"discord_signout\"}",
             b"{\"t\":\"hello\",\"v\":2}",
             b"\xff",
             &[32; 4097],

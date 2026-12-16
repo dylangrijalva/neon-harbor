@@ -28,15 +28,15 @@ impl World {
         if c.has("items", "Core prism") {
             return self.notice(id, "All eight lights shine together.");
         }
-        if c.data["items"].as_array().unwrap().len() >= 24 {
+        if c.data["items"].as_array().unwrap().len() >= BAG_CAPACITY {
             return self.notice(id, "Make bag space for your prism.");
         }
         c.data["items"]
             .as_array_mut()
             .unwrap()
             .push(json!("Core prism"));
-        c.give(24);
-        self.notice(id, "All eight lit! Core prism and +24.");
+        let payout = c.earn(Reward::CORE);
+        self.notice(id, format!("All eight lit! Core prism and +{payout}."));
     }
     pub(super) fn pulse(&mut self, id: Id) {
         let p = self.players[&id].pos();
@@ -70,8 +70,15 @@ impl World {
                 let visited = c.data["visited"].as_array_mut().unwrap();
                 if !visited.contains(&json!(d)) {
                     visited.push(json!(d));
-                    c.give(if duet { 12 } else { 6 });
-                    text.push_str(if duet { " +12 duet" } else { " +6" });
+                    let payout = c.earn(if duet {
+                        Reward::RELAY_DUET
+                    } else {
+                        Reward::RELAY
+                    });
+                    text.push_str(&format!(" +{payout}"));
+                    if duet {
+                        text.push_str(" duet");
+                    }
                 }
             }
             self.notice(peer, text);

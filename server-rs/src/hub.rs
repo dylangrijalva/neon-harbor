@@ -60,7 +60,35 @@ impl Hub {
             .get(&id)
             .is_some_and(|p| p.channel.same_channel(channel))
     }
-    pub fn login(&mut self, m: &Value, channel: Sender<Message>) -> rusqlite::Result<Option<Id>> {
+    fn replace_session(&mut self, id: Id) -> Option<Value> {
+        let peer = self.peers.get(&id)?;
+        peer.send(&json!({"t":"replaced"}));
+        peer.close(4001, "Session moved");
+        self.remove(id)
+    }
+
+    pub fn discord_profile(&mut self, discord_id: &str) -> rusqlite::Result<Value> {
+        let (id, token, saved) = self.store.discord_session(discord_id)?;
+        let latest = self.replace_session(id).unwrap_or(saved);
+        Ok(json!({
+            "t": "discord_signed_in", "token": token,
+            "name": latest["name"], "look": latest["look"]
+        }))
+    }
+
+    pub fn sign_out_discord(&mut self, token: &str) -> rusqlite::Result<()> {
+        if let Some(id) = self.store.revoke_discord(token)? {
+            self.replace_session(id);
+        }
+        Ok(())
+    }
+
+    pub fn login(
+        &mut self,
+        m: &Value,
+        channel: Sender<Message>,
+        discord_enabled: bool,
+    ) -> rusqlite::Result<Option<Id>> {
         let fail = |text: &str| {
             let _ = channel.try_send(Message::Text(
                 json!({"t":"error","text":text,"v":VERSION})
@@ -77,7 +105,18 @@ impl Hub {
             _ => req.trim().to_uppercase(),
         };
         let token = m["token"].as_str().unwrap_or_default();
-        let old = self.store.lookup(token)?;
+        let discord = match m.get("provider") {
+            None => false,
+            Some(provider) if provider == "guest" => false,
+            Some(provider) if provider == "discord" => true,
+            _ => return fail("Unknown sign-in provider."),
+        };
+        let old = self.store.lookup(token, discord)?;
+        if discord && (!discord_enabled || old.is_none()) {
+            let error = json!({"t":"error","reason":"discord_expired","text":"Sign in with Discord again."});
+            let _ = channel.try_send(Message::Text(error.to_string().into()));
+            return Ok(None);
+        }
         let mut name = clean(&m["name"], 18);
         if name.is_empty() {
             if let Some((_, s)) = &old {
@@ -99,11 +138,7 @@ impl Hub {
             return fail("Room full. Try a private room.");
         }
         let (id, token, saved) = if let Some((id, s)) = old {
-            if let Some(p) = self.peers.get(&id) {
-                p.send(&json!({"t":"replaced"}));
-                p.close(4001, "Session moved");
-            }
-            (id, token.to_string(), self.remove(id).unwrap_or(s))
+            (id, token.to_string(), self.replace_session(id).unwrap_or(s))
         } else {
             let (id, token) = self.store.create()?;
             (id, token, Value::Null)

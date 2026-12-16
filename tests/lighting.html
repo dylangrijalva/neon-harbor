@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Harbor · Lighting review</title>
+<style>
+  * { box-sizing:border-box }
+  body { background:#0c0e25; color:#fff6cb; font:16px/1.5 system-ui,sans-serif; margin:0; padding:clamp(16px,4vw,64px) }
+  main { max-width:1200px; margin:auto }
+  header, nav, .tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+  header { justify-content:space-between; border-bottom:1px solid #47366c; margin-bottom:22px }
+  h1 { font-size:clamp(22px,3vw,32px); font-weight:650; letter-spacing:-.03em }
+  a { color:#86e3b6 }
+  button,input { font:inherit; padding:7px 12px; color:inherit; border:1px solid #5c6880; background:#17254c; border-radius:4px }
+  button { cursor:pointer }
+  button:hover,button:focus-visible { background:#86e3b6; color:#0c0e25 }
+  section { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr)); gap:24px; margin-top:28px }
+  figure { margin:0; min-width:0 }
+  label { flex:1; color:#86e3b6; font-size:14px }
+  input { width:100%; font:14px monospace; color:#fff6cb; margin:6px 0 }
+  img { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000112; image-rendering:pixelated; margin:10px 0 }
+  img.reference { image-rendering:auto }
+  figcaption { letter-spacing:.04em; font-size:14px; color:#ffd4a7 }
+  p { color:#a2c1d5; max-width:77ch; font-size:14px }
+  .tools { align-items:end; margin-bottom:4px }
+  .tools button { margin-bottom:6px; font:14px monospace }
+  @media(min-width:1070px) { main { max-width:984px } }
+</style>
+<main>
+  <header><h1>Neon Harbor · Lighting review</h1><a href="index.html">All captures ↗</a></header>
+  <nav aria-label="Comparison presets"></nav>
+  <section></section>
+  <datalist id="frames"></datalist>
+  <p>Choose a capture on either side or step through related shots with the arrows. Select an image to inspect its original pixels. The three luma values show the 10th, 50th and 90th percentiles in the central crop. Spread measures color saturation. Edges count neighboring pixels with a luma difference above 24.</p>
+</main>
+<script>
+  const frames = /* FRAMES */ {};
+  const keys = Object.keys(frames);
+  const names = document.querySelector('#frames');
+  names.innerHTML = keys.map(key => '<option value="'+key+'"></option>').join('');
+  const panels = ['Left capture','Right capture'].map(label => {
+    const figure=document.createElement('figure');
+    figure.innerHTML='<div class="tools"><label>'+label+'<input list="frames" spellcheck="false"></label><button aria-label="Previous '+label+'">←</button><button aria-label="Next '+label+'">→</button></div><a target="_blank"><img></a><figcaption></figcaption>';
+    document.querySelector('section').append(figure);
+    const input=figure.querySelector('input'), img=figure.querySelector('img');
+    let index=0;
+    function show(key){
+      if(!Object.hasOwn(frames,key)) return;
+      index=keys.indexOf(key);
+      input.value=key;
+      const [url,[lo,mid,hi,spread,edge]]=frames[key];
+      img.src=figure.querySelector('a').href=url;
+      img.alt=key;
+      img.classList.toggle('reference',key.startsWith('reference-'));
+      figure.querySelector('figcaption').textContent='Luma '+lo+' / '+mid+' / '+hi+' · Spread '+spread+' · Edges '+edge.toFixed(1)+'%';
+    }
+    input.addEventListener('focus',()=>input.select());
+    input.addEventListener('input',()=>show(input.value));
+    input.addEventListener('change',()=>show(keys[index]));
+    figure.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(keys[(index+2*i-1+keys.length)%keys.length]));
+    return show;
+  });
+  const presets=[
+    ['Station','reference-8','light-d6-v1-clear-noon-q2'],
+    ['After dark','reference-5','light-d6-v1-clear-night-q2'],
+    ['Market','reference-4','d0-block1'],
+    ['Skyline','light-d7-v3-clear-dusk-q2','light-d7-v3-clear-night-q2'],
+    ['Old Harbor','light-d3-v3-clear-noon-q2','light-d3-v3-storm-night-q2'],
+    ['Snow','light-d6-v1-snow-noon-q2','snow-thaw'],
+    ['Shelter','snow-deck','snow-covered'],
+    ['Graphics levels','light-d4-v0-clear-night-q0','light-d4-v0-clear-night-q2'],
+    ['Window light','d4-upper0','d4-upper1'],
+    ['Zoom','d7-canopy-1','d7-canopy-2'],
+    ['Crowd','crowd-1','crowd-2'],
+    ['Night shift','d1-door0','floor-d1-r0-night-q2']
+  ];
+  for(const [name,a,b] of presets){
+    if(!frames[a] || !frames[b])continue;
+    const button=document.createElement('button');
+    button.textContent=name;
+    button.onclick=()=>{panels[0](a); panels[1](b)};
+    document.querySelector('nav').append(button);
+  }
+  document.querySelector('nav button')?.click();
+</script>
+</html>

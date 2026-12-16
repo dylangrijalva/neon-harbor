@@ -89,6 +89,22 @@
       "name": "UI",
       "resourceType": "GMFolder",
       "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Tilesets",
+      "folderPath": "folders/Tilesets.yy",
+      "name": "Tilesets",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "World",
+      "folderPath": "folders/World.yy",
+      "name": "World",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
     }
   ],
   "ForcedPrefabProjectReferences": [],
@@ -112,656 +128,950 @@
   "resources": [
     {
       "id": {
-        "name": "obj_harbor",
-        "path": "objects/obj_harbor/obj_harbor.yy"
+        "name": "obj_game_controller",
+        "path": "objects/obj_game_controller/obj_game_controller.yy"
       }
     },
     {
       "id": {
-        "name": "Room1",
-        "path": "rooms/Room1/Room1.yy"
+        "name": "rm_neon_harbor",
+        "path": "rooms/rm_neon_harbor/rm_neon_harbor.yy"
       }
     },
     {
       "id": {
-        "name": "nh_actors",
-        "path": "scripts/nh_actors/nh_actors.yy"
+        "name": "scr_player_animation",
+        "path": "scripts/scr_player_animation/scr_player_animation.yy"
       }
     },
     {
       "id": {
-        "name": "nh_atmosphere",
-        "path": "scripts/nh_atmosphere/nh_atmosphere.yy"
+        "name": "scr_weather_effects",
+        "path": "scripts/scr_weather_effects/scr_weather_effects.yy"
       }
     },
     {
       "id": {
-        "name": "nh_controls",
-        "path": "scripts/nh_controls/nh_controls.yy"
+        "name": "scr_input_and_menus",
+        "path": "scripts/scr_input_and_menus/scr_input_and_menus.yy"
       }
     },
     {
       "id": {
-        "name": "nh_data",
-        "path": "scripts/nh_data/nh_data.yy"
+        "name": "scr_city_data",
+        "path": "scripts/scr_city_data/scr_city_data.yy"
       }
     },
     {
       "id": {
-        "name": "nh_details",
-        "path": "scripts/nh_details/nh_details.yy"
+        "name": "scr_building_details",
+        "path": "scripts/scr_building_details/scr_building_details.yy"
       }
     },
     {
       "id": {
-        "name": "nh_foley",
-        "path": "scripts/nh_foley/nh_foley.yy"
+        "name": "scr_positional_audio",
+        "path": "scripts/scr_positional_audio/scr_positional_audio.yy"
       }
     },
     {
       "id": {
-        "name": "nh_network",
-        "path": "scripts/nh_network/nh_network.yy"
+        "name": "scr_multiplayer_client",
+        "path": "scripts/scr_multiplayer_client/scr_multiplayer_client.yy"
       }
     },
     {
       "id": {
-        "name": "nh_props",
-        "path": "scripts/nh_props/nh_props.yy"
+        "name": "scr_street_props",
+        "path": "scripts/scr_street_props/scr_street_props.yy"
       }
     },
     {
       "id": {
-        "name": "nh_score",
-        "path": "scripts/nh_score/nh_score.yy"
+        "name": "scr_audio_mixer",
+        "path": "scripts/scr_audio_mixer/scr_audio_mixer.yy"
       }
     },
     {
       "id": {
-        "name": "nh_terrace",
-        "path": "scripts/nh_terrace/nh_terrace.yy"
+        "name": "scr_terrace_relays",
+        "path": "scripts/scr_terrace_relays/scr_terrace_relays.yy"
       }
     },
     {
       "id": {
-        "name": "nh_test",
-        "path": "scripts/nh_test/nh_test.yy"
+        "name": "scr_gameplay_probes",
+        "path": "scripts/scr_gameplay_probes/scr_gameplay_probes.yy"
       }
     },
     {
       "id": {
-        "name": "nh_ui",
-        "path": "scripts/nh_ui/nh_ui.yy"
+        "name": "scr_interface_components",
+        "path": "scripts/scr_interface_components/scr_interface_components.yy"
       }
     },
     {
       "id": {
-        "name": "nh_world",
-        "path": "scripts/nh_world/nh_world.yy"
+        "name": "scr_world_rendering",
+        "path": "scripts/scr_world_rendering/scr_world_rendering.yy"
       }
     },
     {
       "id": {
-        "name": "sh_city",
-        "path": "shaders/sh_city/sh_city.yy"
+        "name": "sh_environment_lighting",
+        "path": "shaders/sh_environment_lighting/sh_environment_lighting.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_fog",
-        "path": "sounds/snd_am_fog/snd_am_fog.yy"
+        "name": "snd_ambience_fog",
+        "path": "sounds/snd_ambience_fog/snd_ambience_fog.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_green",
-        "path": "sounds/snd_am_green/snd_am_green.yy"
+        "name": "snd_ambience_green_district",
+        "path": "sounds/snd_ambience_green_district/snd_ambience_green_district.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_heights",
-        "path": "sounds/snd_am_heights/snd_am_heights.yy"
+        "name": "snd_ambience_neon_heights",
+        "path": "sounds/snd_ambience_neon_heights/snd_ambience_neon_heights.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_inside",
-        "path": "sounds/snd_am_inside/snd_am_inside.yy"
+        "name": "snd_ambience_indoors",
+        "path": "sounds/snd_ambience_indoors/snd_ambience_indoors.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_market",
-        "path": "sounds/snd_am_market/snd_am_market.yy"
+        "name": "snd_ambience_lantern_market",
+        "path": "sounds/snd_ambience_lantern_market/snd_ambience_lantern_market.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_port",
-        "path": "sounds/snd_am_port/snd_am_port.yy"
+        "name": "snd_ambience_old_harbor",
+        "path": "sounds/snd_ambience_old_harbor/snd_ambience_old_harbor.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_rain",
-        "path": "sounds/snd_am_rain/snd_am_rain.yy"
+        "name": "snd_ambience_rain",
+        "path": "sounds/snd_ambience_rain/snd_ambience_rain.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_rust",
-        "path": "sounds/snd_am_rust/snd_am_rust.yy"
+        "name": "snd_ambience_rustworks",
+        "path": "sounds/snd_ambience_rustworks/snd_ambience_rustworks.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_sky",
-        "path": "sounds/snd_am_sky/snd_am_sky.yy"
+        "name": "snd_ambience_sky_district",
+        "path": "sounds/snd_ambience_sky_district/snd_ambience_sky_district.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_station",
-        "path": "sounds/snd_am_station/snd_am_station.yy"
+        "name": "snd_ambience_central_station",
+        "path": "sounds/snd_ambience_central_station/snd_ambience_central_station.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_underground",
-        "path": "sounds/snd_am_underground/snd_am_underground.yy"
+        "name": "snd_ambience_underground_city",
+        "path": "sounds/snd_ambience_underground_city/snd_ambience_underground_city.yy"
       }
     },
     {
       "id": {
-        "name": "snd_am_wind",
-        "path": "sounds/snd_am_wind/snd_am_wind.yy"
+        "name": "snd_ambience_wind",
+        "path": "sounds/snd_ambience_wind/snd_ambience_wind.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_bird",
-        "path": "sounds/snd_fx_bird/snd_fx_bird.yy"
+        "name": "snd_effect_bird",
+        "path": "sounds/snd_effect_bird/snd_effect_bird.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_buzz",
-        "path": "sounds/snd_fx_buzz/snd_fx_buzz.yy"
+        "name": "snd_effect_buzz",
+        "path": "sounds/snd_effect_buzz/snd_effect_buzz.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_car",
-        "path": "sounds/snd_fx_car/snd_fx_car.yy"
+        "name": "snd_effect_car",
+        "path": "sounds/snd_effect_car/snd_effect_car.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_cat",
-        "path": "sounds/snd_fx_cat/snd_fx_cat.yy"
+        "name": "snd_effect_cat",
+        "path": "sounds/snd_effect_cat/snd_effect_cat.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_chat",
-        "path": "sounds/snd_fx_chat/snd_fx_chat.yy"
+        "name": "snd_effect_chat",
+        "path": "sounds/snd_effect_chat/snd_effect_chat.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_coin",
-        "path": "sounds/snd_fx_coin/snd_fx_coin.yy"
+        "name": "snd_effect_coin",
+        "path": "sounds/snd_effect_coin/snd_effect_coin.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_cook",
-        "path": "sounds/snd_fx_cook/snd_fx_cook.yy"
+        "name": "snd_effect_cook",
+        "path": "sounds/snd_effect_cook/snd_effect_cook.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_crowd",
-        "path": "sounds/snd_fx_crowd/snd_fx_crowd.yy"
+        "name": "snd_effect_crowd",
+        "path": "sounds/snd_effect_crowd/snd_effect_crowd.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_door",
-        "path": "sounds/snd_fx_door/snd_fx_door.yy"
+        "name": "snd_effect_door",
+        "path": "sounds/snd_effect_door/snd_effect_door.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_drink",
-        "path": "sounds/snd_fx_drink/snd_fx_drink.yy"
+        "name": "snd_effect_drink",
+        "path": "sounds/snd_effect_drink/snd_effect_drink.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_eat",
-        "path": "sounds/snd_fx_eat/snd_fx_eat.yy"
+        "name": "snd_effect_eat",
+        "path": "sounds/snd_effect_eat/snd_effect_eat.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_emote",
-        "path": "sounds/snd_fx_emote/snd_fx_emote.yy"
+        "name": "snd_effect_emote",
+        "path": "sounds/snd_effect_emote/snd_effect_emote.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_join",
-        "path": "sounds/snd_fx_join/snd_fx_join.yy"
+        "name": "snd_effect_join",
+        "path": "sounds/snd_effect_join/snd_effect_join.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_lift",
-        "path": "sounds/snd_fx_lift/snd_fx_lift.yy"
+        "name": "snd_effect_lift",
+        "path": "sounds/snd_effect_lift/snd_effect_lift.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_machine",
-        "path": "sounds/snd_fx_machine/snd_fx_machine.yy"
+        "name": "snd_effect_machine",
+        "path": "sounds/snd_effect_machine/snd_effect_machine.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_run",
-        "path": "sounds/snd_fx_run/snd_fx_run.yy"
+        "name": "snd_effect_run",
+        "path": "sounds/snd_effect_run/snd_effect_run.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_step_metal",
-        "path": "sounds/snd_fx_step_metal/snd_fx_step_metal.yy"
+        "name": "snd_effect_step_metal",
+        "path": "sounds/snd_effect_step_metal/snd_effect_step_metal.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_step_street",
-        "path": "sounds/snd_fx_step_street/snd_fx_step_street.yy"
+        "name": "snd_effect_step_street",
+        "path": "sounds/snd_effect_step_street/snd_effect_step_street.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_step_tile",
-        "path": "sounds/snd_fx_step_tile/snd_fx_step_tile.yy"
+        "name": "snd_effect_step_tile",
+        "path": "sounds/snd_effect_step_tile/snd_effect_step_tile.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_step_wet",
-        "path": "sounds/snd_fx_step_wet/snd_fx_step_wet.yy"
+        "name": "snd_effect_step_wet",
+        "path": "sounds/snd_effect_step_wet/snd_effect_step_wet.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_step_wood",
-        "path": "sounds/snd_fx_step_wood/snd_fx_step_wood.yy"
+        "name": "snd_effect_step_wood",
+        "path": "sounds/snd_effect_step_wood/snd_effect_step_wood.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_talk",
-        "path": "sounds/snd_fx_talk/snd_fx_talk.yy"
+        "name": "snd_effect_talk",
+        "path": "sounds/snd_effect_talk/snd_effect_talk.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_thunder",
-        "path": "sounds/snd_fx_thunder/snd_fx_thunder.yy"
+        "name": "snd_effect_thunder",
+        "path": "sounds/snd_effect_thunder/snd_effect_thunder.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_train",
-        "path": "sounds/snd_fx_train/snd_fx_train.yy"
+        "name": "snd_effect_train",
+        "path": "sounds/snd_effect_train/snd_effect_train.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_ui",
-        "path": "sounds/snd_fx_ui/snd_fx_ui.yy"
+        "name": "snd_effect_menu_select",
+        "path": "sounds/snd_effect_menu_select/snd_effect_menu_select.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_vend",
-        "path": "sounds/snd_fx_vend/snd_fx_vend.yy"
+        "name": "snd_effect_vending_machine",
+        "path": "sounds/snd_effect_vending_machine/snd_effect_vending_machine.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_water",
-        "path": "sounds/snd_fx_water/snd_fx_water.yy"
+        "name": "snd_effect_water",
+        "path": "sounds/snd_effect_water/snd_effect_water.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_creation",
-        "path": "sounds/snd_mu_creation/snd_mu_creation.yy"
+        "name": "snd_music_character_creation",
+        "path": "sounds/snd_music_character_creation/snd_music_character_creation.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_festival",
-        "path": "sounds/snd_mu_festival/snd_mu_festival.yy"
+        "name": "snd_music_festival",
+        "path": "sounds/snd_music_festival/snd_music_festival.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_green",
-        "path": "sounds/snd_mu_green/snd_mu_green.yy"
+        "name": "snd_music_green_district",
+        "path": "sounds/snd_music_green_district/snd_music_green_district.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_heights",
-        "path": "sounds/snd_mu_heights/snd_mu_heights.yy"
+        "name": "snd_music_neon_heights",
+        "path": "sounds/snd_music_neon_heights/snd_music_neon_heights.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_inside",
-        "path": "sounds/snd_mu_inside/snd_mu_inside.yy"
+        "name": "snd_music_indoors",
+        "path": "sounds/snd_music_indoors/snd_music_indoors.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_market",
-        "path": "sounds/snd_mu_market/snd_mu_market.yy"
+        "name": "snd_music_lantern_market",
+        "path": "sounds/snd_music_lantern_market/snd_music_lantern_market.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_night",
-        "path": "sounds/snd_mu_night/snd_mu_night.yy"
+        "name": "snd_music_night",
+        "path": "sounds/snd_music_night/snd_music_night.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_port",
-        "path": "sounds/snd_mu_port/snd_mu_port.yy"
+        "name": "snd_music_old_harbor",
+        "path": "sounds/snd_music_old_harbor/snd_music_old_harbor.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_rain",
-        "path": "sounds/snd_mu_rain/snd_mu_rain.yy"
+        "name": "snd_music_rain",
+        "path": "sounds/snd_music_rain/snd_music_rain.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_rust",
-        "path": "sounds/snd_mu_rust/snd_mu_rust.yy"
+        "name": "snd_music_rustworks",
+        "path": "sounds/snd_music_rustworks/snd_music_rustworks.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_signals",
-        "path": "sounds/snd_mu_signals/snd_mu_signals.yy"
+        "name": "snd_music_signals",
+        "path": "sounds/snd_music_signals/snd_music_signals.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_sky",
-        "path": "sounds/snd_mu_sky/snd_mu_sky.yy"
+        "name": "snd_music_sky_district",
+        "path": "sounds/snd_music_sky_district/snd_music_sky_district.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_social",
-        "path": "sounds/snd_mu_social/snd_mu_social.yy"
+        "name": "snd_music_social",
+        "path": "sounds/snd_music_social/snd_music_social.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_station",
-        "path": "sounds/snd_mu_station/snd_mu_station.yy"
+        "name": "snd_music_central_station",
+        "path": "sounds/snd_music_central_station/snd_music_central_station.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_title",
-        "path": "sounds/snd_mu_title/snd_mu_title.yy"
+        "name": "snd_music_title",
+        "path": "sounds/snd_music_title/snd_music_title.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_underground",
-        "path": "sounds/snd_mu_underground/snd_mu_underground.yy"
+        "name": "snd_music_underground_city",
+        "path": "sounds/snd_music_underground_city/snd_music_underground_city.yy"
       }
     },
     {
       "id": {
-        "name": "snd_mu_windows",
-        "path": "sounds/snd_mu_windows/snd_mu_windows.yy"
+        "name": "snd_music_windows",
+        "path": "sounds/snd_music_windows/snd_music_windows.yy"
       }
     },
     {
       "id": {
-        "name": "spr_actors_body",
-        "path": "sprites/spr_actors_body/spr_actors_body.yy"
+        "name": "spr_player_outfits",
+        "path": "sprites/spr_player_outfits/spr_player_outfits.yy"
       }
     },
     {
       "id": {
-        "name": "spr_actors_head",
-        "path": "sprites/spr_actors_head/spr_actors_head.yy"
+        "name": "spr_player_faces",
+        "path": "sprites/spr_player_faces/spr_player_faces.yy"
       }
     },
     {
       "id": {
-        "name": "spr_actors_legs",
-        "path": "sprites/spr_actors_legs/spr_actors_legs.yy"
+        "name": "spr_player_footwear",
+        "path": "sprites/spr_player_footwear/spr_player_footwear.yy"
       }
     },
     {
       "id": {
-        "name": "spr_block61",
-        "path": "sprites/spr_block61/spr_block61.yy"
+        "name": "spr_animated_fixtures",
+        "path": "sprites/spr_animated_fixtures/spr_animated_fixtures.yy"
       }
     },
     {
       "id": {
-        "name": "spr_details",
-        "path": "sprites/spr_details/spr_details.yy"
+        "name": "spr_street_furniture",
+        "path": "sprites/spr_street_furniture/spr_street_furniture.yy"
       }
     },
     {
       "id": {
-        "name": "spr_props",
-        "path": "sprites/spr_props/spr_props.yy"
+        "name": "spr_west_terraces",
+        "path": "sprites/spr_west_terraces/spr_west_terraces.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheeta",
-        "path": "sprites/spr_sheeta/spr_sheeta.yy"
+        "name": "spr_east_terraces",
+        "path": "sprites/spr_east_terraces/spr_east_terraces.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheetb",
-        "path": "sprites/spr_sheetb/spr_sheetb.yy"
+        "name": "spr_pixel_glyphs",
+        "path": "sprites/spr_pixel_glyphs/spr_pixel_glyphs.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheetc",
-        "path": "sprites/spr_sheetc/spr_sheetc.yy"
+        "name": "scr_interior_fixtures",
+        "path": "scripts/scr_interior_fixtures/scr_interior_fixtures.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheetd",
-        "path": "sprites/spr_sheetd/spr_sheetd.yy"
+        "name": "scr_player_gestures",
+        "path": "scripts/scr_player_gestures/scr_player_gestures.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheete",
-        "path": "sprites/spr_sheete/spr_sheete.yy"
+        "name": "scr_voice_chat",
+        "path": "scripts/scr_voice_chat/scr_voice_chat.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheetf",
-        "path": "sprites/spr_sheetf/spr_sheetf.yy"
+        "name": "spr_interior_props",
+        "path": "sprites/spr_interior_props/spr_interior_props.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheetg",
-        "path": "sprites/spr_sheetg/spr_sheetg.yy"
+        "name": "scr_display_and_streaming",
+        "path": "scripts/scr_display_and_streaming/scr_display_and_streaming.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheeth",
-        "path": "sprites/spr_sheeth/spr_sheeth.yy"
+        "name": "scr_resident_animation",
+        "path": "scripts/scr_resident_animation/scr_resident_animation.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheeti",
-        "path": "sprites/spr_sheeti/spr_sheeti.yy"
+        "name": "scr_contacts_and_messages",
+        "path": "scripts/scr_contacts_and_messages/scr_contacts_and_messages.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheetj",
-        "path": "sprites/spr_sheetj/spr_sheetj.yy"
+        "name": "scr_dance_probe",
+        "path": "scripts/scr_dance_probe/scr_dance_probe.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheetk",
-        "path": "sprites/spr_sheetk/spr_sheetk.yy"
+        "name": "scr_palette_mapping",
+        "path": "scripts/scr_palette_mapping/scr_palette_mapping.yy"
       }
     },
     {
       "id": {
-        "name": "spr_type",
-        "path": "sprites/spr_type/spr_type.yy"
+        "name": "sh_palette_mapping",
+        "path": "shaders/sh_palette_mapping/sh_palette_mapping.yy"
       }
     },
     {
       "id": {
-        "name": "nh_life",
-        "path": "scripts/nh_life/nh_life.yy"
+        "name": "spr_resident_poses",
+        "path": "sprites/spr_resident_poses/spr_resident_poses.yy"
       }
     },
     {
       "id": {
-        "name": "nh_social",
-        "path": "scripts/nh_social/nh_social.yy"
+        "name": "spr_palette_lookup",
+        "path": "sprites/spr_palette_lookup/spr_palette_lookup.yy"
       }
     },
     {
       "id": {
-        "name": "nh_voice",
-        "path": "scripts/nh_voice/nh_voice.yy"
+        "name": "snd_effect_citrus_shuffle",
+        "path": "sounds/snd_effect_citrus_shuffle/snd_effect_citrus_shuffle.yy"
       }
     },
     {
       "id": {
-        "name": "spr_life",
-        "path": "sprites/spr_life/spr_life.yy"
+        "name": "scr_camera_tracking",
+        "path": "scripts/scr_camera_tracking/scr_camera_tracking.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheetl",
-        "path": "sprites/spr_sheetl/spr_sheetl.yy"
+        "name": "scr_gallery_capture",
+        "path": "scripts/scr_gallery_capture/scr_gallery_capture.yy"
       }
     },
     {
       "id": {
-        "name": "spr_sheetm",
-        "path": "sprites/spr_sheetm/spr_sheetm.yy"
+        "name": "scr_shopfront_lighting",
+        "path": "scripts/scr_shopfront_lighting/scr_shopfront_lighting.yy"
       }
     },
     {
       "id": {
-        "name": "nh_display",
-        "path": "scripts/nh_display/nh_display.yy"
+        "name": "spr_lantern_market_ground_floors",
+        "path": "sprites/spr_lantern_market_ground_floors/spr_lantern_market_ground_floors.yy"
       }
     },
     {
       "id": {
-        "name": "nh_cast",
-        "path": "scripts/nh_cast/nh_cast.yy"
+        "name": "spr_rustworks_ground_floors",
+        "path": "sprites/spr_rustworks_ground_floors/spr_rustworks_ground_floors.yy"
       }
     },
     {
       "id": {
-        "name": "nh_contacts",
-        "path": "scripts/nh_contacts/nh_contacts.yy"
+        "name": "spr_neon_heights_ground_floors",
+        "path": "sprites/spr_neon_heights_ground_floors/spr_neon_heights_ground_floors.yy"
       }
     },
     {
       "id": {
-        "name": "nh_dance_test",
-        "path": "scripts/nh_dance_test/nh_dance_test.yy"
+        "name": "spr_old_harbor_ground_floors",
+        "path": "sprites/spr_old_harbor_ground_floors/spr_old_harbor_ground_floors.yy"
       }
     },
     {
       "id": {
-        "name": "nh_palette",
-        "path": "scripts/nh_palette/nh_palette.yy"
+        "name": "spr_underground_city_ground_floors",
+        "path": "sprites/spr_underground_city_ground_floors/spr_underground_city_ground_floors.yy"
       }
     },
     {
       "id": {
-        "name": "sh_ink",
-        "path": "shaders/sh_ink/sh_ink.yy"
+        "name": "spr_green_district_ground_floors",
+        "path": "sprites/spr_green_district_ground_floors/spr_green_district_ground_floors.yy"
       }
     },
     {
       "id": {
-        "name": "spr_cast",
-        "path": "sprites/spr_cast/spr_cast.yy"
+        "name": "spr_central_station_ground_floors",
+        "path": "sprites/spr_central_station_ground_floors/spr_central_station_ground_floors.yy"
       }
     },
     {
       "id": {
-        "name": "spr_ink",
-        "path": "sprites/spr_ink/spr_ink.yy"
+        "name": "spr_sky_district_ground_floors",
+        "path": "sprites/spr_sky_district_ground_floors/spr_sky_district_ground_floors.yy"
       }
     },
     {
       "id": {
-        "name": "snd_fx_shuffle",
-        "path": "sounds/snd_fx_shuffle/snd_fx_shuffle.yy"
+        "name": "spr_station_interface",
+        "path": "sprites/spr_station_interface/spr_station_interface.yy"
       }
     },
     {
       "id": {
-        "name": "nh_camera",
-        "path": "scripts/nh_camera/nh_camera.yy"
+        "name": "spr_lantern_market_upper_floors",
+        "path": "sprites/spr_lantern_market_upper_floors/spr_lantern_market_upper_floors.yy"
       }
     },
     {
       "id": {
-        "name": "nh_gallery",
-        "path": "scripts/nh_gallery/nh_gallery.yy"
+        "name": "spr_rustworks_upper_floors",
+        "path": "sprites/spr_rustworks_upper_floors/spr_rustworks_upper_floors.yy"
       }
     },
     {
       "id": {
-        "name": "spr_paving",
-        "path": "sprites/spr_paving/spr_paving.yy"
+        "name": "spr_neon_heights_upper_floors",
+        "path": "sprites/spr_neon_heights_upper_floors/spr_neon_heights_upper_floors.yy"
       }
     },
     {
       "id": {
-        "name": "spr_roofs",
-        "path": "sprites/spr_roofs/spr_roofs.yy"
+        "name": "spr_old_harbor_upper_floors",
+        "path": "sprites/spr_old_harbor_upper_floors/spr_old_harbor_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_underground_city_upper_floors",
+        "path": "sprites/spr_underground_city_upper_floors/spr_underground_city_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_green_district_upper_floors",
+        "path": "sprites/spr_green_district_upper_floors/spr_green_district_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_central_station_upper_floors",
+        "path": "sprites/spr_central_station_upper_floors/spr_central_station_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sky_district_upper_floors",
+        "path": "sprites/spr_sky_district_upper_floors/spr_sky_district_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_lantern_market_street",
+        "path": "sprites/spr_lantern_market_street/spr_lantern_market_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_rustworks_street",
+        "path": "sprites/spr_rustworks_street/spr_rustworks_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_neon_heights_street",
+        "path": "sprites/spr_neon_heights_street/spr_neon_heights_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_old_harbor_street",
+        "path": "sprites/spr_old_harbor_street/spr_old_harbor_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_underground_city_street",
+        "path": "sprites/spr_underground_city_street/spr_underground_city_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_green_district_street",
+        "path": "sprites/spr_green_district_street/spr_green_district_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_central_station_street",
+        "path": "sprites/spr_central_station_street/spr_central_station_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_sky_district_street",
+        "path": "sprites/spr_sky_district_street/spr_sky_district_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_station_train",
+        "path": "sprites/spr_station_train/spr_station_train.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_foreground_foliage",
+        "path": "sprites/spr_foreground_foliage/spr_foreground_foliage.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "spr_weather_particles",
+        "path": "sprites/spr_weather_particles/spr_weather_particles.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_world_tiles",
+        "path": "scripts/scr_world_tiles/scr_world_tiles.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_lantern_market_ground_floors",
+        "path": "tilesets/tiles_lantern_market_ground_floors/tiles_lantern_market_ground_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_rustworks_ground_floors",
+        "path": "tilesets/tiles_rustworks_ground_floors/tiles_rustworks_ground_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_neon_heights_ground_floors",
+        "path": "tilesets/tiles_neon_heights_ground_floors/tiles_neon_heights_ground_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_old_harbor_ground_floors",
+        "path": "tilesets/tiles_old_harbor_ground_floors/tiles_old_harbor_ground_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_underground_city_ground_floors",
+        "path": "tilesets/tiles_underground_city_ground_floors/tiles_underground_city_ground_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_green_district_ground_floors",
+        "path": "tilesets/tiles_green_district_ground_floors/tiles_green_district_ground_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_central_station_ground_floors",
+        "path": "tilesets/tiles_central_station_ground_floors/tiles_central_station_ground_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_sky_district_ground_floors",
+        "path": "tilesets/tiles_sky_district_ground_floors/tiles_sky_district_ground_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_lantern_market_upper_floors",
+        "path": "tilesets/tiles_lantern_market_upper_floors/tiles_lantern_market_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_rustworks_upper_floors",
+        "path": "tilesets/tiles_rustworks_upper_floors/tiles_rustworks_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_neon_heights_upper_floors",
+        "path": "tilesets/tiles_neon_heights_upper_floors/tiles_neon_heights_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_old_harbor_upper_floors",
+        "path": "tilesets/tiles_old_harbor_upper_floors/tiles_old_harbor_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_underground_city_upper_floors",
+        "path": "tilesets/tiles_underground_city_upper_floors/tiles_underground_city_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_green_district_upper_floors",
+        "path": "tilesets/tiles_green_district_upper_floors/tiles_green_district_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_central_station_upper_floors",
+        "path": "tilesets/tiles_central_station_upper_floors/tiles_central_station_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_sky_district_upper_floors",
+        "path": "tilesets/tiles_sky_district_upper_floors/tiles_sky_district_upper_floors.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_lantern_market_street",
+        "path": "tilesets/tiles_lantern_market_street/tiles_lantern_market_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_rustworks_street",
+        "path": "tilesets/tiles_rustworks_street/tiles_rustworks_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_neon_heights_street",
+        "path": "tilesets/tiles_neon_heights_street/tiles_neon_heights_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_old_harbor_street",
+        "path": "tilesets/tiles_old_harbor_street/tiles_old_harbor_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_underground_city_street",
+        "path": "tilesets/tiles_underground_city_street/tiles_underground_city_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_green_district_street",
+        "path": "tilesets/tiles_green_district_street/tiles_green_district_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_central_station_street",
+        "path": "tilesets/tiles_central_station_street/tiles_central_station_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_sky_district_street",
+        "path": "tilesets/tiles_sky_district_street/tiles_sky_district_street.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_west_terraces",
+        "path": "tilesets/tiles_west_terraces/tiles_west_terraces.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "tiles_east_terraces",
+        "path": "tilesets/tiles_east_terraces/tiles_east_terraces.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_discord_sign_in",
+        "path": "scripts/scr_discord_sign_in/scr_discord_sign_in.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_head_up_display",
+        "path": "scripts/scr_head_up_display/scr_head_up_display.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_interface_router",
+        "path": "scripts/scr_interface_router/scr_interface_router.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_menu_screens",
+        "path": "scripts/scr_menu_screens/scr_menu_screens.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_nameplates",
+        "path": "scripts/scr_nameplates/scr_nameplates.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_satchel_and_wallet",
+        "path": "scripts/scr_satchel_and_wallet/scr_satchel_and_wallet.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tile_collision",
+        "path": "scripts/scr_tile_collision/scr_tile_collision.yy"
       }
     }
   ],
@@ -770,8 +1080,8 @@
   "RoomOrderNodes": [
     {
       "roomId": {
-        "name": "Room1",
-        "path": "rooms/Room1/Room1.yy"
+        "name": "rm_neon_harbor",
+        "path": "rooms/rm_neon_harbor/rm_neon_harbor.yy"
       }
     }
   ],
@@ -847,176 +1157,6 @@
     },
     {
       "$GMTextureGroup": "",
-      "%Name": "Station",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Station",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
-      "%Name": "Atlas0",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Atlas0",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
-      "%Name": "Atlas1",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Atlas1",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
-      "%Name": "Atlas2",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Atlas2",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
-      "%Name": "Atlas3",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Atlas3",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
-      "%Name": "Atlas4",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Atlas4",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
-      "%Name": "Atlas5",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Atlas5",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
-      "%Name": "Atlas6",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Atlas6",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
-      "%Name": "Atlas7",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Atlas7",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
-      "%Name": "Atlas8",
-      "autocrop": false,
-      "border": 2,
-      "compressFormat": "bz2",
-      "customOptions": "",
-      "directory": "harbor",
-      "groupParent": null,
-      "isScaled": true,
-      "loadType": "dynamicgroup",
-      "mipsToGenerate": 0,
-      "name": "Atlas8",
-      "resourceType": "GMTextureGroup",
-      "resourceVersion": "2.0",
-      "targets": -1
-    },
-    {
-      "$GMTextureGroup": "",
       "%Name": "Atlas9",
       "autocrop": false,
       "border": 2,
@@ -1051,7 +1191,7 @@
     },
     {
       "$GMTextureGroup": "",
-      "%Name": "Atlas11",
+      "%Name": "Floor0",
       "autocrop": false,
       "border": 2,
       "compressFormat": "bz2",
@@ -1061,14 +1201,14 @@
       "isScaled": true,
       "loadType": "dynamicgroup",
       "mipsToGenerate": 0,
-      "name": "Atlas11",
+      "name": "Floor0",
       "resourceType": "GMTextureGroup",
       "resourceVersion": "2.0",
       "targets": -1
     },
     {
       "$GMTextureGroup": "",
-      "%Name": "Atlas12",
+      "%Name": "Floor1",
       "autocrop": false,
       "border": 2,
       "compressFormat": "bz2",
@@ -1078,7 +1218,381 @@
       "isScaled": true,
       "loadType": "dynamicgroup",
       "mipsToGenerate": 0,
-      "name": "Atlas12",
+      "name": "Floor1",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Floor2",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Floor2",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Floor3",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Floor3",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Floor4",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Floor4",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Floor5",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Floor5",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Floor6",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Floor6",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Floor7",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Floor7",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Loft0",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Loft0",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Loft1",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Loft1",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Loft2",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Loft2",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Loft3",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Loft3",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Loft4",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Loft4",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Loft5",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Loft5",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Loft6",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Loft6",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Loft7",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Loft7",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Quay0",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Quay0",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Quay1",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Quay1",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Quay2",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Quay2",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Quay3",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Quay3",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Quay4",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Quay4",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Quay5",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Quay5",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Quay6",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Quay6",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Quay7",
+      "autocrop": false,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "harbor",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "dynamicgroup",
+      "mipsToGenerate": 0,
+      "name": "Quay7",
       "resourceType": "GMTextureGroup",
       "resourceVersion": "2.0",
       "targets": -1

@@ -56,299 +56,439 @@ def frame(kind, f):
             dx = x + 2 * q + round(sin(t * 0.6))
             line((255, 246, 203, 215 - t * 16), dx, y - t // 2, dx - 1, y - 1 - t // 2)
 
-    if kind == 0:  # silk lantern and tassel
-        x = 6 + u
-        line(INK, 3, -16, x, -20, x + 3, -16)
-        line(GOLD, x, -9, x + u, -5)
-        rect(x - 2, -18, x + 2, -7, INK)
-        oval(x - 5, -17, x + 5, -8, INK)
-        oval(x - 4, -16, x + 4, -9, DARK)
-        oval(x - 3, -16, x + 2, -9, RED)
-        rect(x - 1, -16, x + 1, -9, ROSE)
-        line(GOLD, x - 3, -12, x + 3, -12)
-        glint(x, -12, MILK if v > 0 else GOLD)
-        dot(x + u, -5, RED)
-    elif kind in (1, 14):  # fruit basket or sourdough
-        for i in range(3):
-            x = i * 4 - 4
-            y = -16 - int(i == 1) - int(f in (3 + i, 4 + i))
+    def stamp(x, y, colors, rows):
+        for j, row in enumerate(rows):
+            for k, c in enumerate(row):
+                if c != ".":
+                    dot(x + k, y + j, colors[int(c)])
+
+    # Sway, height and the brief high point of a gesture are offset. Hard
+    # edges move in whole pixels even on a prop resting in a stationary hand.
+    arc = round(2 * sin(a - 0.55))
+    dip = round(cos(a + 0.6))
+    if kind == 0:
+        # Collapsible paper lamp. The tassel lags behind its wire bail.
+        x, y = 7 + u, -13 + dip
+        line(INK, 3, -15, x - 1, y - 8, x + 4, y - 3)
+        line(GOLD, x, y + 4, x + arc, y + 9)
+        rect(x - 3, y - 6, x + 3, y + 5, INK)
+        oval(x - 5, y - 5, x + 5, y + 4, INK)
+        oval(x - 4, y - 4, x + 4, y + 3, DARK)
+        oval(x - 3, y - 4, x + 2, y + 3, RED)
+        rect(x - 1, y - 4, x + 1, y + 3, ROSE)
+        for j in (-3, 0, 2):
+            line(RUST, x - 3, y + j, x + 3, y + j)
+        line(GOLD, x - 2, y - 6, x + 2, y - 6)
+        line(GOLD, x - 2, y + 4, x + 2, y + 4)
+        glint(x - 1, y - 1, MILK if v > 0 else GOLD)
+        line(RED, x + arc - 1, y + 8, x + arc + 1, y + 8)
+        dot(x + arc, y + 9, GOLD)
+    elif kind in (1, 14):
+        y = -15 + dip
+        line(INK, -7, y + 1, -5, y - 5, 4, y - 5, 7, y + 1, w=2)
+        line(RUST, -7, y, -5, y - 5, 4, y - 5, 7, y)
+        for j in range(3):
+            x = j * 5 - 5
+            b = y - (3 if j == 1 else 1) - int(f in (3 + j, 4 + j))
             if kind == 14:
-                oval(x - 2, y - 6 + i, x + 3, -14, INK)
-                oval(x - 1, y - 5 + i, x + 2, -14, GOLD)
-                for j in (-2, 0):
-                    line(MILK, x, y + j + i - 1, x + 1, y + j + i - 2)
+                line(INK, x - 1, y + 1, x + 1, b - 5, w=5)
+                line(GOLD, x - 1, y, x + 1, b - 4, w=3)
+                for k in (0, 2):
+                    line(MILK, x - 1, b - k, x + 1, b - k - 1)
             else:
-                oval(x - 3, y - 3, x + 3, y + 3, INK)
-                oval(x - 2, y - 2, x + 2, y + 2, [RED, GOLD, ROSE][i])
-                line(LEAF, x, y - 3, x + 1, y - 4)
-                dot(x - 1, y - 1, MILK)
-        poly(INK, -8, -16, 8, -16, 6, -10, -5, -10)
-        rect(-5, -14, 5, -11, RUST)
-        rect(-7, -15, 7, -15, GOLD)
-        for i in range(-4, 6, 2):
-            line(ROSE, i, -14, i + 1, -12)
+                col = (RED, GOLD, ROSE)[j]
+                oval(x - 3, b - 3, x + 3, b + 3, INK)
+                oval(x - 2, b - 2, x + 2, b + 2, col)
+                dot(x - 1, b - 1, MILK)
+                line(LEAF, x, b - 3, x + 2, b - 4)
+                dot(x + 1, b - 3, TEAL)
+        poly(INK, -9, y, 9, y, 6, y + 6, -6, y + 6)
+        rect(-5, y + 1, 5, y + 4, RUST)
+        line(GOLD, -7, y + 1, 7, y + 1)
+        line(ROSE, -5, y + 4, 5, y + 4)
+        for x in range(-5, 6, 3):
+            line(GOLD, x, y + 2, x + 1, y + 3)
         if kind == 14:
-            steam(3, -20)
-    elif kind == 2:  # a pancake flips out of the pan
-        y = -16 - round(9 * sin(f * pi / 12))
-        x = 9 + u
-        oval(x - 4, y - abs(v), x + 4, y + 1, RUST)
-        oval(x - 3, y - abs(v), x + 3, y, GOLD)
-        line(MILK, x - 2, y - abs(v), x, y - abs(v))
-        line(INK, 0, -16, 8, -14, w=3)
-        line(RUST, 0, -16, 8, -14)
-        poly(INK, 4, -16, 17, -16, 14, -12, 7, -12)
-        line(STEEL, 5, -15, 15, -15)
-        line(BLUE, 7, -14, 14, -14)
+            steam(2, y - 7)
+        elif f in (3, 4, 5):
+            glint(6, y - 4, MILK)
+    elif kind == 2:
+        # Flat at takeoff and landing, edge on near the apex of the toss.
+        h = round(11 * sin(pi * f / 12))
+        x = 10 + u
+        y = -16 - h
+        b = round(2 * abs(cos(a / 2)))
+        oval(x - 5, y - b - 1, x + 5, y + b, INK)
+        oval(x - 4, y - b, x + 4, y + b, RUST)
+        line(GOLD, x - 3, y - b, x + 3, y - b, w=1 + (b > 0))
+        dot(x - 2, y - b, MILK)
+        line(INK, 0, -16, 9, -13, w=4)
+        line(RUST, 0, -16, 9, -13, w=2)
+        line(GOLD, 1, -16, 5, -15)
+        poly(INK, 3, -16, 18, -16, 15, -11, 7, -11)
+        line(STEEL, 5, -15, 16, -15)
+        line(BLUE, 7, -14, 15, -14, 14, -13, 8, -13)
+        dot(8, -13, ICE)
         if f in (4, 5, 6):
-            glint(16, y + 2, GOLD)
-    elif kind in (3, 23):  # air mail or the folded morning paper
-        x = (u + 1) // 2
-        rect(-5, -20, 6, -13, INK)
-        rect(-4, -19, 5, -14, MILK)
+            glint(16, y + 3, GOLD)
+    elif kind in (3, 23):
+        x = u // 2
+        y = -18 + dip
+        poly(INK, -7, y - 2, 6, y - 3, 7, y + 5, -6, y + 6)
+        poly(MILK, -6, y - 1, 5, y - 2, 6, y + 4, -5, y + 5)
         if kind == 3:
-            line(RUST, -4, -19, x, -16, 5, -19)
-            rect(x, -17, x + 1, -16, RED)
-            dot(4, -18, BLUE)
+            line(RUST, -6, y - 1, x, y + 2, 5, y - 2)
+            line(RUST, -5, y + 4, -2, y + 2)
+            rect(3, y - 1, 4, y, BLUE)
+            rect(x - 1, y + 1, x + 1, y + 3, DARK)
+            dot(x, y + 1, RED)
         else:
-            rect(-4, -19, 4, -18, BLUE)
-            rect(-3, -16, -1, -15, RED)
-            for j in (-16, -14):
-                line(STEEL, 1, j, 4 + x, j)
-            line(ICE, 4 + x, -17, 4 + x, -15)
-    elif kind == 4:  # blossom stems and a loose petal
-        for i in range(5):
-            x = 3 + 2 * i + u
-            y = -20 - [1, 4, 2, 5, 1][i]
-            line(TEAL, 2, -11, x, y, w=2)
-            line(LEAF, 3, -13, x + 2, y + 2)
-            oval(x - 2, y - 2, x + 2, y + 2, [RED, LILAC, MILK, GOLD, RED][i])
-            glint(x, y, [ROSE, MILK, GOLD, MILK, ROSE][i])
-        poly(INK, 0, -13, 3, -18, 10, -16, 3, -10)
-        poly(MILK, 1, -13, 3, -17, 8, -16, 3, -11)
-        line(RED, 2, -13, 5, -13)
-        if f < 9:
-            line(LILAC, 12 + v, -19 + f, 13 + v, -19 + f)
-    elif kind in (5, 20, 21):  # socket, sign brush, platform wand
-        x, y = 10 + u * 2, -23 + v
-        line(INK, 1, -13, x, y, w=4)
-        line([STEEL, GOLD, RED][[5, 20, 21].index(kind)], 1, -13, x, y, w=2)
+            line(BLUE, -5, y, 5, y - 1, w=2)
+            rect(-4, y + 2, -1, y + 3, RED)
+            for z in (1, 3):
+                line(STEEL, 1, y + z, 4 + x, y + z)
+            line(ICE, 5 + x, y - 1, 6 + x, y + 4)
+    elif kind == 4:
+        for j in range(5):
+            x = 3 + j * 2 + u
+            y = -19 - (1, 4, 2, 5, 0)[j] + dip
+            line(TEAL, 3, -11, x, y, w=2)
+            line(LEAF, 4, -13, x + 1, y + 3)
+            c = (RED, LILAC, MILK, GOLD, RED)[j]
+            stamp(
+                x - 2,
+                y - 2,
+                [INK, c, GOLD, MILK],
+                [".11..", "11311", ".121.", "11.11", "..1.."],
+            )
+        poly(INK, -1, -14, 3, -19, 11, -16, 3, -9)
+        poly(MILK, 0, -14, 3, -18, 9, -16, 3, -11)
+        line(RED, 1, -14, 5, -12)
+        dot(3, -13, GOLD)
+        if f < 10:
+            line(LILAC, 12 + arc, -21 + f, 13 + arc, -20 + f)
+    elif kind in (5, 20, 21):
+        x, y = 11 + u * 2, -22 + v
+        line(INK, 2, -13, x, y, w=4)
+        line((STEEL, GOLD, RED)[(5, 20, 21).index(kind)], 2, -13, x, y, w=2)
+        line(RUST, 1, -12, 5, -16, w=2)
+        dot(3, -14, GOLD)
         if kind == 5:
-            oval(x - 4, y - 4, x + 3, y + 3, INK)
-            oval(x - 3, y - 3, x + 2, y + 2, STEEL)
+            oval(x - 4, y - 4, x + 4, y + 4, INK)
+            oval(x - 3, y - 3, x + 3, y + 3, STEEL)
             line((0, 0, 0, 0), x, y, x + 4, y - 4, w=3)
-            line(ICE, x - 2, y - 2, x - 1, y - 3)
+            line(ICE, x - 2, y - 1, x - 2, y - 2, x, y - 3)
+            line(BLUE, x, y + 2, x + 2, y + 1)
         if kind == 20:
-            poly(INK, x - 3, y - 1, x + 4, y - 7, x + 3, y + 2)
-            poly(RED, x - 2, y - 1, x + 3, y - 6, x + 2, y + 1)
+            poly(INK, x - 3, y - 1, x + 3, y - 8, x + 4, y + 1, x, y + 3)
+            poly(RED, x - 2, y - 1, x + 2, y - 6, x + 3, y, x, y + 2)
             line(MILK, x - 2, y - 1, x + 1, y + 1)
-            dot(x + 4, y + f // 3, ROSE)
+            line(GOLD, x + 1, y - 4, x + 2, y - 5)
+            if f < 8:
+                line(ROSE, x + 4, y + f // 2, x + 4, y + 1 + f // 2)
         if kind == 21:
-            line(MILK, 6 + u, -18 + v // 2, x, y)
+            line(MILK, 7 + u, -18 + v // 2, x, y)
+            rect(x - 1, y - 2, x + 1, y, GOLD)
             if f < 4 or f > 8:
-                glint(x + 1, y - 1, GOLD)
-    elif kind == 6:  # revolving pinwheel
-        line(RUST, 3, -12, 11, -24, w=2)
-        line(GOLD, 3, -12, 11, -24)
-        for i, c in enumerate([RED, SEA, MILK, GOLD]):
-            r = a + i * pi / 2
-            x, y = round(cos(r) * 7), round(sin(r) * 7)
-            poly(c, 11, -24, 11 + x, -24 + y, 11 + (x - y) // 2, -24 + (x + y) // 2)
-        oval(10, -25, 12, -23, INK)
-        dot(11, -24, MILK)
-    elif kind == 7:  # the broom scatters dust
+                glint(x, y - 2, MILK)
+    elif kind == 6:
+        # Each folded vane has a lighter turned edge.
+        line(INK, 3, -12, 12, -24, w=3)
+        line(GOLD, 3, -12, 12, -24)
+        for i, c in enumerate((RED, SEA, MILK, GOLD)):
+            angle = a + i * pi / 2
+            x = round(cos(angle) * 8)
+            y = round(sin(angle) * 8)
+            p = 12 + (x - y) // 2
+            q = -24 + (x + y) // 2
+            poly(INK, 12, -24, 12 + x, -24 + y, p, q)
+            poly(c, 12, -24, 12 + x, -24 + y, p - 1, q)
+            line((ROSE, ICE, GOLD, MILK)[i], 12 + x, -24 + y, p, q)
+        oval(10, -26, 14, -22, INK)
+        oval(11, -25, 13, -23, GOLD)
+        dot(12, -24, MILK)
+    elif kind == 7:
         x = 9 + 3 * u
-        line(INK, 0, -21, x, -5, w=3)
-        line(GOLD, 0, -21, x, -5)
-        poly(INK, x - 3, -8, x + 2, -8, x + 6, -1, x - 4, -1)
-        poly(RUST, x - 2, -7, x + 1, -7, x + 5, -2, x - 3, -2)
-        for q in (-2, 0, 2):
-            line(GOLD, x + q // 2, -5, x + q + 1, -2)
+        line(INK, 0, -20, x, -5, w=3)
+        line(GOLD, 0, -20, x, -5)
+        poly(INK, x - 3, -9, x + 2, -9, x + 6, -1, x - 4, -1)
+        poly(RUST, x - 2, -8, x + 1, -8, x + 5, -2, x - 3, -2)
+        for k in (-2, 0, 2):
+            line(GOLD, x + k // 2, -6, x + k + 1, -2)
         line(RED, x - 2, -7, x + 2, -7)
+        dot(x, -8, MILK)
         if f < 7:
             dot(x + 7, -2 - f // 2, MILK)
             dot(x + 5, -3 - f // 2, GOLD)
+            dot(x + 4, -3 - f // 3, ROSE)
     elif kind == 8:
         y = -19 + v
-        oval(3, y, 8, y + 5, INK)
-        oval(4, y + 1, 7, y + 4, ICE)
-        rect(-4, y, 5, y + 6, INK)
+        oval(3, y, 9, y + 6, INK)
+        oval(4, y + 1, 8, y + 5, MILK)
+        oval(5, y + 2, 7, y + 4, BLUE)
+        poly(INK, -5, y, 6, y, 5, y + 7, -3, y + 7)
         rect(-3, y + 1, 4, y + 5, MILK)
-        rect(-2, y + 1, 3, y + 1, RUST)
-        rect(-3, y + 4, 4, y + 5, TEAL)
-        steam(1, y - 2)
-    elif kind == 9:  # page turn
-        poly(INK, -7, -20, 0, -18, 7, -20, 7, -12, 0, -11, -7, -12)
-        poly(DARK, -6, -19, 0, -17, 6, -19, 6, -13, 0, -12, -6, -13)
-        line(GOLD, 0, -17, 0, -12)
-        line(MILK, -6, -20, 0, -18, 6, -20)
-        if f < 8:
-            poly(MILK, 0, -18, 5 - f * 2, -21, 5 - f * 2, -17, 0, -15)
-        line(GOLD, 2, -16, 4, -17)
+        oval(-5, y - 2, 6, y + 2, INK)
+        oval(-4, y - 1, 5, y + 1, RUST)
+        line(GOLD, -2, y - 1, 2, y - 1)
+        line(TEAL, -3, y + 4, 4, y + 4)
+        line(ICE, -2, y + 5, 3, y + 5)
+        steam(1, y - 3)
+    elif kind == 9:
+        y = -18 + dip
+        poly(INK, -8, y - 2, 0, y, 8, y - 2, 8, y + 6, 0, y + 8, -8, y + 6)
+        poly(DARK, -7, y - 1, 0, y + 1, 7, y - 1, 7, y + 5, 0, y + 7, -7, y + 5)
+        line(GOLD, 0, y + 1, 0, y + 6)
+        line(MILK, -7, y - 2, 0, y, 7, y - 2)
+        if f < 9:
+            x = round(cos(f * pi / 8) * 6)
+            poly(MILK, 0, y, x, y - 3, x, y + 2, 0, y + 4)
+            line(ICE, x, y - 3, x, y + 2)
+        line(GOLD, 2, y + 3, 5, y + 2)
+        line(RUST, -6, y + 3, -3, y + 4)
     elif kind == 10:
         x = 7 + u
-        line(INK, 3, -17, x, -8)
-        poly(TEAL, x, -11, x + 4, -6, x - 4, -6)
-        oval(x - 4, -16, x + 4, -7, INK)
-        oval(x - 3, -15, x + 3, -8, TEAL)
-        oval(x - 3, -14, x, -9, ICE)
-        dot(x - 1, -13, INK)
-        line(SEA, x, -11, x + 2, -12)
-        dot(x + 5, -8 + v, ICE)
+        y = -12 + dip
+        line(INK, 3, -17, x, y - 3)
+        poly(INK, x, y + 1, x + 5, y + 7, x - 5, y + 7)
+        poly(TEAL, x, y + 2, x + 3, y + 6, x - 3, y + 6)
+        oval(x - 4, y - 5, x + 4, y + 5, INK)
+        oval(x - 3, y - 4, x + 3, y + 4, TEAL)
+        oval(x - 3, y - 3, x + 1, y + 2, ICE)
+        dot(x - 1, y - 2, INK)
+        line(SEA, x, y + 1, x + 3, y)
+        line(BLUE, x - 1, y + 2, x + 1, y + 3)
+        dot(x + 6, y + 4 + v, ICE)
     elif kind == 11:
         y = -20 + max(v, 0)
-        rect(-5, y, 6, y + 7, INK)
-        rect(-3, y - 2, 1, y, INK)
-        rect(-4, y + 1, 5, y + 3, STEEL)
-        oval(-2, y, 4, y + 6, BLUE)
-        oval(-1, y + 1, 3, y + 5, INK)
-        dot(2, y + 2, ICE)
+        stamp(
+            -6,
+            y - 2,
+            [INK, BLUE, STEEL, ICE, RUST, MILK],
+            [
+                "..00000.......",
+                "..03330.......",
+                "00000000000000",
+                "02322222222520",
+                "02222000002220",
+                "01110233320110",
+                "01410230320110",
+                "01110200320110",
+                "01111022201110",
+                "00000000000000",
+            ],
+        )
+        dot(1 + dip, y + 3, ICE)
         if f in (2, 3, 4):
             glint(5, y - 1, MILK)
-    elif kind in (12, 18):
-        if kind == 12:
-            line(INK, 4, -12, 8, -32, w=2)
-            line(GOLD, 4, -12, 8, -32)
-            poly(DARK, 8, -31, 20, -29 + u, 16, -25 + v, 18, -22 + v, 7, -24)
-            poly(RED, 8, -31, 20, -29 + u, 15, -25 + v, 7, -26)
-            line(GOLD, 8, -29, 14, -28 + u, 17, -28 + u)
-            glint(10, -28, MILK)
-        else:
-            x, y = 14 + u, -35 + v
-            line(MILK, 4, -16, 11, -23, x, y)
-            line(GOLD, x, y + 5, x + u, y + 10, x + 4, y + 14 + v)
-            poly(INK, x, y - 7, x + 6, y, x, y + 8, x - 6, y)
-            poly(GOLD, x, y - 6, x + 5, y, x, y + 7, x - 5, y)
-            poly(RED, x, y - 6, x + 5, y, x, y + 1, x - 5, y)
-            line(MILK, x, y - 6, x, y + 6)
-            dot(x + u, y + 10, RED)
+    elif kind == 12:
+        line(INK, 4, -12, 9, -34, w=2)
+        line(GOLD, 4, -12, 9, -34)
+        oval(8, -35, 10, -33, INK)
+        dot(9, -34, MILK)
+        poly(DARK, 9, -32, 21, -29 + u, 17, -25 + v, 20, -21 + v, 7, -23)
+        poly(RED, 9, -32, 20, -29 + u, 15, -25 + v, 8, -26)
+        line(GOLD, 10, -30, 14, -29 + u, 18, -29 + u)
+        line(ROSE, 9, -25, 16, -24 + v)
+        glint(12, -28, MILK)
     elif kind == 13:
-        line(INK, 6, -16, 11 + u, -27, w=2)
-        line(STEEL, 6, -16, 11 + u, -27)
-        rect(-4, -19, 8, -11, INK)
-        rect(-3, -18, 7, -12, BLUE)
-        rect(-2, -17, 2, -13, INK)
-        for i in range(3):
-            line(STEEL, -2, -17 + i * 2, 2, -17 + i * 2)
-        rect(4, -17, 6, -16, SEA)
-        dot(5, -14, RED)
+        line(INK, 6, -16, 12 + u, -28, w=2)
+        line(STEEL, 6, -16, 12 + u, -28)
+        rect(-5, -19, 9, -10, INK)
+        rect(-4, -18, 8, -11, BLUE)
+        rect(-3, -17, 2, -12, INK)
+        for k in range(3):
+            line(STEEL, -3, -17 + k * 2, 2, -17 + k * 2)
+        rect(4, -17, 7, -15, TEAL)
+        line(SEA, 4, -16, 6, -16)
+        dot(5, -13, RED)
+        dot(7, -13, GOLD)
+        dot(12 + u, -28, ICE)
         if f < 6:
-            line(ICE, 13 + u, -26, 14 + u, -28)
+            line(ICE, 14 + u, -26, 15 + u, -28)
+            dot(17 + u, -29, STEEL)
     elif kind == 15:
-        oval(1, -19, 8, -12, INK)
-        oval(2, -18, 7, -13, GOLD)
-        oval(3, -17, 6, -14, INK2)
-        for i in range(3):
-            x = 2 + 2 * i + u
-            line(INK, 4, -13, x, -8 + i, w=3)
-            line([GOLD, ICE, ROSE][i], 4, -13, x, -8 + i)
-            dot(x + 1, -9 + i, MILK)
+        oval(0, -20, 8, -12, INK)
+        oval(1, -19, 7, -13, GOLD)
+        oval(2, -18, 6, -14, INK2)
+        for j in range(3):
+            x = 1 + 3 * j + u
+            y = -7 + j + dip
+            line(INK, 4, -13, x, y, w=3)
+            line((GOLD, ICE, ROSE)[j], 4, -13, x, y)
+            line((GOLD, ICE, ROSE)[j], x, y, x + 2, y - 1)
+            dot(x + 1, y - 1, MILK)
         if f in (2, 3):
             glint(7, -17, GOLD)
     elif kind == 16:
-        line(INK, -4, -12, 15, -23 + v, w=5)
-        line(RUST, -4, -12, 15, -23 + v, w=3)
-        oval(-9, -19, 2, -8, INK)
-        oval(-8, -18, 1, -9, RED)
-        oval(-3, -20, 5, -11, INK)
-        oval(-3, -19, 4, -12, ROSE)
-        oval(-2, -17, 2, -13, INK)
-        line(MILK, -5, -13, 15, -23 + v)
+        line(INK, -4, -12, 16, -23 + v, w=5)
+        line(RUST, -4, -12, 16, -23 + v, w=3)
+        oval(-10, -19, 2, -7, INK)
+        oval(-9, -18, 1, -8, DARK)
+        oval(-4, -21, 6, -11, INK)
+        oval(-3, -20, 5, -12, ROSE)
+        oval(-6, -18, 2, -10, RED)
+        oval(-3, -18, 2, -13, INK)
+        line(GOLD, -8, -15, -7, -12, -6, -12)
+        line(MILK, -6, -12, 16, -23 + v)
+        line(RUST, -7, -16 + u, -3, -12 + u, w=2)
         line(GOLD, -6, -15 + u, -2, -12 + u, w=2)
-        dot(15, -24 + v, ICE)
+        for x in (14, 16):
+            dot(x, -24 + v, ICE)
+            dot(x + 1, -21 + v, GOLD)
     elif kind == 17:
-        x = 9 + u
+        x = 10 + u
         y = -11 + round(cos(a) * 7)
         line(MILK, 5, -16, x, y)
-        oval(x - 3, y - 3, x + 3, y + 3, INK)
-        oval(x - 2, y - 2, x + 2, y + 2, RED)
+        oval(x - 4, y - 3, x + 4, y + 3, INK)
+        oval(x - 3, y - 2, x + 3, y + 2, RED)
         line(GOLD, x - u, y - v, x + u, y + v)
+        line(ROSE, x - 2, y - 1, x, y - 2)
         dot(x, y, ICE)
+    elif kind == 18:
+        x = 14 + u
+        y = -35 + v
+        line(MILK, 4, -16, 10, -23, x, y)
+        line(GOLD, x, y + 5, x + u, y + 10, x + 4, y + 14 + arc)
+        poly(INK, x, y - 7, x + 7, y, x, y + 9, x - 7, y)
+        poly(GOLD, x, y - 6, x + 6, y, x, y + 8, x - 6, y)
+        poly(RED, x, y - 6, x + 6, y, x, y + 1, x - 6, y)
+        line(MILK, x, y - 6, x, y + 7)
+        line(RUST, x - 5, y, x + 5, y)
+        line(RED, x + u - 1, y + 10, x + u + 1, y + 10)
+        dot(x + 3, y + 13 + arc, ICE)
     elif kind == 19:
-        rect(-4, -20, 5, -11, INK)
-        rect(-3, -19, 4, -12, TEAL)
-        rect(-2, -21, 3, -20, RUST)
-        line(ICE, -3, -18, -3, -14)
-        glint(1 + u, -16 + v, GOLD)
-        dot(1 - u, -15 - v, MILK)
-        dot(7 + u, -21 + v, GOLD)
+        stamp(
+            -5,
+            -22,
+            [INK, TEAL, STEEL, ICE, RUST, BLUE],
+            [
+                "..0000000..",
+                "..0444440..",
+                ".000000000.",
+                "03222222220",
+                "03111111150",
+                "03111111150",
+                "03111111150",
+                "03111111150",
+                "02111111150",
+                "05222222250",
+                ".000000000.",
+            ],
+        )
+        glint(u, -16 + v, GOLD)
+        dot(2 - u, -15 - v, MILK)
+        dot(8 + u, -21 + v, GOLD)
     elif kind == 22:
-        poly(INK, 1, -13, 4, -25, 9 + u, -25, 14 + u, -22, 16 + u, -18, 14 + u, -15)
-        poly(RED, 2, -14, 5, -24, 9 + u, -24, 13 + u, -22, 15 + u, -18, 14 + u, -16)
-        for x, y in [(5, -24), (9 + u, -24), (13 + u, -22), (15 + u, -18)]:
+        poly(INK, 1, -13, 3, -25, 9 + u, -26, 14 + u, -23, 17 + u, -18, 14 + u, -14)
+        poly(RED, 2, -14, 4, -24, 9 + u, -25, 13 + u, -22, 16 + u, -18, 14 + u, -15)
+        for x, y in ((4, -24), (9 + u, -25), (13 + u, -22), (16 + u, -18)):
             line(GOLD, 2, -14, x, y)
+            dot(x - 1, y + 1, MILK)
+        line(DARK, 2, -14, 6, -22)
         dot(2, -14, MILK)
     else:
-        # Profile stripes, a lifted rim and droplets falling independently.
         low, mid, high = CANOPIES[kind - 24]
-        k = round(sin(a))
+        tilt = round(sin(a))
+        # Four individually edged gores, alternating piping and a lowered
+        # front scallop. Adjacent ribs share the same swinging outer rim.
         rect(-1, -45, 0, -41, INK)
         dot(-1, -44, high)
         poly(
             INK,
-            -18,
-            -32 + k,
-            -14,
-            -38 + k,
-            -7,
-            -42,
+            -19,
+            -31 + tilt,
+            -15,
+            -37 + tilt,
+            -8,
+            -41,
             0,
             -43,
-            7,
-            -42,
-            14,
-            -38 - k,
+            8,
+            -41,
+            15,
+            -37 - tilt,
+            19,
+            -31 - tilt,
             18,
-            -32 - k,
-            18,
-            -30 - k,
-            10,
-            -31,
-            5,
+            -29 - tilt,
+            12,
             -30,
+            6,
+            -29,
             0,
-            -31,
-            -5,
             -30,
-            -10,
-            -31,
+            -6,
+            -29,
+            -12,
+            -30,
             -18,
-            -30 + k,
+            -29 + tilt,
         )
         poly(
             low,
-            -17,
-            -32 + k,
-            -13,
-            -37 + k,
+            -18,
+            -31 + tilt,
+            -14,
+            -37 + tilt,
             -7,
-            -41,
+            -40,
             0,
             -42,
             7,
-            -41,
-            13,
-            -37 - k,
-            17,
-            -32 - k,
-            10,
-            -32,
-            5,
+            -40,
+            14,
+            -37 - tilt,
+            18,
+            -31 - tilt,
+            12,
             -31,
-            -5,
+            6,
+            -30,
+            0,
             -31,
+            -6,
+            -30,
+            -12,
+            -31,
+        )
+        poly(
+            mid,
+            -15,
+            -33 + tilt,
             -10,
+            -38,
+            -2,
+            -41,
+            4,
+            -40,
+            12,
+            -37 - tilt,
+            15,
+            -33 - tilt,
+            7,
+            -32,
+            -6,
             -32,
         )
-        poly(mid, -16, -34 + k, -10, -39, 0, -42, 9, -39, 14, -35 - k, 7, -33, -11, -33)
-        poly(high, -9, -37, -5, -40, 0, -42, -2, -40, -5, -37)
-        line(low, -8, -32, -6, -38, -1, -42)
-        line(low, 8, -32, 6, -38, 0, -42)
-        for x in range(-15, 16, 5):
-            dot(x, -33 - round(x * k / 16), high)
-        for i in (-1, 1):
-            q = (f + 5 * i + 12) % 12
-            line(ICE, 17 * i, -30 + q - i * k, 17 * i, -29 + q - i * k)
+        poly(high, -11, -35, -7, -39, -1, -41, -4, -38, -6, -35)
+        for sign in (-1, 1):
+            line(low, sign * 11, -31, sign * 8, -37, sign * 2, -41)
+            line(high, sign * 15, -34 - sign * tilt, sign * 12, -36 - sign * tilt)
+            line(
+                INK, sign * 17, -31 - sign * tilt, sign * 11, -32, sign * 6, -31, 0, -32
+            )
+            if kind % 2:
+                line(high, sign * 10, -33, sign * 6, -34, sign * 2, -33)
+            else:
+                dot(sign * 8, -34, high)
+                dot(sign * 4, -33, high)
+            t = (f + 5 * sign + 12) % 12
+            line(
+                ICE, 18 * sign, -30 + t - sign * tilt, 18 * sign, -29 + t - sign * tilt
+            )
+        dot(-2, -41, MILK)
+        line(high, 0, -40, 0, -34)
     return out
 
 

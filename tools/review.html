@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Harbor · Visual review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#0c0e25;color:#fff6cb;font:15px/1.5 ui-monospace,monospace;--line:#2d4463;--bright:#86e3b6}
+body{margin:0 auto;max-width:1400px;padding:28px 30px}
+header,nav,footer,section,.bar{display:flex;align-items:center;gap:10px}
+header,footer,section{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:28px}
+strong{color:#fec367;letter-spacing:2px;font-size:19px}
+main{display:grid;grid-template-columns:252px minmax(0,1fr);gap:26px}
+article{max-width:960px;min-width:0}
+aside{max-height:calc(100vh - 190px);overflow-y:auto;padding-right:7px;scrollbar-color:#335e6e #0c0e25}
+button,select{font:inherit;padding:7px 13px;cursor:pointer;background:#17254c;color:inherit;border:1px solid #2d4463;border-radius:3px}
+button:hover,select:hover{border-color:#fec367}
+button:focus-visible,select:focus-visible{outline:2px solid #fff6cb}
+button[aria-pressed=true]{color:#0c0e25;background:var(--bright)}
+aside button{display:block;width:100%;border:0;text-align:left;background:none;padding:12px 11px;font-size:14px}
+aside button small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+h1{font:600 clamp(17px,2vw,24px)/1.3 system-ui;margin:0}
+h2{color:#86e3b6;font-size:11px;letter-spacing:1.5px;margin:0 0 12px}
+section{min-height:54px;margin-bottom:14px}
+img{display:block;box-shadow:0 0 0 2px var(--line);width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+footer{margin-top:20px;font-size:13px;color:#a2c1d5}
+#story{color:#fff6cb;margin:0}
+#count{white-space:nowrap}
+a{color:var(--bright)}
+@media(max-width:840px){body{padding:16px 12px}header{flex-wrap:wrap;gap:14px;margin-bottom:14px}nav, .bar{flex-wrap:wrap;gap:6px}main{display:flex;flex-direction:column-reverse;gap:16px}aside{max-height:45vh}aside button{padding:8px}section{align-items:start;flex-direction:column;gap:12px}footer{align-items:start;flex-wrap:wrap}select{font-size:14px;max-width:200px}button{font-size:13px}article{width:100%}}
+</style>
+<header><strong>NEON HARBOR</strong><nav><select aria-label="District or interface" id="choose"></select><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></nav></header>
+<main>
+<aside id="scenes" aria-label="Scenes"></aside>
+<article>
+<h2 id="location"></h2>
+<section><h1 id="heading"></h1><div class="bar" id="light"></div></section>
+<img id="frame" width="480" height="270" alt="">
+<footer><p id="story"></p><span id="count"></span></footer>
+</article>
+</main>
+<script>
+const {chapters,images}=/* CAPTURES */;
+const el=id=>document.getElementById(id);
+let chapter=6, page=1, hour="Noon";
+const chooser=el("choose");
+for(let c of chapters)chooser.add(new Option(c.name));
+function button(parent,text,active,click){
+ const b=document.createElement("button"); b.textContent=text; b.setAttribute("aria-pressed",active); b.onclick=click;parent.append(b);return b;
+}
+function show(){
+ const {pages,name}=chapters[chapter], p=pages[page];
+ chooser.selectedIndex=chapter;
+ el("location").textContent=name.toUpperCase()+"   /   "+p.kind.toUpperCase();
+ el("heading").textContent=p.name;
+ el("story").textContent=p.caption || "Native capture · 480 × 270";
+ el("count").textContent=(page+1)+" / "+pages.length;
+ const choice=p.plates[hour]?hour:Object.keys(p.plates)[0];
+ el("frame").src="data:image/png;base64,"+images[p.plates[choice]];
+ el("frame").alt=name+" · "+p.name+" · "+choice;
+ const light=el("light");light.replaceChildren();
+ if(Object.keys(p.plates).length>1)for(const key in p.plates)button(light,key,choice===key,()=>{hour=key;show()});
+ const scenes=el("scenes");
+ if(scenes.dataset.id!==String(chapter)){
+   scenes.replaceChildren();scenes.dataset.id=chapter;
+   pages.forEach((row,i)=>{
+     const b=button(scenes,row.name,i===page,()=>{page=i;show()});
+     const label=document.createElement("small");label.textContent=row.kind;b.prepend(label);
+   });
+   scenes.scrollTop=0;
+ }
+ [...scenes.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===page));
+ const rect=scenes.children[page].getBoundingClientRect(),box=scenes.getBoundingClientRect();
+ if(rect.bottom>box.bottom)scenes.scrollTop+=rect.bottom-box.bottom;
+ if(rect.top<box.top)scenes.scrollTop-=box.top-rect.top;
+}
+chooser.onchange=()=>{chapter=chooser.selectedIndex;page=0;show()};
+function move(delta){const len=chapters[chapter].pages.length;page=(page+len+delta)%len;show()}
+el("prev").onclick=()=>move(-1); el("next").onclick=()=>move(1);
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();move(e.key==="ArrowRight"?1:-1)}});
+show();
+</script>
+</html>

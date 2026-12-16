@@ -58,3 +58,52 @@ These measurements predate the palette pass. The SHA-256 prefixes identify the o
 | nh-Doors-station | `b351726702e2` | 34 / 80 / 212 | 36 | 30.3% |
 
 The earlier street captures place the local player's soles around row 193, with a silhouette roughly 32 pixels tall. Reflections and brickwork compete with faces. In a revised view, check that people read clearly at normal speed, the floor retains large quiet patches, and the brightest pools correspond to visible lamps or windows. The gallery measurements guide comparison. They cannot prove that a scene has the right perspective, lighting or animation.
+
+## Native comparison after the redraw
+
+[Inventory and capture hashes](visual-inventory.md) · [Station interior](visual/d6-door2.png) · [Conservatory](visual/d5-upper0.png) · [Relay deck](visual/d5-terrace1.png) · [Route map](visual/ui-map.png) · [Harbor Chat](visual/ui-phone-thread.png)
+
+| Central Station at noon | Central Station at 23:00 |
+| --- | --- |
+| ![The station clock and shopfronts in daylight](visual/light-d6-v1-clear-noon-q2.png) | ![Light from doorways falling across the station pavement](visual/light-d6-v1-clear-night-q2.png) |
+| **Old Harbor at noon** | **Old Harbor at 23:00** |
+| ![Fishing boats across the harbor](visual/light-d3-v3-clear-noon-q2.png) | ![Ropes, stair lights and the moon over the pier](visual/light-d3-v3-clear-night-q2.png) |
+
+The street drawings use a 13 × 9 paving unit, parallel edges, upright walls and a foreshortened floor. The eight continuous panoramas are 1,440 × 320 pixels. Door sills sit at y = 174. The nearest walking row is y = 176, or screen row 146 at rest. At the starting position the soles land near row 173. The camera stops independently on each axis at the world boundary. On arrival the view rises above the normal street framing to show the clock and roof machinery.
+
+Compare the [entrance at 1×](visual/d7-canopy-1.png) with the [same shot at 2×](visual/d7-canopy-2.png). The second view crops the scene at integer coordinates. Nameplates stay at reading size. Existing profiles with fractional zoom move to 2×. The 480 × 270 rooms remain framed as a whole. The camera follows a moving character with a small directional lead and a shorter vertical range.
+
+In the [crowd view](visual/crowd-1.png) and [close view](visual/crowd-2.png), 16 players share the platform. A name and its bubble move as one unit. Idle labels yield to the local player and speakers. At 2× they also yield to nearby players’ faces and upper bodies. The close view keeps both speech bubbles and the local name readable while the world remains sorted by foot position.
+
+The same crop and calculations as the reference table give these values on High graphics. The street medians include the 21 street blocks open to daylight. Underground City has its own artificial lighting.
+
+| Capture | Luma 10 / 50 / 90 | Spread | Strong edges |
+| --- | ---: | ---: | ---: |
+| Clear streets at noon, median | 89 / 127 / 161 | 37 | 16.3% |
+| Clear streets at night, median | 50 / 78 / 139 | 36 | 14.3% |
+| [Central Station at noon](visual/light-d6-v1-clear-noon-q2.png) | 89 / 127 / 161 | 37 | 16.7% |
+| [Lantern Market at noon](visual/light-d0-v1-clear-noon-q2.png) | 89 / 150 / 184 | 34 | 16.4% |
+| [Sky District terrace at noon](visual/light-d7-v3-clear-noon-q2.png) | 65 / 124 / 196 | 47 | 23.8% |
+| [Sky District terrace at night](visual/light-d7-v3-clear-night-q2.png) | 34 / 65 / 138 | 54 | 16.4% |
+| [Foundry Nine at noon](visual/d1-door0.png) | 25 / 65 / 136 | 45 | 18.7% |
+| [Foundry Nine at night](visual/floor-d1-r0-night-q2.png) | 16 / 47 / 115 | 40 | 16.4% |
+
+The station median of 127 is seven luma units above the reference platform. Lantern Market reaches 150, close to the reference market at 149. Fine signs, visible merchandise and multiplayer characters raise the share of strong edges on the street to 16.3% at noon, compared with 11.1% in the platform reference. Larger, quieter areas of paving and grouped shadows separate feet from the background. The night views retain warm windows and cooler blue-violet paving. The measurements describe a visual comparison and do not imply identical projection or art.
+
+## Repeat the review
+
+From the project root, build the VM, run the full native gallery, then check the captures.
+
+```sh
+npm run build
+bash tests/gallery.sh --full --output .build/visual-redraw
+node tools/review.mjs .build/visual-redraw
+.venv/bin/python tests/lighting.py .build/visual-redraw
+open .build/visual-redraw/review.html
+```
+
+To repeat the original color sampling and enable side-by-side reference presets, pass `--references .build/palette` to the last Python command. That local directory holds the twelve gallery JPEGs named `1.jpg` through `12.jpg`. The tool reads them locally. They are excluded from the game and source kit.
+
+The gallery checks 5,222 native captures, including all 96 floors at four times and three graphics settings, 3,456 exterior combinations, 384 pose frames, 52 UI states and both zoom levels at entrances and courtyards. The comparison script checks RGB hashes, 756 exterior and 288 interior noon/night pairs, and gate visibility at all three quality levels. The [inventory](visual-inventory.md) gives each location and interface state a capture identifier. The fixed scenes do not exhaust network timing, player outfits or crowd arrangements.
+
+Open `dist/NeonHarbor-Visual-Review.html` for an offline tour of 366 captures. Choose a district and location to compare day and night, compare snowfall and storms on the street, or choose Interface to see the menus, chat and multiplayer examples. Use the arrow keys to change scenes. The file embeds only the game’s native captures.

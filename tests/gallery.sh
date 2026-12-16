@@ -28,7 +28,7 @@ sites = json.loads(Path("data/buildings.json").read_text())
 cast = json.loads(Path("server-rs/src/world/cast.json").read_text())
 palette = {bytes.fromhex(s[1:]) for s in Path("art/palette.hex").read_text().split()}
 assert len(palette) == 256 and len(sites) == 48 and len(city) == 8
-skies = ("clear", "overcast", "drizzle", "rain", "heavy", "storm", "fog", "wind")
+skies = ("clear", "overcast", "drizzle", "rain", "heavy", "storm", "fog", "wind", "snow")
 hours = {"dawn": 390, "noon": 720, "dusk": 1074, "night": 1380}
 menus = dict(title="", lobby="", invite="", name="Mica", code="HARBOR",
              server="127.0.0.1:8787", style="")
@@ -95,7 +95,7 @@ def add(tag, d=6, room=-1, x=720, y=218, sky="clear", minutes=720, q=2,
     lights = [False]*8
     lights[d] = relay == 2
     state = dict(minutes=minutes, tick=tick, weather=sky, nextWeather=sky, blend=0,
-                 players=players, npcs=npcs, coins=42, place=label, train=0, hint="", action="",
+                 players=players, npcs=npcs, coins=42, findPrice=5, place=label, train=0, hint="", action="",
                  signal="green", doors=[False]*6, occupancy=[0]*6, lights=lights,
                  charge=5 if relay==1 else 0, restored=sum(lights),
                  event="Lantern dance" if 1150 <= minutes < 1320 else "",
@@ -113,6 +113,9 @@ for d in range(8):
         add(f"d{d}-join{join}", d, x=join*480, y=273, minutes=1074)
     for door in range(6):
         add(f"d{d}-threshold{door}", d, x=120+240*door, y=176)
+    for zoom in (1,2):
+        add(f"d{d}-canopy-{zoom}", d, x=600, y=176, pose="umbrella", sky="rain", zoom=zoom)
+        add(f"d{d}-courtyard-{zoom}", d, x=240, y=176, pose="cheer", minutes=1080, zoom=zoom)
     for relay in range(3):
         add(f"d{d}-terrace{relay}", d, 6, relay=relay, minutes=1380)
     for door in range(6):
@@ -129,6 +132,21 @@ for d in range(8):
     add(f"d{d}-festival", d, minutes=1170, pose="dance")
 for panel in [*menus,*panels]:
     add("ui-"+panel, panel=panel, sky="rain", minutes=1128)
+add("ui-wallet", panel="wallet", sky="rain", minutes=1128)
+cases["ui-wallet"]["state"]["receipts"] = [
+    dict(label="Miso bowl", delta=-4, balance=42),
+    dict(label="Sold finds", delta=5, balance=46),
+    dict(label="Street find", delta=2, balance=41),
+    dict(label="Delivery", delta=12, balance=39),
+    dict(label="Relay", delta=6, balance=27),
+    dict(label="Team delivery", delta=18, balance=21),
+]
+add("ui-wallet-empty", panel="wallet")
+cases["ui-wallet-empty"]["state"]["receipts"] = []
+for stage in ("connecting", "browser", "code", "checking", "signout"):
+    tag = "ui-discord-"+stage
+    add(tag, panel="discord", sky="rain", minutes=1128)
+    cases[tag].update(ui=stage, menu=True)
 # Show every stocked item, the relay reward and all eight district finds.
 cases["ui-bag"]["state"]["items"] += [
     "Copper cap", "Star apple", "Brass bell", "Indigo flower", "Sky atlas", "Core prism"
@@ -138,13 +156,67 @@ cases["ui-bag-finds"]["state"]["items"] = [
     "Silk knot", "Brass cog", "Prism", "Sea glass", "Quartz", "Fern seed", "Rail pin", "Sky shell"
 ]
 add("ui-actions", panel="emote", page=1)
+# Input states are recorded by the renderer without changing the OS cursor,
+# synthesizing a click, contacting a server or opening a microphone.
+for panel, ui, focus in [
+    ("title", "hover", 0), ("title", "pressed", 0),
+    ("lobby", "connecting", 0), ("lobby", "boarding", 0),
+    ("bindings", "rebind", 5), ("settings", "pressed", 2),
+    ("settings", "toggle", 7), ("players", "peer", 1), ("bag", "empty", 0),
+    ("emote", "center", 8), ("emote", "hover", 2),
+    ("chat", "session", 0), ("map", "home", 6),
+    ("phone", "thread", 0), ("phone", "request", 0), ("phone", "blocked", 0),
+    ("phone", "remove", 0), ("phone", "pending", 0), ("phone", "away", 0),
+    ("phone", "empty", 0), ("name", "accent", 0),
+    ("", "notifications", 0), ("", "arcade", 0), ("", "departure", 0),
+    ("", "voice", 0), ("invite", "address", 0),
+]:
+    tag = "ui-" + (panel or "hud") + "-" + ui
+    add(tag, panel=panel, sky="rain", minutes=1128)
+    fixture = cases[tag]
+    fixture.update(ui=ui, focus=focus)
+    if ui in ("thread", "session"):
+        fixture["input"] = "I'll bring tea."
+    if ui == "accent":
+        fixture["input"] = "Inés Ávila"
+    if ui == "address":
+        fixture["input"] = "west-terminal.departures.the-long-coastal-railway.tideline-station.example.invalid:443"
+    if ui == "away":
+        fixture["state"]["players"].pop()
+    if ui == "empty":
+        fixture["state"]["items"] = []
+    if ui == "notifications":
+        fixture["state"].update(hint="Talk", action="Pulse relay")
+    if ui == "arcade":
+        fixture["state"]["arcade"].update(active=True, target=.63, marker=.39, seconds=8, best=12)
+    if ui == "departure":
+        fixture["state"]["train"] = 12
 add("flash", sky="storm", minutes=1380, flash=True, tick=486)
 add("flash-reduced", sky="storm", minutes=1380, tick=486)
+add("snow-close", 0, x=360, sky="snow", zoom=2)
+add("snow-shop", 0, 1, sky="snow")
+add("snow-upstairs", 0, 8, sky="snow")
+add("snow-covered", 6, 6, sky="snow")
+add("snow-deck", 3, 6, sky="snow")
+add("snow-thaw", sky="snow")
+cases["snow-thaw"]["state"].update(nextWeather="rain", blend=.5)
+for zoom in (1,2):
+    tag = f"crowd-{zoom}"
+    add(tag, sky="rain", minutes=1140, zoom=zoom)
+    riders = cases[tag]["state"]["players"]
+    for i in range(15):
+        riders.append(actor(2+i, 6, -1, 720+(i%5-2)*37, 208+(i//5)*26,
+                            dict(name=f"Rider {i+1}"), emote="wave"))
+    riders[1]["chat"] = "Train's in!"
+    riders[5]["chat"] = "Meet at the stairs"
 if args.full:
     for pose in ("idle walk run turn wave cheer laugh point sit dance shrug highfive sleep "
-                 "phone drink eat umbrella pickup interact cancel shuffle").split():
-        for beat in range(32 if pose=="shuffle" else 12):
-            tick = round(beat*30/(8 if pose=="shuffle" else 12))
+                 "phone drink eat umbrella pickup interact offer five cancel shuffle").split():
+        rate = {"shuffle": 8, "walk": 11, "run": 16}.get(pose, 12)
+        for beat in range(32 if pose=="shuffle" else 16):
+            # Pick the first server tick inside the requested animation beat.
+            tick = (beat * 30 + rate - 1) // rate
+            assert int(tick / 30 * rate) == beat
             add(f"pose-{pose}-{beat:02d}", tick=tick, pose=pose, zoom=2)
             cases[f"pose-{pose}-{beat:02d}"]["state"]["players"][0]["dir"] = (270 + (beat//2)*45)%360
 locations = itertools.product(range(8), range(4)) if args.full else [(6,1)]
@@ -202,6 +274,8 @@ try:
     if errors:
         raise SystemExit(f"{len(errors)} failed frame checks. See {out}/audit.json\n"+"\n".join(errors[:10]))
     assert audit["flash"]["sha256"] != audit["flash-reduced"]["sha256"]
+    assert len({audit["ui-title"+suffix]["sha256"] for suffix in ("","-hover","-pressed")}) == 3
+    assert len({audit["ui-phone-"+mode]["sha256"] for mode in ("thread","request","blocked","remove","pending","away","empty")}) == 7
     print("All frames are 480 × 270 and use only master swatches.")
 finally:
     shutil.rmtree(work)

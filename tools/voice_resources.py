@@ -78,7 +78,7 @@ def register(root=Path(".")):
                 "resourceVersion": "2.0",
             }
         )
-    obj = root / "objects/obj_harbor/obj_harbor.yy"
+    obj = root / "objects/obj_game_controller/obj_game_controller.yy"
     controller = read(obj)
     for event in [73, 74]:
         if not any(

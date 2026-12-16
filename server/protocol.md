@@ -6,7 +6,7 @@ The native Mac client connects to the Rust service over WebSocket. The default d
 
 Each WebSocket message contains one UTF-8 JSON object. GameMaker uses `network_connect_raw_async`, `buffer_text` and `network_send_raw` with `network_send_text`. No GameMaker packet header, newline or length prefix is required. The server also accepts binary JSON and strips one optional trailing NUL. Its replies are text. Client messages and individual client frames are limited to 4,096 bytes. Server snapshots can be larger.
 
-Every message requires a string `t`. The first message must be `hello` with numeric `v` equal to 1. The server confirms the selected version in `welcome`. Check that version before processing the session. Subsequent messages may omit `v`. If present, it must equal 1. Integral JSON numbers such as `1.000000` are accepted. Ignore unknown fields.
+Every message requires a string `t`. Start a gameplay connection with `hello` and numeric `v` equal to 1. The optional [Discord sign-in flow](../documentation/DISCORD.md#session-and-protocol-notes) uses a separate temporary socket for `discord_start` or `discord_signout`, also with `v` equal to 1. The server confirms the selected version in `welcome`. Check that version before processing the session. Subsequent messages may omit `v`. If present, it must equal 1. Integral JSON numbers such as `1.000000` are accepted. Ignore unknown fields.
 
 Example request for a private room and illustrative response, sent separately. The token below is an example only.
 
@@ -20,7 +20,7 @@ Example request for a private room and illustrative response, sent separately. T
 
 - Set `room` to `public`, `create` or an existing six-character room code. Code lookup trims whitespace and folds to uppercase. Each room allows 16 connected players.
 - Send a nonempty display name for a new profile. Names are normalized to Unicode NFKC, filtered and truncated to 18 Unicode scalar values. `look` is optional. Send eleven integers from 0 through 5 for skin, hairstyle, hair color, eyes, shirt, jacket, pants, shoes, hat, accessory and backpack. The server enforces purchases for hat 5 and accessory 5. Use the accepted appearance in the snapshot.
-- Keep the 64-hex-character bearer token private. Share the host and room code only. Reconnect with the returned token and actual room code. Omit name and look to keep saved values. An unknown token starts a new profile if a valid name is provided. A successful reconnect restores the numeric player ID, saved position, progress and social preferences. Restart input sequencing for the new connection.
+- Keep the 64-hex-character bearer token private. Share the host and room code only. Reconnect with the returned token and actual room code. Omit name and look to keep saved values. For guest play, omit `provider` or use `guest`. An unknown guest token starts a new profile if a valid name is provided. For Discord characters send `provider` set to `discord` and the game token from `discord_signed_in`. Invalid or expired Discord credentials return an error with reason `discord_expired`, so the game can offer sign-in again. A successful reconnect restores the numeric player ID, saved position, progress and social preferences. Restart input sequencing for the new connection.
 - A second login using the same profile replaces the earlier session. The old socket receives `{"t":"replaced"}` and close code 4001. Stop automatic retries on that socket. Closing a socket leaves the room.
 
 Send the handshake within 10 seconds. After login, send valid application traffic at least once every 20 seconds, including while idle. A numeric `{"t":"ping","at":1234}` receives `{"t":"pong","at":1234}`. Measure elapsed time using the same local clock. WebSocket control pings do not refresh the application deadline.
@@ -39,6 +39,7 @@ Every row specifies fields in addition to `t`. Coordinates, indices and IDs are 
 | `choice` | `id` integer from the dialogue, `choice` integer | Select the indexed response from the current dialogue. |
 | `travel` | `d` integer 0 through 7 | Join the next synchronized train to the district. |
 | `use` | `item` string | Use an item by its exact inventory name. |
+| `wallet` | None | Request the signed-in character's six most recent transactions. Send when opening the wallet and after a balance change while it is open. |
 | `look` | `look` array | Replace the eleven appearance slots. |
 | `emote` | `emote` string | Play a gesture, cancel it or offer or accept a high-five. |
 | `chat` | `text` string, optional `channel` string | Send to `nearby` or `session`, defaulting to session. |
@@ -74,6 +75,7 @@ Reconcile local prediction from the actor with the ID in `welcome`. Drop pending
 | `doors`, `occupancy` | Six booleans for ground doors open in the current district and six integer occupant counts including both floors of each building. A door opens for 45 ticks after entrance or exit. |
 | `place`, `story` | Current floor name and local story. Outside, these contain the district name and an empty string. |
 | `coins`, `items`, `unlocked`, `secrets`, `quest` | Integer balance, three arrays of strings and a journal objective string for this character. |
+| `findPrice` | Coins paid per district find when selling at a counter. Its presence indicates support for the wallet request. |
 | `hint`, `action` | Context labels for E and F, possibly empty. |
 | `train` | Integer seconds until a booked departure, zero if idle. |
 | `drops` | Array of objects with numeric `x`, `y` and string `item` for available street collectibles. |
@@ -89,6 +91,7 @@ The server filters actors by room, district and exact floor. Outside, it additio
 | `welcome` | `v`, `id`, `room`, `token` as above. |
 | `notice`, `error` | `text` string for the user. Errors may also include `v`. |
 | `dialogue` | `id` numeric speaker ID, `name` and `text` strings, `choices` array of strings. A choice is single-use and expires after 30 seconds, a scene change or moving over 55 pixels from the original conversation. Counter choices require the player to remain near the counter. |
+| `wallet` | Private reply to the requester. `entries` holds up to six receipts, newest first. Each has a string `label`, signed integer `delta` and integer `balance` after the transaction. An empty array means no history. |
 | `chat` | `id`, `name`, `channel`, `text`, `at` integer Unix seconds. The sender receives an echo. |
 | `voice` | Numeric sender `id`, numeric `gain` greater than zero and at most 1, and base64 `data`. |
 | `pong` | Echoed numeric `at`. |
@@ -123,7 +126,11 @@ District indices follow [world.json](../data/world.json), from Lantern Market at
 | Upper, `inside=7..12` | Same bounds. E on the stairs or at the lower threshold descends to the matching ground floor. A stair transition arrives at (368,190). |
 | Terrace, `inside=6` | Walk south through y=286 within 40 px of x=480 or 960. Enter at (240,150), move within x 30–450, y 130–243. Walk north through y=130 within 42 px of x=240 to return at the original junction, y=263. |
 
-Interact and action requests share a three-tick cooldown. Use E within 90 px of (240,148) for a counter. F within 35 px of (96,168) examines a floor discovery. Elsewhere indoors F selects the primary service. The arcade pulse cabinet scores when F stops the marker within 0.13 of its target before eight seconds expire. F on the street collects a glint within 38 pixels, takes a bench seat within 35 pixels, reads a plaque or performs the prompted action. Street glints at (480,230) and (960,230) respawn after 40 seconds. Shops sell the Copper cap for 20 coins and laundries sell the Indigo flower for 10. Sharing a meal requires food and another player within 112 pixels on the same floor.
+The client and host load [the same tile layouts](../data/tilemaps.json). Resolve the normalized step in world coordinates at the player's feet. Clamp and test x before y, retaining the previous component on contact. The solid intervals include the left and top edges and exclude the right and bottom edges. Benches, signal bases, display stands, stair risers, terrace railings and the relay base block movement. Returning players whose saved position lies inside a solid move to the nearest open point on the same column. No collision information is accepted from the client.
+
+Interact and action requests share a three-tick cooldown. Use E within 90 px of (240,148) for a counter. F within 35 px of (96,168) examines a floor discovery. Elsewhere indoors F selects the primary service. The arcade pulse cabinet scores when F stops the marker within 0.13 of its target before eight seconds expire. F on the street collects a glint within 38 pixels, takes a bench seat within 35 pixels, reads a plaque or performs the prompted action. Street glints at (480,230) and (960,230) respawn after 40 seconds.
+
+At retail counters, choice 0 buys or uses the primary product, 1 sells all district finds, 2 shares a meal and 3 selects the second offer. Sharing requires food and another player within 112 pixels on the same floor. The server determines prices, funds and ownership. Display the supplied labels and send only the speaker ID and choice index. See [Harbor coins](../documentation/ECONOMY.md) for prices, rewards and save behavior.
 
 Talk to Tess on Central Station block 3, then visit Aki on Lantern Market block 3 and Sola on Old Harbor block 1. Partners with the same delivery target within 88 px receive cooperative credit. Trains depart on a common 90-tick schedule. The next stop is the selected district's station.
 
@@ -131,7 +138,7 @@ E within 62 px of the terrace relay at (240,204) or F anywhere on the terrace se
 
 ## Clock and events
 
-At normal speed the simulation starts at 18:30, advances two game minutes per real second and completes a day in twelve minutes. Weather changes every 90 seconds through `rain`, `heavy`, `storm`, `fog`, `overcast`, `drizzle`, `clear` and `wind`. During the last 20 seconds of each condition, `blend` rises from zero toward one. `CALENDAR_RATE` multiplies calendar speed only, from 1 to 120. Movement, cooldowns, train departures and relay timers remain on simulation ticks.
+At normal speed the simulation starts at 18:30, advances two game minutes per real second and completes a day in twelve minutes. [Weather](../documentation/WEATHER.md) changes every 90 seconds through `rain`, `heavy`, `storm`, `fog`, `overcast`, `drizzle`, `clear`, `wind` and `snow`. During the last 20 seconds of each condition, `blend` rises from zero toward one. During the thaw, `weather` is `snow` and `nextWeather` is `rain`. `CALENDAR_RATE` multiplies calendar speed only, from 1 to 120. Movement, cooldowns, train departures and relay timers remain on simulation ticks.
 
 Commuters gather at stations during rush hours. Heavy rain and storms move Reed from the street to (100,164) inside the station, unlocking a song discovery. From 17:00 until 23:00, E within 32 pixels of either (240,185) or (1200,185) crosses the evening courtyard. From 19:10 until 22:00, `event` is `Lantern dance` and dancing earns coins on a 20-second cooldown. Otherwise `event` is empty. Traffic `signal` cycles through `green` for five seconds, `amber` for one and `red` for four.
 

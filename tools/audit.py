@@ -60,8 +60,8 @@ try:
         assert path.is_file() and asset["name"] in rows, asset
         assert asset["name"] not in names
         names.add(asset["name"])
-    assert "inst_A071DE20" in check("room_item_list", 5, ROOM="Room1")
-    events = check("object_event_list", 6, NAME="obj_harbor")
+    assert "inst_A071DE20" in check("room_item_list", 5, ROOM="rm_neon_harbor")
+    events = check("object_event_list", 6, NAME="obj_game_controller")
     print(events)
     for event in (
         "Event_Create",
@@ -83,7 +83,7 @@ try:
         assert prop + " = " + value in check(
             "options_get", i, PLATFORM="mac", PROPERTY=prop
         )
-    controller = json.loads(Path("objects/obj_harbor/obj_harbor.yy").read_text())
+    controller = json.loads(Path("objects/obj_game_controller/obj_game_controller.yy").read_text())
     assert {(e["eventType"], e["eventNum"]) for e in controller["eventList"]} == {
         (0, 0),
         (3, 0),
@@ -94,11 +94,11 @@ try:
         (7, 74),
         (12, 0),
     }
-    assert sum(g["loadType"] == "dynamicgroup" for g in manifest["TextureGroups"]) == 14
+    assert sum(g["loadType"] == "dynamicgroup" for g in manifest["TextureGroups"]) == 26
     assert any(item["name"] == "libnhvoice.dylib" for item in manifest["IncludedFiles"])
     print(
         len(names),
-        "unique resources, controller, eight events, voice, 14 dynamic texture groups and macOS options verified",
+        "unique resources, controller, eight events, voice, 26 dynamic texture groups and macOS options verified",
     )
 finally:
     proc.stdin.close()

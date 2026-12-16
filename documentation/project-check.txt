@@ -23,4 +23,4 @@ Command Successful
 └─────────┴────────────────────────────┘
 All table rows have DETAIL =
 Command Successful
-109 unique resources, controller, eight events, voice, 14 dynamic texture groups and macOS options verified
+158 unique resources, controller, eight events, voice, 26 dynamic texture groups and macOS options verified

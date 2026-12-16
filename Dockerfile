@@ -2,7 +2,7 @@ FROM rust:1.94-slim-bookworm AS builder
 WORKDIR /app
 COPY server-rs/Cargo.toml server-rs/Cargo.lock ./server-rs/
 COPY server-rs/src ./server-rs/src
-COPY data/world.json data/buildings.json ./data/
+COPY data/world.json data/buildings.json data/tilemaps.json ./data/
 RUN cargo build --locked --release --manifest-path server-rs/Cargo.toml
 
 FROM debian:bookworm-slim

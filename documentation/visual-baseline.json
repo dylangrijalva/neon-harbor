@@ -1,0 +1,280 @@
+{
+  "masters": {
+    "art/actors_body.png": {
+      "bytes": 107333,
+      "sha": "1109874da3a7e09d92dafe39cea30e261f01e2811ebb634238bff324c70cd0de",
+      "size": [
+        1536,
+        924
+      ]
+    },
+    "art/actors_head.png": {
+      "bytes": 45242,
+      "sha": "2a996d8e78032ea7a06efe3d308f0edad97e8ff952fa2a48340e93a00f9e2af3",
+      "size": [
+        1536,
+        840
+      ]
+    },
+    "art/actors_legs.png": {
+      "bytes": 29286,
+      "sha": "d9948c7d83b4b90ad40a846a4ce1519bf637d397cbea455f4068323bd5707ddf",
+      "size": [
+        1536,
+        240
+      ]
+    },
+    "art/block61.png": {
+      "bytes": 221861,
+      "sha": "988a0f41622c2f1a8515545a118bcb67cf7e76d5e6886eea486714e649451c99",
+      "size": [
+        480,
+        320
+      ]
+    },
+    "art/cast.png": {
+      "bytes": 24095,
+      "sha": "053f33340240ed83b0d3d53cc29aa5c1fa0a0490d45aa6d7c7ebcb5ad9b37b4e",
+      "size": [
+        576,
+        1536
+      ]
+    },
+    "art/details.png": {
+      "bytes": 96041,
+      "sha": "e1d91535df21ee2f45ed8d939749691a53e55d0d2b7b7651908b88f082d04ffb",
+      "size": [
+        768,
+        1908
+      ]
+    },
+    "art/gates.png": {
+      "bytes": 5688,
+      "sha": "e27b16478332abb36620da0cb2c15119d22d3351788e19f75a178a6f5b82429b",
+      "size": [
+        240,
+        80
+      ]
+    },
+    "art/ink.png": {
+      "bytes": 109977,
+      "sha": "b7dc55883bab869a58fe49400e842b79c5ec904ff54b86f0f48c1611ce36c083",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "art/life.png": {
+      "bytes": 18014,
+      "sha": "df29cfb374fe88b06bc3abf316b6e6330eb58814601dba4ecd94af932ff5a0fd",
+      "size": [
+        1024,
+        216
+      ]
+    },
+    "art/paving.png": {
+      "bytes": 68456,
+      "sha": "1842c19d9179134fcee38ec7ccd5786047786f27589e69e803eeff1138cdb452",
+      "size": [
+        480,
+        1168
+      ]
+    },
+    "art/props.png": {
+      "bytes": 76632,
+      "sha": "dd04965e5b7b843a711e60ca5bcae997696964dd0d4cf61f9b139c93ab97126c",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "art/roofs.png": {
+      "bytes": 131342,
+      "sha": "dcea219070943406c215aca5891051d1c401dc497701cb99d46cd73402339822",
+      "size": [
+        1440,
+        1024
+      ]
+    },
+    "art/sheeta.png": {
+      "bytes": 839761,
+      "sha": "b42ed67a00070014ed0b757c8718a7a41813c53a128a0224ce2782ac8ce16302",
+      "size": [
+        960,
+        640
+      ]
+    },
+    "art/sheetb.png": {
+      "bytes": 766029,
+      "sha": "c060027ef2823bea88cb33fa0cdb002f06c4f448aab47accf7a65973dd48dc34",
+      "size": [
+        960,
+        640
+      ]
+    },
+    "art/sheetc.png": {
+      "bytes": 829047,
+      "sha": "a7b295cb9fdefb88b16aa9d18489e71da122e6fad189d58a8794b08b70c5e184",
+      "size": [
+        960,
+        640
+      ]
+    },
+    "art/sheetd.png": {
+      "bytes": 802910,
+      "sha": "78234c6d3a5afa817d530b3249e078124813f0604e6aa848e0b5031d022131f4",
+      "size": [
+        960,
+        640
+      ]
+    },
+    "art/sheete.png": {
+      "bytes": 885307,
+      "sha": "e55426b6cb617194ef16d19d2e50e3d1bcc0de9693eedf1c5af35f6bba8af0cf",
+      "size": [
+        960,
+        640
+      ]
+    },
+    "art/sheetf.png": {
+      "bytes": 609328,
+      "sha": "032d1b29bd88560573e61e7eff89822e2f01c76df43c47403948402ecb568403",
+      "size": [
+        960,
+        640
+      ]
+    },
+    "art/sheetg.png": {
+      "bytes": 734150,
+      "sha": "0b0147e1f455c96f35ed6b1cfdcd32d8dcc3c2abb4a0e03ff12bbd7535a7503c",
+      "size": [
+        960,
+        540
+      ]
+    },
+    "art/sheeth.png": {
+      "bytes": 766665,
+      "sha": "75e8ea0a5d4193ac8ea9223419109e49699e9d6901e7bbd6566792d353e50565",
+      "size": [
+        960,
+        540
+      ]
+    },
+    "art/sheeti.png": {
+      "bytes": 829630,
+      "sha": "462862ce10559c26a1ab9c2d3d816f056abb3fca1bc9befd6e5d4be4f28ab522",
+      "size": [
+        960,
+        540
+      ]
+    },
+    "art/sheetj.png": {
+      "bytes": 780338,
+      "sha": "5eb850a73690866e2483729854622cc6d7d3083bd7be62d13b36a757e2249b0d",
+      "size": [
+        960,
+        540
+      ]
+    },
+    "art/sheetk.png": {
+      "bytes": 765736,
+      "sha": "ff5e58da99ee6acefeaf9d0e8294ced607c37542826b5c4b88b370bfa297a41e",
+      "size": [
+        960,
+        540
+      ]
+    },
+    "art/sheetl.png": {
+      "bytes": 651201,
+      "sha": "a64ff510ce67df571490b3862b13f7c9a9e05f04c4e6183d42c37be234c1348e",
+      "size": [
+        960,
+        540
+      ]
+    },
+    "art/sheetm.png": {
+      "bytes": 727997,
+      "sha": "1441dcd80c060c7d372cdfa6aa2ebc059e48e201b06d1ab2a64145fbff8c7cf9",
+      "size": [
+        960,
+        540
+      ]
+    },
+    "art/type.png": {
+      "bytes": 19593,
+      "sha": "7723152dc73eb7b3f789cbf9eb770ede2369bc235b62a2b433bf47b067aef633",
+      "size": [
+        192,
+        1488
+      ]
+    }
+  },
+  "drawing": {
+    "objects/obj_harbor/Draw_0.gml": "objects/obj_harbor/Draw_0.gml",
+    "function nh_actor_layer": "scripts/nh_actors/nh_actors.gml",
+    "function nh_actor": "scripts/nh_actors/nh_actors.gml",
+    "function nh_festival": "scripts/nh_atmosphere/nh_atmosphere.gml",
+    "function nh_atmosphere": "scripts/nh_atmosphere/nh_atmosphere.gml",
+    "function nh_cast_shadow": "scripts/nh_atmosphere/nh_atmosphere.gml",
+    "function nh_contact": "scripts/nh_atmosphere/nh_atmosphere.gml",
+    "function nh_cast_prop": "scripts/nh_cast/nh_cast.gml",
+    "function nh_cast_actor": "scripts/nh_cast/nh_cast.gml",
+    "function nh_phone_badge": "scripts/nh_contacts/nh_contacts.gml",
+    "function nh_phone_list": "scripts/nh_contacts/nh_contacts.gml",
+    "function nh_phone_card": "scripts/nh_contacts/nh_contacts.gml",
+    "function nh_phone_conversation": "scripts/nh_contacts/nh_contacts.gml",
+    "function nh_phone_draw": "scripts/nh_contacts/nh_contacts.gml",
+    "function nh_detail_frame": "scripts/nh_details/nh_details.gml",
+    "function nh_detail_window": "scripts/nh_details/nh_details.gml",
+    "function nh_detail_water": "scripts/nh_details/nh_details.gml",
+    "function nh_detail_garden": "scripts/nh_details/nh_details.gml",
+    "function nh_detail_interior": "scripts/nh_details/nh_details.gml",
+    "function nh_details": "scripts/nh_details/nh_details.gml",
+    "function nh_present": "scripts/nh_display/nh_display.gml",
+    "function nh_boarding": "scripts/nh_display/nh_display.gml",
+    "function nh_gates": "scripts/nh_gates/nh_gates.gml",
+    "function nh_life_cell": "scripts/nh_life/nh_life.gml",
+    "function nh_upper": "scripts/nh_life/nh_life.gml",
+    "function nh_stitch": "scripts/nh_life/nh_life.gml",
+    "function nh_house_runner": "scripts/nh_life/nh_life.gml",
+    "function nh_fixtures": "scripts/nh_life/nh_life.gml",
+    "function nh_door_activity": "scripts/nh_life/nh_life.gml",
+    "function nh_job_detail": "scripts/nh_life/nh_life.gml",
+    "function nh_crossing": "scripts/nh_life/nh_life.gml",
+    "function nh_palette_apply": "scripts/nh_palette/nh_palette.gml",
+    "function nh_prop_cell": "scripts/nh_props/nh_props.gml",
+    "function nh_props": "scripts/nh_props/nh_props.gml",
+    "function nh_chat_draw": "scripts/nh_social/nh_social.gml",
+    "function nh_wheel": "scripts/nh_social/nh_social.gml",
+    "function nh_junctions": "scripts/nh_terrace/nh_terrace.gml",
+    "function nh_relay": "scripts/nh_terrace/nh_terrace.gml",
+    "function nh_terrace": "scripts/nh_terrace/nh_terrace.gml",
+    "function nh_inlay": "scripts/nh_ui/nh_ui.gml",
+    "function nh_box": "scripts/nh_ui/nh_ui.gml",
+    "function nh_stamp": "scripts/nh_ui/nh_ui.gml",
+    "function nh_rivet": "scripts/nh_ui/nh_ui.gml",
+    "function nh_keycap": "scripts/nh_ui/nh_ui.gml",
+    "function nh_text": "scripts/nh_ui/nh_ui.gml",
+    "function nh_center": "scripts/nh_ui/nh_ui.gml",
+    "function nh_wrap": "scripts/nh_ui/nh_ui.gml",
+    "function nh_plates": "scripts/nh_ui/nh_ui.gml",
+    "function nh_row": "scripts/nh_ui/nh_ui.gml",
+    "function nh_card_stamp": "scripts/nh_ui/nh_ui.gml",
+    "function nh_platform": "scripts/nh_ui/nh_ui.gml",
+    "function nh_card": "scripts/nh_ui/nh_ui.gml",
+    "function nh_hud": "scripts/nh_ui/nh_ui.gml",
+    "function nh_sign_letters": "scripts/nh_ui/nh_ui.gml",
+    "function nh_title": "scripts/nh_ui/nh_ui.gml",
+    "function nh_interface": "scripts/nh_ui/nh_ui.gml",
+    "function nh_voice_hud": "scripts/nh_voice/nh_voice.gml",
+    "function nh_init_world": "scripts/nh_world/nh_world.gml",
+    "function nh_backdrop": "scripts/nh_world/nh_world.gml",
+    "function nh_glow": "scripts/nh_world/nh_world.gml",
+    "function nh_steam": "scripts/nh_world/nh_world.gml",
+    "function nh_backdrop_light": "scripts/nh_world/nh_world.gml",
+    "function nh_street": "scripts/nh_world/nh_world.gml",
+    "function nh_particles": "scripts/nh_world/nh_world.gml",
+    "function nh_people": "scripts/nh_world/nh_world.gml",
+    "function nh_scene": "scripts/nh_world/nh_world.gml"
+  }
+}

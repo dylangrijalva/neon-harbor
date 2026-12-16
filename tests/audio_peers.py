@@ -106,8 +106,8 @@ var _ms=current_time-started;
 step_no++;
 if (_ms>5700 && !mix_ok) {
     mix_ok = sender
-        ? (hero.inside == -1 && audio_is_playing(snd_am_station) && !audio_is_playing(snd_am_inside))
-        : (hero.inside == 2 && audio_is_playing(snd_am_inside) && !audio_is_playing(snd_am_station));
+        ? (hero.inside == -1 && audio_is_playing(snd_ambience_central_station) && !audio_is_playing(snd_ambience_indoors))
+        : (hero.inside == 2 && audio_is_playing(snd_ambience_indoors) && !audio_is_playing(snd_ambience_central_station));
     if (mix_ok) show_debug_message("TEST_MIX "+name_tag+" room="+string(hero.inside));
 }
 if (sender) {
@@ -199,27 +199,27 @@ def make_project(work, port):
     project["resources"] = [
         r
         for r in project["resources"]
-        if r["id"]["name"] in ("Room1", "obj_harbor", "nh_score")
+        if r["id"]["name"] in ("rm_neon_harbor", "obj_game_controller", "scr_audio_mixer")
         or r["id"]["path"].startswith("sounds/")
     ]
-    voice = "scripts/nh_voice/nh_voice"
-    project["resources"].append({"id": {"name": "nh_voice", "path": voice + ".yy"}})
+    voice = "scripts/scr_voice_chat/scr_voice_chat"
+    project["resources"].append({"id": {"name": "scr_voice_chat", "path": voice + ".yy"}})
     (work / "Eastward-Multiplayer.yyp").write_text(json.dumps(project))
     for folder in (
         "options",
         "sounds",
-        "rooms/Room1",
-        "objects/obj_harbor",
-        "scripts/nh_voice",
-        "scripts/nh_score",
+        "rooms/rm_neon_harbor",
+        "objects/obj_game_controller",
+        "scripts/scr_voice_chat",
+        "scripts/scr_audio_mixer",
     ):
         shutil.copytree(ROOT / folder, work / folder, dirs_exist_ok=True)
     (work / (voice + ".yy")).write_text(
         json.dumps(
             {
                 "$GMScript": "v1",
-                "%Name": "nh_voice",
-                "name": "nh_voice",
+                "%Name": "scr_voice_chat",
+                "name": "scr_voice_chat",
                 "resourceType": "GMScript",
                 "resourceVersion": "2.0",
                 "isCompatibility": False,
@@ -230,14 +230,14 @@ def make_project(work, port):
     )
     with (work / (voice + ".gml")).open("a") as source:
         source.write(SUPPORT)
-    controller = work / "objects/obj_harbor"
+    controller = work / "objects/obj_game_controller"
     (controller / "Create_0.gml").write_text(CREATE.replace("PORT_NUMBER", str(port)))
     (controller / "Other_68.gml").write_text(NETWORK)
     (controller / "Step_0.gml").write_text(STEP)
     (controller / "Draw_0.gml").write_text(
         'draw_text(25,55,"Neon Harbor  /  "+name_tag);'
     )
-    # The standalone pair deliberately omits the city renderer and nh_display.
+    # The standalone pair deliberately omits the city renderer and scr_display_and_streaming.
     (controller / "Draw_77.gml").write_text(
         "// The runner presents this test surface automatically."
     )

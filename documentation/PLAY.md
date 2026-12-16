@@ -4,7 +4,11 @@ Run `bash "Play Neon Harbor.command"` from the repository after installing the [
 
 Press **Enter** at the title. Type your name and use **Space** to try Mica, Pax, Zuri and Taro. Change individual features with the arrows and press **Enter** to save.
 
+Guest play is available immediately. On a configured host, choose [Sign in with Discord](DISCORD.md) in Central Lobby and confirm the eight-digit code from your browser. Your guest and Discord travelers keep separate balances and inventories.
+
 ## Play with friends
+
+Use **Esc → Settings** to switch between 1× and 2× street views. Interiors and terraces stay fully visible at either setting. In a tight crowd, your name and active speakers get priority. Other labels return as people spread out. **Tab** always opens the player list outside chat.
 
 1. On a trusted network, the host selects **Host on LAN**. Copy the displayed address and click **Start LAN host**. Allow inbound connections if macOS asks. Keep the host game running.
 2. On the other Mac, select **Join a friend**, enter the host's address including the port, and click **Open game and join**. Use the same public world or the same room code in the game.
@@ -16,8 +20,10 @@ For a friend on another network, use a reachable Rust host with TLS and enter it
 ## First evening
 
 - Find **Tess**, the dispatcher by the central clock. Talk with **E** and accept a delivery. Meet **Aki** in Lantern Market and **Sola** in Old Harbor. Use **J** for the recipient and **M** to ride a train. Work on the same delivery and stay together for a cooperative bonus.
+- Open the satchel with **I**, then press **Left** or **Right** for the [wallet](ECONOMY.md). New travelers receive 15 coins. Talk to a shopkeeper with **E** to compare two offers or sell your finds.
 - Enter Last Train Ramen with **E**. Buy a bowl with **F**. Look for a glint on the left and inspect it with F. Walk to the staircase on the right and press E. A second clue waits upstairs. Use the stairs or the center exit to descend.
 - Follow the striped crossings south to a terrace. Press **F** on the relay. Your friend can respond immediately. Solo players can pulse it again after three seconds. Restore all eight lights for a Core prism.
+- Watch for the snowflake on the clock. [Snow](WEATHER.md) gathers on exposed roofs and streets. The covered station terrace and Underground City stay clear.
 - Listen for Reed at a station during a downpour. At 17:00, the courtyard shortcut opens between the two ends of the shopping street. The evening dance runs from 19:10 until 22:00.
 
 | Input | Action |
@@ -33,6 +39,7 @@ For a friend on another network, use a reachable Rust host with TLS and enter it
 | F inside wheel, G in play | Save one favorite, play it |
 | H, X | Offer or accept a high-five within 66 pixels, cancel a gesture |
 | I, J, M | Bag, journal, rail map |
+| Left or Right in bag | Wallet and latest six transactions |
 | Tab, then C or R | Travelers, copy an invitation or change appearance |
 | Tab, select a player, M / B | Mute text and voice, block social contact. Repeat to clear |
 | Tab, select a player, Left / Right | Adjust that speaker's volume |

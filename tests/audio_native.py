@@ -27,11 +27,11 @@ harbor_score("step", 0, 0, 3, true);
 var _probe = {tick:0, ok:true, run:function() {
     tick++;
     if (tick == 2) {
-        ok = ok && harbor_score("status") == 1 && audio_is_playing(snd_mu_station);
-        ok = ok && audio_is_playing(snd_fx_step_wet) && audio_is_playing(snd_fx_run);
-        ok = ok && audio_is_playing(snd_am_station) && audio_is_playing(snd_am_rain);
-        ok = ok && audio_is_playing(snd_mu_signals);
-        ok = ok && harbor_score("cat", 500, 0) == 0 && !audio_is_playing(snd_fx_cat);
+        ok = ok && harbor_score("status") == 1 && audio_is_playing(snd_music_central_station);
+        ok = ok && audio_is_playing(snd_effect_step_wet) && audio_is_playing(snd_effect_run);
+        ok = ok && audio_is_playing(snd_ambience_central_station) && audio_is_playing(snd_ambience_rain);
+        ok = ok && audio_is_playing(snd_music_signals);
+        ok = ok && harbor_score("cat", 500, 0) == 0 && !audio_is_playing(snd_effect_cat);
     }
     if (tick == 26) {
         harbor_score("door", -55, 0);
@@ -40,33 +40,33 @@ var _probe = {tick:0, ok:true, run:function() {
         harbor_score("scene", 6, true, 19, "rain");
     }
     if (tick == 28) {
-        ok = ok && audio_is_playing(snd_fx_door) && audio_is_playing(snd_fx_chat);
-        ok = ok && audio_is_playing(snd_mu_inside) && audio_is_playing(snd_am_inside);
-        ok = ok && audio_is_playing(snd_mu_station);
+        ok = ok && audio_is_playing(snd_effect_door) && audio_is_playing(snd_effect_chat);
+        ok = ok && audio_is_playing(snd_music_indoors) && audio_is_playing(snd_ambience_indoors);
+        ok = ok && audio_is_playing(snd_music_central_station);
     }
     if (tick == 80) harbor_score("scene", 4, false, 20, "storm");
     if (tick == 86) {
-        ok = ok && audio_is_playing(snd_mu_underground) && audio_is_playing(snd_mu_windows);
-        ok = ok && !audio_is_playing(snd_fx_thunder);
+        ok = ok && audio_is_playing(snd_music_underground_city) && audio_is_playing(snd_music_windows);
+        ok = ok && !audio_is_playing(snd_effect_thunder);
     }
     if (tick == 110) harbor_score("activity", 2);
-    if (tick == 116) ok = ok && audio_is_playing(snd_mu_social);
+    if (tick == 116) ok = ok && audio_is_playing(snd_music_social);
     if (tick == 140) harbor_score("activity", 1);
-    if (tick == 146) ok = ok && audio_is_playing(snd_mu_festival);
+    if (tick == 146) ok = ok && audio_is_playing(snd_music_festival);
     if (tick == 162) {
         harbor_score("activity", 0);
         harbor_score("scene", 1, false, 20, "storm");
     }
     if (tick == 166) {
-        ok = ok && audio_is_playing(snd_fx_thunder) && audio_is_playing(snd_am_wind);
+        ok = ok && audio_is_playing(snd_effect_thunder) && audio_is_playing(snd_ambience_wind);
         harbor_score("volume", .23, .18, 0, .18);
         ok = ok && harbor_score("coin") == 0 && harbor_score("ui") == 1;
     }
     if (tick == 282) {
         harbor_score("scene", 1, false, 20, "storm");
-        ok = ok && audio_is_playing(snd_mu_rust) && !audio_is_playing(snd_mu_station);
-        ok = ok && !audio_is_playing(snd_mu_festival) && !audio_is_playing(snd_mu_inside);
-        ok = ok && audio_is_playing(snd_am_rain) && audio_is_playing(snd_mu_signals);
+        ok = ok && audio_is_playing(snd_music_rustworks) && !audio_is_playing(snd_music_central_station);
+        ok = ok && !audio_is_playing(snd_music_festival) && !audio_is_playing(snd_music_indoors);
+        ok = ok && audio_is_playing(snd_ambience_rain) && audio_is_playing(snd_music_signals);
         test_mix = new NHScore();
         test_mix.levels = [0,.4,0,0];
         test_mix.district = 6;
@@ -127,7 +127,7 @@ var _probe = {tick:0, ok:true, run:function() {
         test_mix.target_weather = "fog";
         test_mix.blend = .5;
         nh_score_arrange(test_mix);
-        ok = ok && test_mix.layers[3].asset == -1 && audio_is_playing(snd_am_fog);
+        ok = ok && test_mix.layers[3].asset == -1 && audio_is_playing(snd_ambience_fog);
         show_debug_message(ok ? "MIXER_PASS" : "MIXER_FAIL");
         game_end();
     }
@@ -148,12 +148,12 @@ def setup(work):
         res
         for res in project["resources"]
         if res["id"]["path"].startswith("sounds/")
-        or res["id"]["name"] in ("nh_score", "Room1")
+        or res["id"]["name"] in ("scr_audio_mixer", "rm_neon_harbor")
     ]
     (work / yyp).write_text(json.dumps(project))
-    for folder in ("options", "sounds", "scripts/nh_score", "rooms/Room1"):
+    for folder in ("options", "sounds", "scripts/scr_audio_mixer", "rooms/rm_neon_harbor"):
         shutil.copytree(ROOT / folder, work / folder)
-    room = "rooms/Room1/Room1.yy"
+    room = "rooms/rm_neon_harbor/rm_neon_harbor.yy"
     probe = read_yy(room)
     probe["roomSettings"].update({"Width": 320, "Height": 180})
     probe["instanceCreationOrder"] = []

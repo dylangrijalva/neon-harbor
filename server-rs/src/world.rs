@@ -5,6 +5,8 @@ use std::collections::{BTreeMap, VecDeque};
 use std::sync::LazyLock;
 
 mod actions;
+mod collision;
+mod economy;
 mod town;
 use actions::*;
 use town::*;
@@ -13,8 +15,10 @@ pub type Id = i64;
 const HZ: u64 = 30;
 const CENTERS: [i64; 6] = [120, 360, 600, 840, 1080, 1320];
 const JUNCTIONS: [i64; 2] = [480, 960];
-const WEATHER: [&str; 8] = [
-    "rain", "heavy", "storm", "fog", "overcast", "drizzle", "clear", "wind",
+const WEATHER_DURATION_SECONDS: f64 = 90.;
+const WEATHER_BLEND_SECONDS: f64 = 20.;
+const WEATHER: &[&str] = &[
+    "rain", "heavy", "storm", "fog", "overcast", "drizzle", "clear", "wind", "snow",
 ];
 static CITY: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../../data/world.json")).expect("district inventory")
@@ -43,7 +47,7 @@ fn valid_look(v: &Value) -> bool {
 }
 fn default_profile() -> Value {
     json!({"name":"","look":[2,1,0,1,2,4,1,1,0,0,1],"d":6,"inside":-1,"x":720,"y":218,"dir":270,
-        "coins":15,"items":["Mint tea"],"unlocked":[],"secrets":[],"visited":[],"best":0,"delivery":null,"completed":0})
+        "coins":economy::STARTING_COINS,"items":["Mint tea"],"unlocked":[],"secrets":[],"visited":[],"best":0,"delivery":null,"completed":0})
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -82,13 +86,6 @@ impl Pos {
     }
     fn indoor(self) -> bool {
         matches!(self.inside,0..=5 | 7..=12)
-    }
-    fn bounds(self) -> (f64, f64, f64, f64) {
-        match self.inside {
-            -1 => (10., 1430., 176., 286.),
-            6 => (30., 450., 130., 243.),
-            _ => (50., 430., 138., 238.),
-        }
     }
 }
 
@@ -150,10 +147,6 @@ impl Player {
             .iter()
             .any(|v| v == item)
     }
-    fn give(&mut self, n: i64) {
-        self.data["coins"] = json!(whole(&self.data["coins"]).unwrap_or(0) + n);
-        self.dirty = true;
-    }
     fn animate(&mut self, name: &str, until: u64) {
         self.emote = name.into();
         self.emote_end = until;
@@ -202,9 +195,9 @@ impl Player {
         }
         let p = self.pos();
         let step = if i.sprint { 4. } else { 2. };
-        let (left, right, top, bottom) = p.bounds();
-        let x = (p.x + i.dx * step).clamp(left, right);
-        let y = (p.y + i.dy * step).clamp(top, bottom);
+        let layout = collision::layout(p.inside);
+        let [left, right, top, bottom] = layout.bounds;
+        let (x, y) = layout.slide(p.x, p.y, i.dx * step, i.dy * step);
         self.data["dir"] = json!((-i.dy).atan2(i.dx).to_degrees().rem_euclid(360.));
         self.data["x"] = json!(x);
         self.data["y"] = json!(y);
@@ -286,12 +279,13 @@ impl World {
                 data[key] = json!([]);
             }
         }
+        economy::restore_wallet(&mut data);
         let p = Pos::of(&data);
-        let (l, r, t, b) = p.bounds();
+        let (x, y) = collision::layout(p.inside).restore(p.x, p.y);
         data["d"] = json!(p.d);
         data["inside"] = json!(p.inside);
-        data["x"] = json!(p.x.clamp(l, r));
-        data["y"] = json!(p.y.clamp(t, b));
+        data["x"] = json!(x);
+        data["y"] = json!(y);
         if !name.is_empty() {
             data["name"] = json!(name);
         }
@@ -338,7 +332,7 @@ impl World {
         if !valid_look(&look) {
             return;
         }
-        for (i, item) in [(8, "Copper cap"), (9, "Indigo flower")] {
+        for (i, item) in economy::cosmetic_slots() {
             if whole(&look[i]) == Some(5) && !self.players[&id].has("unlocked", item) {
                 look[i] = json!(0);
                 self.notice(id, format!("Buy {item} to unlock it."));
@@ -354,6 +348,7 @@ impl World {
         }
         match m["t"].as_str().unwrap_or("") {
             "input" => self.person(id).enqueue(m),
+            "wallet" => self.send_wallet(id),
             "look" => self.set_look(id, m["look"].clone()),
             "travel" => {
                 if let Some(d @ 0..=7) = whole(&m["d"]) {
@@ -430,7 +425,11 @@ impl World {
         self.tick as f64 * self.rate as f64 / HZ as f64
     }
     fn weather_index(&self) -> usize {
-        (self.seconds() / 90.) as usize % WEATHER.len()
+        (self.seconds() / WEATHER_DURATION_SECONDS) as usize % WEATHER.len()
+    }
+    fn weather_blend(&self) -> f64 {
+        let remaining = WEATHER_DURATION_SECONDS - self.seconds() % WEATHER_DURATION_SECONDS;
+        (1. - remaining / WEATHER_BLEND_SECONDS).clamp(0., 1.)
     }
     fn weather(&self) -> &'static str {
         WEATHER[self.weather_index()]
@@ -474,9 +473,9 @@ impl World {
             _ => "red",
         };
         let mut state = json!({"t":"state","tick":self.tick,"minutes":self.minutes(),"weather":self.weather(),
-            "nextWeather":WEATHER[(self.weather_index()+1)%WEATHER.len()],"blend":((self.seconds()%90.-70.)/20.).clamp(0.,1.),
+            "nextWeather":WEATHER[(self.weather_index()+1)%WEATHER.len()],"blend":self.weather_blend(),
             "event":self.event(),"signal":signal,"online":online,"players":players,"npcs":npcs,
-            "ack":c.ack.max(0),"coins":c.data["coins"],"items":c.data["items"],"unlocked":c.data["unlocked"],
+            "ack":c.ack.max(0),"coins":c.data["coins"],"findPrice":economy::FIND_PRICE,"items":c.data["items"],"unlocked":c.data["unlocked"],
             "quest":quest(&c.data),"secrets":c.data["secrets"],"lights":self.lights,
             "restored":self.lights.iter().filter(|&&lit|lit).count(),"charge":charge,"hint":hint,"action":action,
             "train":train,"drops":drops,"place":place,"story":story});

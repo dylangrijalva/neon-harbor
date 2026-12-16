@@ -12,7 +12,7 @@ sleep .5
 kill -0 "$srv"
 bash tools/play.sh "--server=127.0.0.1:$NH_WEATHER_PORT" --probe=Skywatch >"$log/weather.log" 2>&1
 grep '^SKY' "$log/weather.log"
-for sky in rain heavy storm fog drizzle overcast clear wind;do grep -q "^SKY $sky [0-9]* 2 " "$log/weather.log";done
+for sky in rain heavy storm fog drizzle overcast clear wind snow;do grep -q "^SKY $sky [0-9]* 2 " "$log/weather.log";done
 for q in 0 1;do grep -q "^SKY [a-z]* [0-9]* $q " "$log/weather.log";done
 grep -q '^SKY DONE' "$log/weather.log"
 if grep -Ei '^Protocol error|^ERROR|^WebSocket connection closed' "$log/weather.log";then exit 1;fi

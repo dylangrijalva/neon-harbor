@@ -12,9 +12,19 @@ game="$stage/Neon Harbor"
 mkdir -p "$game"/{documentation,fonts}
 ditto 'dist/Neon Harbor.app' "$game/Neon Harbor.app"
 # Keep project references usable outside the source tree.
-sed -E 's@\]\((BUILDINGS.md|server-rs/Cargo.lock|art/palette.hex|documentation/visual-reference.md|marketing/public/assets/[^)]*)\)@](https://github.com/dylangrijalva/neon-harbor/blob/main/\1)@g' ASSETS.md > "$game/ASSETS.md"
+# The development kit ships the game and notices. Refer to editable art and
+# tools by their source paths in the accompanying source archive.
+python3 - "$game/ASSETS.md" <<'PYTHON'
+import pathlib, re, sys
+def local_link(match):
+    title, path = match.groups()
+    if path.startswith(("https:", "http:")) or path == "fonts/OFL.txt":
+        return match.group()
+    return f"{title} (`{path}` in the source archive)"
+pathlib.Path(sys.argv[1]).write_text(re.sub(r"\[([^\]]+)\]\(([^)]+)\)", local_link, pathlib.Path("ASSETS.md").read_text()))
+PYTHON
 cp fonts/OFL.txt "$game/fonts/"
-cp documentation/{VOICE.md,CONTACTS.md,SHUFFLE.md,CAST.md,THIRD-PARTY.txt} "$game/documentation/"
+cp documentation/{VOICE.md,CONTACTS.md,SHUFFLE.md,CAST.md,WEATHER.md,ECONOMY.md,DISCORD.md,THIRD-PARTY.txt} "$game/documentation/"
 cat >"$game/START HERE.txt" <<'TEXT'
 NEON HARBOR     /     The Tideline Railway
 
@@ -37,6 +47,8 @@ Use the form example.org:443 for secure WebSockets.
 
 WASD or arrows move. Shift runs. E talks, enters, climbs and exits.
 F uses the contextual action. M opens the rail map. I opens the bag.
+Use Left or Right in the bag to view your wallet and the last six receipts.
+Guest play works immediately. Hosts can enable Discord in documentation/DISCORD.md.
 J opens the journal. Ask Tess at Central Station for a delivery, then
 look for Aki in Lantern Market and Sola in Old Harbor.
 Q opens the emote wheel. Press 9 there for the Citrus Shuffle.

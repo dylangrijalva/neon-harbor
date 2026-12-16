@@ -107,3 +107,51 @@ test('Rust loads an original SQLite profile, private room and grid without a con
   assert.equal(state.lights[5], true);
   await a.close();
 });
+
+test('wallet purchases are private and survive a SQLite restart', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'harbor-wallet-'));
+  const db = join(dir, 'wallet.sqlite');
+  const old = openStore(db);
+  const profile = old.create({
+    ...freshProfile('Dara', [1, 2, 3, 4, 1, 2, 3, 4, 0, 0, 1]),
+    inside: 3,
+    x: 240,
+    y: 176,
+  });
+  old.close();
+  let server = await startServer({ db });
+  t.after(async () => {
+    await server.close();
+    await rm(dir, { recursive: true, force: true });
+  });
+
+  const shopper = await connect(server.port);
+  const witness = await connect(server.port);
+  await shopper.login('', 'public', profile.token);
+  await witness.login('Eli');
+  shopper.send({ t: 'interact' });
+  const counter = await shopper.next('dialogue');
+  assert.equal(counter.choices[3], 'Buy Mint tea / 3');
+  shopper.send({ t: 'choice', id: counter.id, choice: 3, price: 0 });
+  const purchase = await shopper.next('state', (s) => s.coins === 12);
+  assert.deepEqual(purchase.items, ['Mint tea', 'Mint tea']);
+  shopper.send({ t: 'wallet' });
+  const receipt = await shopper.next('wallet');
+  assert.deepEqual(receipt.entries, [{ label: 'Mint tea', delta: -3, balance: 12 }]);
+  witness.send({ t: 'wallet', id: profile.id });
+  assert.deepEqual((await witness.next('wallet')).entries, []);
+  const actor = (await witness.next('state')).online.find((p) => p.id === profile.id);
+  assert.ok(actor && !('coins' in actor || 'receipts' in actor));
+  await Promise.all([shopper.close(), witness.close()]);
+  await server.close();
+
+  server = await startServer({ db });
+  const returning = await connect(server.port);
+  await returning.login('', 'create', profile.token);
+  const restored = await returning.next('state');
+  assert.equal(restored.coins, 12);
+  assert.deepEqual(restored.items, purchase.items);
+  returning.send({ t: 'wallet' });
+  assert.deepEqual(await returning.next('wallet'), receipt);
+  await returning.close();
+});

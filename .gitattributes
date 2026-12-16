@@ -6,6 +6,6 @@
 *.yy text eol=lf
 *.yyp text eol=lf
 *.json text eol=lf
-scripts/nh_data/nh_data.gml linguist-generated=true
+scripts/scr_city_data/scr_city_data.gml linguist-generated=true
 sprites/** linguist-generated=true
 sounds/** linguist-generated=true

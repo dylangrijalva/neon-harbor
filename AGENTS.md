@@ -9,7 +9,7 @@ For structural codebase exploration, use the installed `codebase-memory` skill.
 ## Source boundaries
 
 - The native GameMaker project is the client. Keep the Rust service authoritative for movement, inventory, permissions, relationships and rewards. The Node game simulation in `server/` is retained for migration fixtures.
-- Use the existing controller events for orchestration. Put feature logic in named functions in `scripts/nh_*/`. Avoid adding gameplay to the launcher, marketing page or automated probes.
+- Use the existing controller events for orchestration. Put feature logic in named functions in `scripts/scr_*/`. Avoid adding gameplay to the launcher, marketing page or automated probes.
 - Edit source art, generators and JSON before running `npm run resources`. The importer owns the GameMaker sprite and sound copies, generated data script, and resource declarations. Close the IDE first and inspect the diff before committing.
 - Keep `art/palette.hex` authoritative. Preserve hard pixel boundaries, door thresholds, and the 480 × 270 internal surface. Run the palette and native checks after changing rendering.
 - Keep the marketing site independent. Its API must serve only `marketing/public` plus the private per-browser wishlist endpoints. Use temporary SQLite files for tests.
